@@ -1,0 +1,28 @@
+@model DataTable
+@{ViewData["Title"]="Tài khoản";var employees=(DataTable)ViewBag.Employees;}
+<div class="page-heading"><div><h1>Quản lý tài khoản</h1><p>Phân quyền và khóa tài khoản. Mật khẩu được lưu bằng cơ chế băm.</p></div></div>
+<section class="panel mb-4">
+    <h2 class="h5">Tạo tài khoản</h2>
+    <form asp-action="SaveAccount" method="post" class="row g-3">
+        <input type="hidden" name="create" value="true"/>
+        <div class="col-md-3"><label class="form-label" for="new-user">Tên đăng nhập</label><input id="new-user" class="form-control" name="username" minlength="3" maxlength="50" required/></div>
+        <div class="col-md-3"><label class="form-label" for="new-password">Mật khẩu</label><input id="new-password" class="form-control" type="password" name="password" autocomplete="new-password" minlength="8" maxlength="100" required/></div>
+        <div class="col-md-2"><label class="form-label" for="new-role">Quyền</label><select id="new-role" class="form-select" name="role"><option value="NhanVien">Nhân viên</option><option value="Admin">Quản trị viên</option></select></div>
+        <div class="col-md-3"><label class="form-label" for="new-employee">Nhân viên liên kết</label><select id="new-employee" class="form-select" name="employee"><option value="">Chưa liên kết</option>@foreach(DataRow employee in employees.Rows){<option value="@employee["MaNV"]">@employee["HoTen"]</option>}</select></div>
+        <div class="col-12"><button class="btn btn-primary">Tạo tài khoản</button></div>
+    </form>
+</section>
+@foreach(DataRow row in Model.Rows)
+{
+    <section class="panel mb-3">
+        <h2 class="h5">@row["TenDangNhap"]</h2>
+        <form asp-action="SaveAccount" method="post" class="row g-3">
+            <input name="username" value="@row["TenDangNhap"]" type="hidden"/>
+            <div class="col-md-3"><label class="form-label">Quyền<select class="form-select" name="role"><option value="NhanVien" selected="@(row["Quyen"].ToString()=="NhanVien")">Nhân viên</option><option value="Admin" selected="@(row["Quyen"].ToString()=="Admin")">Quản trị viên</option></select></label></div>
+            <div class="col-md-3"><label class="form-label">Nhân viên<select class="form-select" name="employee"><option value="">Chưa liên kết</option>@foreach(DataRow employee in employees.Rows){<option value="@employee["MaNV"]" selected="@(row["MaNV"].Equals(employee["MaNV"]))">@employee["HoTen"]</option>}</select></label></div>
+            <div class="col-md-3"><label class="form-label">Mật khẩu mới<input class="form-control" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="100" placeholder="Để trống để giữ mật khẩu"/></label></div>
+            <div class="col-md-3"><label class="form-check mt-4"><input class="form-check-input" type="checkbox" name="locked" value="true" checked="@((bool)row["Khoa"])"/>Khóa tài khoản</label></div>
+            <div class="col-12"><button class="btn btn-outline-primary">Lưu tài khoản</button></div>
+        </form>
+    </section>
+}

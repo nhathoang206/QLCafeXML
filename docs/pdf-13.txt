@@ -1,0 +1,848 @@
+CHNG 2: TÌM HIU LP
+       XMLDOCUMENT
+2.1 XPATH
+
+ XPATH c xem ging nh câu lênh query cua SQL.
+  Tuy nhiên iêm khac biêt chính la XPATH dung ê
+  truy xut thông tin t file XML ch không phai t
+  CSDL. XPATH c s dung nh la 1 ng dn ê
+  i ên môt phân t hay thuôc tinh nao o trong XML.
+   2.1.1 u iêm cua XPATH
+
+ Cu phap n gian trong các trng hp thông dung
+ Trong bt c ng dn nào cua XPATH chúng ta êu co
+
+  thê t iêu kiên.
+ Tt ca cac nut chung ta êu co cach ê xac inh duy nht.
+2.1.2 Cac dang nut trong XPATH
+
+ XPATH xem 1 vn ban XML nh la cu trúc dang cây
+  va tt ca cac phân t trong XML êu c xem nh la
+  1 nut cua cu truc cây nay. Chung ta 7 dang nut.
+
+    Root: the root
+    Element: cac the trong XML
+    Attribute: thuôc tính cua cac the
+    Text: chui ký t nôi dung trong 1 the, cac chui ký t
+
+     trong comment, attribute, PI không c xem là text
+     node
+    Comment: ghi chu
+    Processing Instruction (PI)
+    Namespace
+2.1.2 Cac dang nut trong XPATH
+   2.1.2 Cac dang nut trong XPATH
+
+ Vi du chung ta co file XML nh sau:
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+   <bookstore>
+          <book>
+                  <title lang="en">Harry Potter</title>
+                  <author>J K. Rowling</author>
+                  <year>2005</year>
+                  <price>29.99</price>
+         </book>
+
+  </bookstore>
+Trong XML nay chung ta co:
+
+    <book> nut root
+    <title>,<author>: nut element
+    lang="en": nut attribute
+2.1.3 Môi quan hê gia cac nut
+
+ Parent: Mi nut Element va thuôc tinh êu co 1 parent.
+  Vi du cac the title, author, year, price co 1 parent là
+  book
+
+ Children: Mi nut co thê có 0 hay nhiêu children. Vi
+  du bookstore co 1 children la book.
+
+ Siblings: la các nut co chung parent. Vi du nh title,
+  author la sibling cua nhau
+
+ Ancestors: parent cua nut hay parent cua parent cua
+  nut
+
+ Descending: child cua nut, hay child cua child cua nut
+    2.1.4 Cu phap XPATH
+
+Cu phap  Mô ta
+Tên nut  Truy xut ên tt ca nut con cua nut co tên khai bao
+
+/        Truy xut bt âu t root
+
+//       Truy xut ên tt ca cac nut con  vi  tri bt ky cua
+
+         nut hiên hanh
+
+.        Truy xut nút hiên hành
+
+..       Truy xut nut parent cua nut hiên hanh
+
+@        Truy xut thuôc tinh
+2.1.4 Cu phap XPATH
+
+ Vi du chung ta co file XML sau:
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+   <bookstore>
+         <book>
+                <title lang="en">Harry Potter</title>
+                <author>J K. Rowling</author>
+                <year>2005</year>
+                <price>29.99</price>
+        </book>
+
+  </bookstore>
+2.1.4 Cu phap XPATH
+
+ Bookstore :    Chon tt ca các nut con cua the
+  <bookstore>.
+
+ /bookstore : Truy xut the <bookstore>.
+
+Ghi chú: khi chúng ta dùng du "/" ê bt âu 1 XPATH,
+thi ng dn o se là ng dn tuyêt i.
+
+ bookstore/book : Chon hêt tt ca các the <book> la the con
+  cua the <bookstore> (chi di 1 cp).
+
+ //book : Chon hêt tt ca các the <book> không quan tâm 
+  cp nao, tinh t the root.
+
+ bookstore//book : Chon hêt tt ca cac the <book> là con
+  cua the <bookstore> không quan tâm  cp nào.
+
+ //@lang : Chon hêt tt ca các thuôc tinh co tên la "lang".
+    2.1.4 Cu phap XPATH
+
+ /bookstore/book[1]: Truy xut the <book> âu tiên la the con cua the
+  <bookstore>.
+
+  Lu ý: i vi trinh duyêt IE5 hoc cao hn the con âu tiên bt âu t 0,
+  tuy nhiên theo chuân W3C, the con âu tiên bt âu t 1
+
+ /bookstore/book[last()]: Truy xut the <book> cui cung la the con cua the
+  <bookstore>
+
+ /bookstore/book[position()<3] :Truy xut 2 the con <book> âu tiên cua
+  the <bookstore>
+
+ //title[@lang] : Truy xut tt ca cac the <title> co thuôc tinh tên "lang" tinh
+  t root
+
+ //title[@lang="eng"]: Truy xut tt ca cac the <title> co thuôc tinh tên
+  "lang" va gia tri cua thuôc tính nay "eng"
+
+ /bookstore/book[price>35.00] : Truy xut tt ca cac the <book> la the con
+  cua the bookstore tha mãn iêu kiên la trong the <book> nay co the con
+  <price> va giá tri cua <price> la 1 s ln hn 35
+
+ /bookstore/book[price>35.00]/title : Truy xut ên tt ca the <title> la the
+  con cua the <book> tha mãn iêu kiên trên
+ 2.1.4 Cu phap XPATH
+
+Cac ky t ai diên:
+
+Ky t Y nghia       Vi d     Kêt qua
+
+*  Tng ng tt ca /bookstore/* Truy xut tt ca cac
+
+   cac element              element con cua the
+
+                            <boookstore>
+
+                   //*      Truy xut tt ca cac
+
+                            element trong XML
+
+
+@* Tng ng tt ca /title[@*] Truy xut tt ca các the
+
+   cac thuôc tinh           <title> co bt ky thuôc
+
+                            tính nao
+
+node() Tng ng nut //node()  Truy xut tt ca nut trong
+           bt ky            XML (Bao gôm element,
+                            text, attribute...)
+2.1.4 Cu phap XPATH
+
+Ví d:
+//book/title |//book/price : truy xut tt ca cac the
+
+  <title> va the <price> la the con cua tt ca các the
+  <book>
+//title | //price: truy xut tt ca cac the <title> va the
+  <price> trong XML
+/bookstore/book/title | //price: truy xut tt ca cac the
+  <title> la con cua the <book>, the <book> là con
+  cua the <bookstore> va tt ca cac the <price> trong
+  XML
+2.2 Cac dang mô hinh phân tich d liêu
+
+     D liêu trong XML có thê c phân tich da trên
+       nhiêu mô hinh khac nhau. Co 3 mô hinh chinh dung ê
+       phân tich d liêu trong XML:
+
+     Mô hinh tuyên tinh (Linear): theo mô hinh nay d
+       liêu c duyêt theo dang ng thng, mô hinh chi
+       phu hp vi cac dang d liêu tinh không co s thay
+       ôi.
+
+         Vi du nh ta mun tim thông tin trong 1 cun sach trong
+          th viên chung ta bt âu t chu ê cua sach, ên tên
+          sach, ên trang th my cua sach va dong th my. Tuy
+          nhiên nêu cun sach o c tai ban hay chuyên sang
+          dang khac thi mô hinh nay không con thich hp.
+2.2 Cac dang mô hinh phân tich d liêu
+
+     Mô hinh cây (Tree Model): nh chung ta ã biêt
+       XML co dang cu truc phân cp vi thê chung ta co thê
+       biêu diên d liêu trong XML theo cu truc cây. Cu
+       nay co u iêm la chung ta co thê xac inh c cac
+       mi quan hê gia cac phân t vi nhau.
+2.2 Cac dang mô hinh phân tich d liêu
+2.2 Cac dang mô hinh phân tich d liêu
+
+     Mô hinh ôi tng: Mô hinh i tng XML la tâp
+       hp cac i tng dung ê truy xut va thao tac vi
+       cac d liêu trong XML. Trong mô hinh nay d liêu
+       cung c tô chc thanh dang cu truc cây cung vi
+       cac nut. Cac i tng co nhiêu thuôc tinh va phng
+       thc ê chung ta co thê quet cu truc cây XML va cac
+       phân t trong cây.
+2.3 B phân tích - Parsers
+
+ 2.3.1 Khai niêm
+  Parser là 1 goi phân mêm, 1 th viên hay 1 công cu
+  dung ê trc hêt phân tich d liêu trong file XML va
+  sau o chuyên ôi d liêu này thanh dang d liêu ma
+  cac phân mêm khac có thê s dung c.
+2.3.2 Cac ky thuât phân tich
+
+ Co 3 ky thuât phân tich d liêu XML
+
+  Phân tich da trên s kiên: theo ky thuât nay d liêu
+  trong XML se c oc tuân t t trên xung. Mi lân
+  oc 1 phân cua d liêu se c a vao phân tich vi du
+  nh 1 element. Simple API for XML (SAX) va
+  Streaming API for XML (StAX) c xây dng trên
+  ky thuât nay
+
+  Phân tich da trên ôi tng: theo ky thuât nay d
+  liêu trong XML se c oc va phân tich trên bô nh
+  theo s ô cây XML. Document Object Model (DOM)
+  c xây dng theo ky thuât nay.
+2.3.2 Cac ky thuât phân tich
+
+    DOM                            Nhc iêm
+
+u iêm                              Viêc phân tich chi làm 1 lân
+                                   Tn bô nh
+Dê dàng s dung
+Dê dang quét cac phân t trong XML
+Co thê truy xut ngu nhiên
+
+ SAX và StAX
+
+u iêm                              Nhc iêm
+
+It tn bô nh, StAX dê lam hn SAX    Không có công cu ê quet cac phân t
+                                   trong XML
+                                   Không thê truy xut ngu nhiên
+                                   Không h tr namespace, không thê
+                                   thêm sa xoa XML
+    2.4 Gii thiêu vê DOM
+
+ 2.4.1 Khai niêm
+
+  La môt phng phap tiêp cân d liêu t XML, trong o tt ca cac
+  thanh phân cua XML nh the, thuôc tinh, text... êu c xem
+  nh la cac i tng. Da vao cac i tng nay ma chung ta co
+  thê trich xut thông tin, thay ôi thông tin hay truy vn thông tin
+  da vao các ham mà i tng cung cp.
+
+  W3C DOM la tiêu chuân ma W3School gii thiêu. Tiêu chuân
+  này không phu thuôc vao hê iêu hanh hay ngôn ng lâp trinh.
+  W3C DOM c chia lam 3 phân:
+
+    Core DOM la tâp hp các i tng dùng cho cu trúc 1 vn ban;
+    XML DOM la tâp hp các i tng dung cho cu truc 1 vn ban
+
+     XML;
+    HTML DOM la tâp hp cac i tng dung cho cu truc 1 vn ban
+
+     HTML.
+2.4.2 Cac ôi tng trong DOM
+
+ Tt ca cac thanh phân trong XML êu c xem nh
+  la 1 "node". Trong o root la document node, cac the la
+  element node, thuôc tinh la attribute node, text la text
+  node, ghi chu la comment node....
+
+ Khi parser oc XML thanh i tng DOM trên bô
+  nh chung ta se co 1 cu truc cây vi cac i tng la
+  cac node va trên cu truc nay chung ta se thy mi
+  quan hê phân tâng gia cac node. Trên cung la the root
+  (document node) t node nay chung ta co the re nhanh
+  ên cac tâng thp hn cua cu truc cây cho ên khi
+  chung ta cham ti text node la tâng thp nht cua cu
+  truc nay.
+2.4.2 Cac ôi tng trong DOM
+
+ Mi quan hê gia các node c mô ta bng thuât ng
+  "parent" va "child" (cha và con). Thuât ng "leaf
+  node" dung ê chi cac node không co child node.
+2.4.2 Cac ôi tng trong DOM
+
+ Câu truc DOM oc t file XML trên
+2.4.2 Cac ôi tng trong DOM
+
+        Chú ý: Do DOM la tiêu chuân cua W3School
+  không phu thuc vao ngôn ng lâp trinh, do o tât ca
+  cac ngôn ng lâp trinh êu co th dung tiêu chuân nay
+   oc d liêu t XML.
+2.4.3 Tìm hiu cac phng thc,
+thuc tinh ca DOM trong .NET
+
+ Bô phân tich d liêu XML parser oc toan bô d liêu
+  XML, va chuyên no thanh cac i tng object ê co
+  thê x lý dê dang hn.
+
+ Trong th viên .NET co cac namespace va cac class h
+  tr XML gôm co System.Xml và 4 namespace con là
+  system.Xml.Schema, System.Xml.Serialization,
+  System.Xml.Xpath, va System.Xml.Xsl. Tât ca
+  namespace nay nm trong file System.Xml.dll.
+2.5 Cai t x ly trong DOM
+
+ Th viên .NET cung cp nhiêu lp h tr cho viêc x
+  lý d liêu XML theo cu truc cây nh :
+
+    XmlNode
+    XmlDocument
+2.5.1 Lp XmlNode
+
+ Lp XmlNode la môt lp tru tng. No biêu diên môt
+  phn t nh la môt nut cua cây trong tai liêu XML. Lp
+  nay inh nghia ây u cac phng thc va thuôc tinh ê
+  biêu diên cho môt nut cua tai liêu va cho phep duyêt qua
+  tng nut trên cây. No cung cung cp cac phng thc h
+  tr cho viêc chèn, sa va xoa cac nut trên tai liêu.
+
+ Có các thuôc tinh
+
+    ChildNodes
+    FirstChild
+    LastChild
+    HasChildNodes
+    ParentNode
+    PreviousSibling
+    NextSibling .
+2.5.1 Lp XmlNode
+
+ Có các phng thc
+
+    CreateNavigator()
+    Appendchilds
+    InsertAfter
+    InsertBefore
+    RemoveAll
+    RemoveChild
+    ReplaceChild
+2.5.2 Lp XmlDocument
+
+ Lp XMLDocument biêu diên cho mt tài liu XML,
+  la lp dn xut t lp XMLNode. No h tr tt ca cac
+  phng thc thuôc tinh cho viêc x lý d liêu XML.
+
+ Các phng thc:
+
+    Load() hoc LoadXml() :ê oc toàn bô d liêu. Tham
+     s truyên vào Load() có th là string, stream, TextReader,
+     hoc XmlReader.
+
+    Save() ê lu tr
+2.5.3 oc d liêu t file XML
+
+ Ví du: có file employees1.xml, oc file và lu vào 1
+  file test.xml tng ng
+        string filename = @"D:/employees1.xml";
+          XmlDocument xmlDoc = new
+  XmlDocument();
+          xmlDoc.Load(filename);
+          XmlTextWriter writer = new
+        XmlTextWriter("D://test.Xml", null);
+          writer.Formatting = Formatting.Indented;
+          xmlDoc.Save(writer);
+2.5.5 Lp XmlElement
+
+ Lp XmlElement biêu diên cho mt phn t trong tài
+  liêu XML, lp nay c dn xut t lp
+  XmlLinkedNode.
+2.5.5 Lp XmlElement
+
+ Bang sau mô ta cac phng thc h tr trong lp
+  XmlElement.
+
+Tên phng thc Mô ta
+
+GetAttribute  Tr v giá tr ca thuc tính
+
+HasAttribute  Kim tra mt nút có tn ti thuc tính nào không?
+
+RemoveAll     Xóa tt c các phn t và các thuc tính con ca
+              nút hin ti.
+
+RemoveAllAttribute Xóa tt c các thuc tính.
+s
+
+RemoveAttributeAt Xóa các thuc tính da vào ch mc ca thuc tính
+                             trong tp các thuc tính.
+
+RemoveAttributeNo Xóa mt nút thuc tính.
+de
+
+SetAttribute  Thiêt lâp gia tri cho thuôc tinh c chi inh.
+2.5.6 Tìm kiêm các phn t
+
+ DOM h tr môt s phng thc h tr cho viêc tim
+  kiêm môt phân t hoc nut.
+
+    Phng thc GetElementByTagName() cho phép tìm
+     kiêm tt ca cac phân t vi tên c chi inh.
+
+    Phng thc SelectNodes() cho phep tim kiêm cac nut
+     c chi inh.
+
+    Phng thc SelectSingleNode() cho phep tim kiêm môt
+     nut c chi inh.
+2.5.6 Tìm kiêm các phn t
+
+ Phng thc GetElementByTagName() Phng thc
+  nay tra vê tt ca cac nut co tên ging vi tag name. Gia
+  tri tra vê co kiêu la XmlNodeList ­ Lp nay biêu diên
+  cho tâp hp cac i tng XmlNode.
+
+  Xây dng ng dung gôm 1 textbox ê nhâp tên tag cân
+  ly:
+
+    1 listbox ê hiên thi danh sach cac nut co tag tim c
+    1 textbox ê hiên thi nôi dung cua nut o.
+    1 button ê thc thi câu lênh dung ê ly nut thông qua
+
+     tên tag.
+private void button1_Click(object sender, EventArgs e)
+     {
+        //làm sach listbox
+        listBox1.Items.Clear();
+        //m tài liêu XML
+        XmlDocument doc = new XmlDocument();
+        doc.Load("d:\\employees1.xml");
+        //a tt ca cac nut tim c qua tên tag vào nodelist
+        XmlNodeList nodelist;
+        nodelist = doc.GetElementsByTagName(textBox1.Text);
+        //i lân lt qua tng node cua nodelist va a no vao listbox
+        foreach (XmlNode node in nodelist)
+        {
+           listBox1.Items.Add(node.InnerText);
+
+        }
+     }
+   2.5.6 Tìm kiêm các phn t
+
+ Phng thc SelectNodes() Lp XmlDocument h tr
+  phng thc SelectNodes() cho phep s dung cac biêu thc
+  Xpath ê tim kiêm cac nut. Kêt qua tra vê co kiêu
+  XmlNodeList.
+
+ng dung bao gôm:
+  -1 textbox ê iên tên cua 1 ngi nao o
+  -2 radio button: 1 ê chon tim kiêm theo tên, 1 ê chon tim
+  kiêm theo ho.
+  -2 button
+  -4 label
+  -1 combobox ê hiên thi mã nhân viên (employeeid) tng
+  ng vi nhân viên mun tìm.
+private void button1_Click(object sender, EventArgs e)
+     {
+          //m tp tin employees.xml
+
+   XmlDocument doc = new XmlDocument();
+   doc.Load("d:\\employees1.xml");
+   //nu chn radio button "Tên"
+   if (radioButton1.Checked == true) {
+
+      //chn phn t employee nào mà có firstname nào = <textbox1.Text>
+      //tr v các nút employee hp l vào bin nodelist
+      bientoancuc.nodelist =
+  doc.SelectNodes("/employees/employee[./firstname/text() = '" +
+  textBox1.Text + "']");
+   }
+   //nu chn radio button "H"
+   if (radioButton2.Checked) {
+      //chn phn t employee nào có lastname nào = <textbox1.Text>
+      //tr v các nút employee hp l vào bin nodelist
+     bientoancuc.nodelist =
+  doc.SelectNodes("/employees/employee[./lastname/text() = '" +
+  textBox1.Text + "']");
+   }
+ foreach (XmlNode node in bientoancuc.nodelist)
+{
+
+   comboBox1.Items.Add(node.Attributes["employeeid"].Value);
+}
+comboBox1.SelectedIndex = 0;
+
+   }
+   private void button2_Click(object sender, EventArgs e)
+   {
+
+      //label FirstName = giá tr nm gia cp tag <firstname>...</firstname>
+      label1.Text =
+bientoancuc.nodelist[comboBox1.SelectedIndex].ChildNodes[0].InnerText;
+    //label LastName = giá tr nm gia cp tag <lastname>...</lastname>
+      label2.Text =
+bientoancuc.nodelist[comboBox1.SelectedIndex].ChildNodes[1].InnerText;
+   //label HomePhone = giá tr nm gia cp tag <homephone>...</homephone>
+      label3.Text =
+bientoancuc.nodelist[comboBox1.SelectedIndex].ChildNodes[2].InnerText;
+    //label notes = giá tr nm gia cp tag <notes>...</notes>
+      label4.Text =
+bientoancuc.nodelist[comboBox1.SelectedIndex].ChildNodes[3].InnerText;
+2.5.6 Tìm kiêm các phn t
+
+ Phng thc SelectSingleNode()
+
+  Phng thc SelectSingleNode() tng t nh phng
+  thc SelectNodes() nhng khac nhau kêt qua tra vê.
+  Vi selectNodes, tra vê la môt tâp hp cac node co
+  kiêu d liêu la XmlNodeList trong khi o
+  SelectSingleNode tra vê duy nht môt nut, la nut âu
+  tiên c tim thy.
+
+Ví du tng t: SelectNode();
+2.5.7 Lây giá tr ca nút gôc
+
+ Thuôc tính DocumentElement tra vê giá tri cua nút
+  gc cua tài liêu XML .
+
+ Ví du sau cho phép ly nút gc employees cua file
+  employees1.xml
+        XmlDocument xmlDoc = new
+  XmlDocument();
+          xmlDoc.Load("d://employees1.xml");
+          //ly giá tr node gc xut ra label 1
+          XmlElement root;
+          root= xmlDoc.DocumentElement;
+          label1.Text = root.Name;
+2.5.8 Lây giá tr ca nút cha
+
+ Thuôc tinh ParentNode c xây dng ê ly gia tri nut
+  cha cua nut hiên hành
+
+ Ví du: ly giá tri node cha cua node tell
+  XmlDocument xmlDoc = new XmlDocument();
+   xmlDoc.Load("d://employees1.xml");
+
+//ly giá tr ca node cha ca node tell
+  XmlNode node =
+  xmlDoc.SelectSingleNode("/employees/employee/ho
+  mephone/tell[text() = '0905330487']");
+   XmlNode parent = node.ParentNode;
+   label3.Text = parent.Name;
+2.5.9 Duyêt qua các phn t
+
+ Thông qua cac thuôc tinh h tr nh ChildNodes là
+  môt tâp hp cac nut con cua môt nut cha bt ky, ta co
+  thê truy câp ên tng nut thông qua cac chi muc.
+
+ Thuôc tính Count cho biêt tông s phân t có trong tâp
+  hp.
+
+ Ví d: oc qua tt ca các node tìm ra node có giá tri
+  firstname nh textBox1 nhâp vào
+2.5.9 Duyêt qua các phn t
+
+XmlDocument xmlDoc = new XmlDocument();
+          xmlDoc.Load("d://employees1.xml");
+         // êm s node co trong tâp hp
+          int length = xmlDoc.DocumentElement.ChildNodes.Count;
+          for (int i = 0; i < length; i++)
+          {
+             XmlNode node =
+
+   xmlDoc.DocumentElement.ChildNodes[i];
+            // xut ra label nhng node co gia tri tên nh textBox1 nhâp vao
+             if (node.ChildNodes[0].InnerText == textBox1.Text)
+             {
+                label1.Text=node.Name + " - " + node.InnerText;
+             }
+
+          }
+2.5.10 Cp nht giá tr ca nút
+
+ ê co thê câp nhât cho môt nut ta cân truy câp ti nut
+  hay cac phân t o va co thê s dung thuôc tinh
+  InnerText ê thay ôi gia tri text.
+
+ Chú ý: Sau thao tác cp nht d liu, bt buc phi
+  gi hàm Save()  thc hin lu kt qu chnh sa.
+
+ Vi du 1: S dung biêu thc Xpath ê truy câp ên
+  chinh xac môt phân t mun câp nhât d liêu.
+2.5.10 Cp nht giá tr ca nút
+
+        Cp nht 1 node
+         XmlDocument xmlDoc = new XmlDocument();
+          xmlDoc.Load("d://employees1.xml");
+
+         // tim node co gia tri tell nh yêu câu va xut ra label1
+          XmlNode node =
+  xmlDoc.SelectSingleNode("employees/employee/homepho
+  ne/tell[text()='0905330487']");
+          label1.Text="Before: " + node.Name + ": " +
+  node.InnerText;
+          // thay giá tr bng 9 và in ra label2
+          node.InnerText = "9";
+          label2.Text="After: " + node.Name + ": " +
+  node.InnerText;
+
+         // lu vao file mi
+          xmlDoc.Save("d://employee.xml");
+2.5.10 Cp nht giá tr ca nút
+
+        Cp nht nhiêu node
+        XmlDocument xmlDoc = new XmlDocument();
+          xmlDoc.Load("d://employees1.xml");
+          XmlNode node1 =
+  xmlDoc.SelectSingleNode("employees/employee[@emplo
+  yeeid='1']");
+
+          label1.Text = node1.ChildNodes[0].InnerText;
+          node1.ChildNodes[0].InnerText = "Trân";
+          label2.Text = node1.ChildNodes[1].InnerText;
+          node1.ChildNodes[1].InnerText= "Nguyên";
+          label3.Text = node1.ChildNodes[2].InnerText;
+          node1.ChildNodes[2].InnerText= "0511894651";
+          xmlDoc.Save("d://employ.xml");
+2.5.11 Xóa nút
+
+ ê xoa môt nut t tâp hp cac nut ChildNodes, lp
+  XmlNode cung cp cac phng thc h tr cho viêc
+  xóa các nút.
+
+Chú ý: Phái xác nh mi quan h gia các nút (cha ­
+  con)  có th xóa nút con ra khi nút cha.
+
+- Phng thc RemoveChild() cho phep xoa 1 nút.
+- Phng thc RemoveAll() cho phep xoa nut hiên tai va
+
+  ca nut con cua no.
+2.5.11 Xóa nút
+
+ Xóa 1 nút ­ RemoveChild()
+Phng thc removeChild() c s dung ê xoa môt
+
+  nut chi inh.
+Khi môt nut c xoa, tt ca cac nut con cua nut bi xoa
+
+  cung bi xoa theo.
+   2.5.11 Xóa nút
+
+ Xóa 1 node
+        XmlDocument xmlDoc=new XmlDocument();
+         xmlDoc.Load("d:\\employ.xml");
+         XmlNode node=
+
+  xmlDoc.SelectSingleNode("/employees/employee[@employeeid
+  ='2']");
+
+         if (node != null)
+         {
+         // Nút xóa la con cua nut gc
+         xmlDoc.DocumentElement.RemoveChild(node);
+         }
+         xmlDoc.Save("d:\\employ.xml");
+2.5.11 Xóa nút
+
+ Xóa nhiu node
+        XmlDocument xmlDoc=new XmlDocument();
+         xmlDoc.Load("d:\\employ.xml");
+       xmlDoc.DocumentElement.RemoveAll();
+       xmlDoc.Save(filename);
+2.5.12 Thêm mt nút
+
+ S dung phng thc AppendChild() ê thêm mi
+  môt nut vao tâp d liêu XML. Tham s truyên co
+  kiêu d liêu la XmlNode. Ngoai ra, phng thc
+  CreateABC() c s dung ê tao ra cac kiêu nut
+  tng ng (CreateComment, CreateElement,
+  CreateAttribute ...).
+XmlDocument xmlDoc = new XmlDocument();
+  xmlDoc.Load("d:\\employ.xml");
+  XmlElement employee = xmlDoc.CreateElement("employee");
+  XmlElement firstname = xmlDoc.CreateElement("firstname");
+  XmlElement lastname = xmlDoc.CreateElement("lastname");
+  XmlElement homephone = xmlDoc.CreateElement("homephone");
+
+  XmlAttribute employeeid = xmlDoc.CreateAttribute("employeeid");
+  employeeid.Value = "5";
+
+  XmlText txtFirstname = xmlDoc.CreateTextNode("Nguyen");
+  XmlText txtLastname = xmlDoc.CreateTextNode("Minh");
+  XmlText txtHomephone = xmlDoc.CreateTextNode("0914422179");
+firstname.AppendChild(txtFirstname);
+lastname.AppendChild(txtLastname);
+homephone.AppendChild(txtHomephone);
+
+employee.Attributes.Append(employeeid);
+employee.AppendChild(firstname);
+employee.AppendChild(lastname);
+employee.AppendChild(homephone);
+
+xmlDoc.DocumentElement.AppendChild(employee);
+xmlDoc.Save("d:\\employ.xml");
+2.5.12 Thêm mt nút
+
+ Ngoai phng thc AppendChild() c s dung ê
+  thêm mi môt nut con vao nut ã tôn tai trc o. Hai
+  phng thc InsertAfter() và InsertBefore() cung co ý
+  nghia tng t.
+
+hocvien.InsertBefore(d_sql, d_xml);
+Vi du trên thc hiên thêm mi môt nut d_sql nm trc
+
+  nút d_xml.
+Nêu tham s th 2 không c chi inh (null), thì nút
+
+  d_sql s c chèn vao v trí sau cung
+    2.5.13 Xóa mt thuc tính
+
+ DOM h tr nhiêu ham Remove() va RemoveAt() cho viêc xoa
+  mt thuc tính. Nhng tham s truyên vao ham Remove co kiu
+  XmlAttribute còn hàm RemoveAt là ch mc, v trí ca thuc
+  tính.
+
+ Phng thc Remove()
+
+xmlDoc.Load(filename);
+XmlNode node =
+
+  xmlDoc.SelectSingleNode("/employees/employee[@employeeid
+  =,,5']");
+XmlAttribute att = node.Attributes["employeeid"];
+node.Attributes.Remove(att);
+xmlDoc.Save(filename);
+2.5.13 Xóa mt thuc tính
+
+ Phng thc RemoveAt()
+xmlDoc.Load(filename);
+XmlNode node =
+
+  xmlDoc.SelectSingleNode("/employees/employee[@e
+  mployeeid=,,5']");
+node.Attributes.RemoveAt(1);
+xmlDoc.Save(filename);
+ Ngoài ra có hàm RemoveAll() con c dung ê xoa
+  tt ca thuôc tinh.
+ Chú ý: Khi xoa thuôc tinh phai xac inh c thuôc
+  tinh o thuôc tâp cac thuôc tinh cua phân t nao.
+2.5.14 Thêm các thuc tính vào mt nút
+
+   DOM h tr cac phng thc, thuôc tinh cho viêc
+     thêm môt thuôc tinh.
+
+   Phng thc SetAttribute()
+     Phng thc nay yêu câu 2 tham s truyên vao co kiêu
+     String.
+
+  Tham s th 1: tên thuôc tính mun thêm vào.
+  Tham s th 2: giá tri cua thuôc tính.
+2.5.14 Thêm các thuc tính vào mt nút
+
+ Phng thc SetAttribute()
+ XmlDocument xmlDoc = new XmlDocument();
+ xmlDoc.Load("d:\\employ.xml");
+XmlElement employee =
+
+   xmlDoc.CreateElement("employee");
+employee.SetAttribute("employeeid", "6");
+xmlDoc.DocumentElement.AppendChild(employee);
+xmlDoc.Save ("d:\\employ.xml");
+2.5.14 Thêm các thuc tính vào mt nút
+
+ Phng thc SetAttributeNode()
+XmlDocument xmlDoc = new XmlDocument();
+ xmlDoc.Load("d:\\employ.xml");
+XmlElement employee = xmlDoc.CreateElement("employee");
+XmlAttribute employeeid =
+
+   xmlDoc.CreateAttribute("employeeid");
+employeeid.Value = "8";
+employee.SetAttributeNode(employeeid);
+xmlDoc.DocumentElement.AppendChild(employee);
+xmlDoc.Save ("d:\\employ.xml");
+2.5.14 Thêm các thuc tính vào mt nút
+
+      Phng thc Append()
+
+    XmlDocument xmlDoc = new XmlDocument();
+    xmlDoc.Load("d:\\employ.xml");
+
+    XmlElement employee =
+       xmlDoc.CreateElement("employee");
+
+    XmlAttribute employeeid =
+       xmlDoc.CreateAttribute("employeeid");
+
+    employeeid.Value = "12345";
+    employee.Attributes.Append(employeeid);
+    xmlDoc.DocumentElement.AppendChild(employee);
+    xmlDoc.Save ("d:\\employ.xml");
+2.5.14 Thêm các thuc tính vào mt
+nút
+
+ Chú ý: Nêu thuôc tinh o ã tôn tai, phng thc
+  setAttribute() s ghi è gia tr ã tn ti trc o.
+2.5.15 Chèn thêm d liêu vào nút text
+
+ Phng thc insertData() c dùng chèn d liêu vao
+  trong nút d liêu text.
+
+ Phng thc insertData() có 2 tham s:
+
+    offset ­ Vi tri bt âu c chèn vao.
+    string ­ Chui gia tri c chèn.
+XmlDocument xmlDoc = new XmlDocument();
+         xmlDoc.Load("d:\\employ.xml");
+         XmlText node = (XmlText)xmlDoc.SelectSingleNode(
+         "employees/employee[./firstname/text()='Nguyen
+
+  Duy']/firstname").ChildNodes[0];
+         label1.Text="Truoc: " + node.Value;
+         node.InsertData(7, "Ngoc ");
+         label2.Text="Sau: " + node.Value;
+         xmlDoc.Save("d:\\employ.xml");
+2.5.16 Sao chép phn t trong DOM
+
+ Hàm cloneNode() tao môt nut sao ging vi nut c
+  chi inh.
+
+ Hàm cloneNode() co môt tham s (true hoc false).
+  Tham s nay chi inh ban sao cua nut gc co cha tt
+  ca cac thuôc tinh va cac nut con cua nut gc không.
+2.5.16 Sao chép phn t trong DOM
+
+XmlDocument xmlDoc = new XmlDocument();
+xmlDoc.Load("d:\\employ.xml");
+XmlNode node=xmlDoc.SelectSingleNode(
+
+         "employees/employee[./firstname/text()='Nguyen
+  Duy']/firstname");
+XmlNode newNode = node.CloneNode(true);
+label1.text=newNode.InnerXml;
+

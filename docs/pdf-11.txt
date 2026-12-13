@@ -1,0 +1,429 @@
+DOM VÀ X LÝ XML VI JAVASCRIPT
+                   XML DOM VI JAVASCRIPT
+
+ XML DOM nh ngha mt chun truy cp và thao tác trên
+   các tài liu XML.
+
+ Tt c các phn t XML có th c truy cp thông qua
+   XML DOM.
+
+ XML DOM nh ngha các i tng, thuc tính và phng
+   thc ca tt c các phn t XML.
+
+ XML DOM là:
+ Mt mô hình i tng chun cho XML
+ Mt giao din lp trình chun cho XML
+ c lp nn tng và ngôn ng
+ Mt chun W3C
+Nói cách khác: XML DOM là mt chun  ly ra, thay i,
+thêm hoc xóa các phn t XML.
+
+2  SE-PRO
+                   Ly giá tr ca phn t XML
+
+Dòng code sau s ly giá tr text ca phn t
+(th) <title> u tiên trong tài liu XML:
+txt =
+xmlDoc.getElementsByTagName("title")[0].childNodes[0].n
+odeValue;
+
+3  SE-PRO
+          Ti mt tpXML
+
+Tp XML c s dng trong ví d di ây là books.xml.
+
+Ví d di ây c "books.xml" vào xmlDoc và ly giá tr
+
+text ca phn t <title> u tiên trong books.xml:
+
+<!DOCTYPE html>  xmlDoc - i tng XML DOM c to bi parser.
+
+<html>                  getElementsByTagName("title")[0] - ly phn
+                        t <title> u tiên
+<body>
+                        childNodes[0] - phn t con u tiên
+<p id="demo"></p>       ca <title> (text node)
+
+<script>   nodeValue - giá tr ca nút (text ca chính nó)
+
+var xhttp = new XMLHttpRequest();
+
+xhttp.onreadystatechange = function() {
+
+    if (xhttp.readyState == 4 && xhttp.status == 200) {
+
+    myFunction(xhttp);
+
+    }
+
+};
+
+4                                                        SE-PRO
+                      Ti mt tpXML
+
+Tp XML c s dng trong ví d di ây là books.xml.
+
+Ví d di ây c "books.xml" vào xmlDoc và ly giá tr
+
+text ca phn t <title> u tiên trong books.xml:
+
+xhttp.open("GET", "books.xml", true);
+
+xhttp.send();
+
+function myFunction(xml) {
+
+      var xmlDoc = xml.responseXML;
+
+      document.getElementById("demo").innerHTML =
+
+xmlDoc.getElementsByTagName("title")[0].childNodes[0].n
+
+odeValue;      xmlDoc - i tng XML DOM c to bi parser.
+
+}              getElementsByTagName("title")[0] - ly phn
+               t <title> u tiên
+</script>
+
+</body>  childNodes[0] - phn t con u tiên ca <title> (text
+
+</html>        node)
+
+            nodeValue - giá tr ca nút (text ca chính nó)
+
+   5                                                      SE-PRO
+                            Ti mt tpXML
+
+xmlDoc - i tng XML DOM c to bi parser.
+getElementsByTagName("title")[0] - ly phn
+t <title> u tiên
+childNodes[0] - phn t con u tiên ca <title> (text
+node)
+nodeValue - giá tr ca nút (text ca chính nó)
+
+6                                                  SE-PRO
+                        Ti mt chui XML
+
+   Ví d sau ây s ti mt chui vào mt i tng XML
+   DOM và trích xut các thông tin ca nó vi JavaScript:
+
+<html>
+<body>
+<p id="demo"></p>
+<script>
+var text, parser, xmlDoc;
+
+text = "<bookstore><book>" +
+
+"<title>Everyday Italian</title>" +
+
+"<author>Giada De Laurentiis</author>" +
+
+"<year>2005</year>" +
+
+"</book></bookstore>";
+
+parser = new DOMParser();
+
+xmlDoc = parser.parseFromString(text,"text/xml");
+
+document.getElementById("demo").innerHTML =
+
+xmlDoc.getElementsByTagName("title")[0].childNodes[0].nodeValue;
+
+</script>
+
+7                                                       SE-PRO
+                          Giao din lp trình
+
+DOM mô hình hóa XML nh mt tp các nút ca i
+tng. Các nút có th c truy cp bi JavaScript hoc
+các ngôn ng lp trình khác. Trong bài này, chúng ta s
+dng JavaScript.
+Giao din lp trình vi DOM c nh ngha bi mt tp
+các thuc tính và phng thc chun.
+Thuc tính (properties) thng liên quan ti mt s th
+nh : nodename là "book"...
+Phng thc (methods) thng liên quan n mt s th
+c hoàn thành nh : delete "book"...
+
+8  SE-PRO
+                     Các thuc tính XML DOM
+
+1 s thuc tính c trng:
+x.nodeName - tên ca x
+x.nodeValue - giá tr ca x
+x.parentNode - nút cha ca x
+x.childNodes - các nút con ca x
+x.attributes - các nút thuc tính ca x
+Chú ý: Trong danh sách trên, x là mt node i tng.
+
+9                                                 SE-PRO
+                   Các phng thc XML DOM
+
+x.getElementsByTagName(name) - ly tt c các phn t
+có tên tag là name
+x.appendChild(node) - chèn mt node con vào x
+x.removeChild(node) - xóa mt node con khi x
+
+Chú ý: Trong danh sách trên, x là mt node i tng.
+
+10  SE-PRO
+           XML DOM Nodes - Nút trong XML DOM
+
+Trong DOM, mi th trong tài liu XML là mt nút (node).
+Nút DOM
+Thông qua DOM, mi th trong tài liu XML là mt node:
+Toàn b tài liu là 1 nút tài liu
+Mi phn t XML là 1 nút phn t
+Text trong các phn t XML là các nút text
+Mi thuc tính là 1 nút thuc tính
+Các chú thích là nút chú thích
+
+11  SE-PRO
+          XML DOM Nodes - Nút trong XML DOM
+
+                                       </book>
+
+Ví d DOM                               <book category="web">
+
+Hãy xem tp XML sau (books.xml):        <title lang="en">XQuery Kick
+
+<?xml version="1.0" encoding="UTF-8"?> Start</title>
+
+<bookstore>                            <author>James McGovern</author>
+
+<book category="cooking">              <author>Per Bothner</author>
+
+<title lang="en">Everyday Italian</title> <author>Kurt Cagle</author>
+
+<author>Giada De Laurentiis</author> <author>James Linn</author>
+
+<year>2005</year>                      <author>Vaidyanathan
+
+<price>30.00</price>                   Nagarajan</author>
+
+</book>                                <year>2003</year>
+
+<book category="children">             <price>49.99</price>
+
+<title lang="en">Harry Potter</title>  </book>
+
+<author>J K. Rowling</author>          <book category="web"
+
+<year>2005</year>                      cover="paperback">
+
+<price>29.99</price>                   <title lang="en">Learning XML</title>
+
+                                       <author>Erik T. Ray</author>
+
+                                       <year>2003</year>
+
+                                       <price>39.95</price>
+
+                                       </book>
+
+                                       </bookstore>
+
+12                                                            SE-PRO
+                XML DOM Nodes - Nút trong XML DOM
+
+ Nút gc (root) trong file XML  trên có tên là <bookstore>.
+   Tt c các nút khác trong tài liu c cha bi
+   nút <bookstore>.
+
+ Nút gc <bookstore> cha 4 nút <book> (4 cun sách khác
+   nhau).
+
+ Nút <book> u tiên cha 4 nút: <title>, <author>, <year>,
+   và <price>; mi nút bao gm 1 nút text, "Everyday Italian",
+   "Giada De Laurentiis", "2005", và "30.00".
+
+13  SE-PRO
+    XML DOM Nodes - Nút trong XML DOM
+
+Text luôn c lu tr trong nút Text
+
+Mt li ph bin trong x lý DOM là cho rng nút phn t cha
+
+text. Tuy nhiên, text ca nút phn t c t trong nút text.
+
+Trong ví d này: <year>2005</year>, nút phn t <year> cha
+
+1 nút text vi giá tr là "2005".
+
+"2015" không phi là giá tr ca phn t <year> !
+
+XML DOM Node Tree - S  cây ca node XML DOM
+
+XML DOM xem tài liu XML nh mt cây cu trúc. Cây cu
+
+trúc này c gi là node-tree.
+
+Tt c các nút có th c truy cp thông qua cây. Ni dung
+
+ca chúng có th c thay i hoc xóa và các phn t mi
+
+có th c to.
+
+Cây nút th hin mt tp các nút và s kt ni gia chúng.
+
+Cây bt u vi nút gc (root) và các nhánh ti các nút text 
+
+cp  thp nht ca cây:
+
+14                                                  SE-PRO
+                XML DOM Nodes - Nút trong XML DOM
+
+Nút con u tiên và con cui cùng
+<bookstore>
+
+ <book category="cooking">
+   <title lang="en">Everyday Italian</title>
+   <author>Giada De Laurentiis</author>
+   <year>2005</year>
+   <price>30.00</price>
+
+ </book>
+</bookstore>
+Trong on XML  trên, có th thy phn t <title> là phn t
+con u tiên(first child) ca phn t <book>, và phn
+t <price> là phn t con cui cùng ca phn t <book>.
+Hn na, phn t <book> là nút cha ca các phn
+t <title>, <author>, <year>, và <price>.
+
+15  SE-PRO
+                XML DOM Nodes - Nút trong XML DOM
+
+Truy xut DOM
+Truy xut gián tip
+Thao tác truy xut các nút gián tip theo v trí trên cây DOM
+còn c gi là duyt cây DOM (DOM Tree traversal).
+Mi nút trên cây DOM u có 6 thuc tính quan h  giúp
+truy xut gián tip theo v trí ca nút:
+Node.parentNode: tham chiu n nút cha ca nút hin ti, và
+nút cha này là duy nht cho mi nút. Do ó, nu cn tìm ngun
+gc sâu xa ca 1 nút, ta phi ni thuc tình nhiu ln, ví
+d Node.parentNode.parentNode.
+
+16  SE-PRO
+    XML DOM Nodes - Nút trong XML DOM
+
+Truy xut DOM
+
+Truy xut gián tip
+
+Node.childNodes: tham chiu n các nút con trc tip ca
+
+nút hin ti, và kt qu là 1 mng các i tng. Lu ý rng,
+
+các nút con không b phân bit bi loi nút, nên kt qu mng
+
+tr v có th bao gm nhiu loi nút khác nhau.
+
+Node.firstChild: tham chiu n nút con u tiên ca nút hin
+
+ti, và tng ng vi vic gi Node.childNodes[0].
+
+Node.lastChild: tham chiu n nút con cui cùng ca nút hin
+
+ti, và tng ng vi vic gi
+
+Node.childNodes[Element.childNodes.length-1].
+
+Node.nextSibling: tham chiu n nút anh em nm lin k sau
+
+vi nút hin ti.
+
+Node.previousSibling: tham chiu n nút anh em nm lin k
+
+trc vi nút hin ti.
+
+17                                                   SE-PRO
+                XML DOM Nodes - Nút trong XML DOM
+
+Truy xut trc tip
+Truy xut trc tip nhanh hn, và n gin hn khi không
+cn phi bit nhiu v quan h và v trí ca nút. Có 3 phng
+thc  truy xut trc tip c h tr  mi trình duyt:
+document.getElementById('id_cn_tìm')
+document.getElementsByTagName('div')
+document.getElementsByName('tên_cn_tìm')
+
+18  SE-PRO
+                XML DOM Nodes - Nút trong XML DOM
+
+To thêm hoc di chuyn DOM vi appendChild
+mi nút trên cây cu trúc DOM u bt ngun sâu xa t nút
+gc và bt buc phi có 1 nút cha. Do ó, v bn cht, khi 1
+DOM mi c to ra, nó n l 1 mình và không th s dng
+c nh các phn t DOM thông thng. Ch sau khi tìm 1
+nút khác trên cây DOM  làm cha cho nó (s dng
+nút_cha.appendChild(nút_con)) thì quá trình to thêm DOM
+hoàn tt. Nu ã sn sàng  to vài nútcon thì hãy cùng
+nhau to vài nút mi vi 2 phng thc sau:
+document.createElement(tên_th_html): to 1 nút phn t t
+nút gc.
+document.createTextNode(chui_kí_t): to 1 nút vn bn t
+nút gc.
+
+19  SE-PRO
+                XML DOM Nodes - Nút trong XML DOM
+
+Khi to 1 nút mi nhng cha gán nút cha cho nó, nút ó s
+tn ti trong b nh m ca máy tính. s không th truy xut
+n nút ó c, tr khi ã lu tham chiu n nút ó bng
+1 bin.
+Mt lu ý khi to thêm DOM: nút mi c to s vn có các
+thuc tính và phng thc nh 1 nút DOM thc th. Tuy
+nhiên, các thuc tính ca nút mi s  trng thái rng hoc
+mc nh, nên s phi thit lp thêm các thuc tính cn thit.
+var babyDom = document.createElement('div');
+babyDom.id = 'Whatsapp';
+babyDom.class = 'OTP-Messenger';
+
+20  SE-PRO
+                XML DOM Nodes - Nút trong XML DOM
+
+var fatherDom = document.getElementById('Facebook');
+fatherDom.appendChild(babyDom);
+Phng thc appendChild còn c s dng  t chc "tái
+nh c" cho các nút DOM. Nu nh 1 nút DOM ang có 1 nút
+cha, nhng li c 1 nút cha khác "nhn nuôi" thông qua
+appendChild thì nó s ct út quan h vi nút cha c  v
+bên gia ình mi.
+
+21  SE-PRO
+                XML DOM Nodes - Nút trong XML DOM
+
+Loi b DOM vi removeChild
+Khi loi b 1 nút, nút ó vn s tn ti trong b nh m ca
+máy tính. s không th truy xut n nút ó c na, tr khi
+ã lu tham chiu n nút ó bng 1 bin.
+Khi loi b DOM, nút cha s s dng phng
+thc removeChild()  xoá b 1 hoc nhiu nút con:
+// Cách 1: Loi b 1 nút con khi bit nút cha và nút con
+var google = document.getElementById('Google');
+var motorola = document.getElementById('Motorola');
+google.removeChild(motorola);
+
+22  SE-PRO
+                XML DOM Nodes - Nút trong XML DOM
+
+Loi b DOM vi removeChild
+// Cách 2: Loi b 1 nút con khi ch bit nút con
+var whatsapp = document.getElementById('Whatsapp');
+if (whatsapp.parentNode) {
+
+ whatsapp.parentNode.removeChild(whatsapp);
+}
+
+// Cách 3: Loi b toàn b nút con
+var body = document.getElementsByTagName('body')[0];
+while (body.firstChild) {
+
+ body.removeChild(body.firstChild);
+}
+
+23                                                    SE-PRO
+

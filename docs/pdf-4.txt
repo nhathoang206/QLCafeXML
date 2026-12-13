@@ -1,0 +1,289 @@
+Bài 4. Chuyên i RDB data sang XML
+
+    A- TÓM TT LÝ THUYT
+
+LP TRÌNH NG DNG WINDOWS FORMS VI XML
+
+    I- LP XMLDOCUMENT
+    - Lp XmlDocument c khai báo trong name space System.Xml;
+    - Khai báo: XmlDocument XmlDoc = new XmlDocument() ;
+    - XmlElement node ; khai báo mt node ca cây, mt phn t XmlElement
+    - XmlNodeList list ; khai báo mt tp hp node ca cây xml
+
+        Các bin trên có th tr v i tng phù hp, hoc null
+
+1) Các thuc tính, gi s node là mt node:
+
+- xmlDoc.DocumentElement  tr v node gc ca XML Tree
+
+- node. Name              tên ca phn t XmlElement, tc tên th
+
+- node.ChildNodes         tp các node con ca node
+
+- node.InnerText          giá tr ca node lá
+
+2) Các phng thc
+- xmlDoc.Load(path) ; m tp XML và np d liu vào cây xml
+- xmlDoc.Save(path) ; lu tp XML t cây XML
+- xmlDoc.GetElementsByTagName(tag_name) ; tr v tp các node con có th
+
+    tag_name ca cây xml
+- xmlDoc.CreateElement(tag_name) ; to mt node, nhng cha gn vào cây
+
+- parentNode.AppendChild(node) ; gn node vào cây xml
+- parentNode.RemoveChild(node) ; xóa node ra khi cây xml
+
+- node.GetElementsByTagName(tag_name) ; tr v tp các node con có thê th
+    tag_name ca node
+
+- node.GetAttribute(att_name) ; tr v giá tr ca thuc tính att_name ca node
+- node.SetAttribute(att_name, value) ; gán giá tr ca thuc tính att_name ca
+
+    node
+
+    Trong các ng dng ta quan tâm: to node, truy cp phn t ca cây  ly d
+    liu, cp nht d liu cho các node (chèn, sa, xóa) và tìm kim node
+II- NG DNG WINDOWS FORMS
+
+c xây dng t lp Form (c khai báo trong System.Windows.Forms), form
+cha các i tng iu khin:
+Tên i tng     Tin t ca ... name  Thuc tính      Phng thc
+Label         Lbl                Text           Focus()
+LinkLabel     Lkl                Text
+Button        Btn                Text
+TextBox       Txt                Text
+ComboBox      Cbo                Text
+DataGridView  Dgv                (xem mã ngun)
+
+- Mi i tng chu s tác ng bi các s kin (event) phù hp, trong ch 
+    Design, khi DblClick lên i tng, VS s t phát sinh hàm x lý s kin thông
+    dung dng nht, nu mun xây dng hàm x lý s kin khác n nút trên
+    pane Properties.
+
+- Hàm x lý s kin có tên:
+            private void objectName_eventName(... ) {
+                     // code here
+            }
+
+- i tng ComboBox: khi NSD chn mt Item: s kin SelectedIndexChanged
+
+- i tng DataGridView: khi NSD chn mt cell: s kin CellContentClick
+    Khi Design chú ý 2 thuc tính:
+         ColumnHeaderDefaultCellStyle và
+         DefaultCellStyle
+
+    - Form có hai vn  quan trng:
+             Hàm dng: cha sn phng thc InitializeComponent(); c khi chy
+                  u tiên, có th b sung các hàm do NSD vit, và t sau hàm
+                  InitializeComponent().
+             Form_Load(): khi chy sau hàm dng, khi load form.
+
+        ...............................................
+
+Chng 3: Chuyn i d liu quan h sang XML
+
+I. Gii thiu: Tt c ngôn ng lp trình có th truy cp CSDL quan h u có th chuyn
+d liu quan h sang XML nh PHP, Java,...
+Riêng .NET có phng pháp c trng:
+     S dng giao din API ADO.NET
+     S dng câu lnh SQL: Select * from ... for XML auto [, elements]
+
+Vi ADO.NET có th truy cp vi các loi CSDL quan h thông qua các kt ni:
+SQLConnect, OLEDBConnect (Access, Excel) và ODBCConnect (phi có driver phù hp).
+Trong chng này ta ch nghiên cu v SQLServer.
+
+II. ADO.NET và SQLServer
+
+Khai báo name space: using System.Data.SqlClient;
+
+    1- i tng Connection
+
+    + Khai báo
+
+   string server = Environment.MachineName + "\\SQLExpress";
+    // Khai báo user, pass, db và server tùy theo máy và cài t
+     string user = "TH";
+     string pass = "1234";
+     string db = "ute";
+
+     string strCon = "Data Source=" + server + ";Initial Catalog=" + db +
+                        ";User ID=" + user + "; Password=" + pass+";Persist Security Info=true;";
+
+    SqlConnection con = new SqlConnection(strCon)
+
+    Nu ng nhp bng xác thc h iu hành Window s thit lp nh sau
+
+                  string strCon = "Server=DESKTOP-
+AN2NVCS\\EXPRESSQUAN;Database=ute;Integrated Security=True;";
+
+                    SqlConnection con = new SqlConnection(strCon);
+
+    + M kt ni:
+
+    try{ con.Open();} catch(SqlException ex) { MessageBox.Show(ex.ToString());}
+
+2- i tng DataAdapter
+    SqlDataAdapter da= new SqlDataAdapter(sql);
+
+3- i tng DataTable (  DataSet)
+
+DataTable dt = new DataTable();
+
+da.Fill(dt)  // np d liu t dataadapter vào datatable
+
+dgvRDB.DataSource=dt; // np d liu trong datatable vào grid
+
+4- Duyt datatable
+
+DataRow và DataColumn c khai báo trong name space System.Data
+
+foreach (DataRow row in dt.Rows) {
+          foreach (DataColumn col in dt.Columns) {
+             //S dng: col.ColumnName ; // tr v tên ct
+                  //S dng: row[col].ToString(); // tr v giá tr trong cell
+               }
+    }
+............................................
+
+    B- Mã ngun ng dng
+
+                                                                           Các i tng iu khin
+                                                                           Linllabel: lklRDB2GRID, lkl3XML_1, và
+                                                                           lkl3XML_2, lklViewXML
+
+                                                                           DataGrigView: dgvRDB, dgvXML
+
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Windows.Forms;
+using System.Data;
+
+// Khai báo thêm các namespace sau
+
+using System.Data.SqlClient;// Dùng cho SqlConnect, SqlDataAdapter
+
+using System.Xml;  // Dùng cho XmlDocument
+
+using System.Diagnostics; // Dùng cho Pricess.Start()
+
+using System.IO;   // Dùng cho lp Path
+
+namespace Chapter3_SQLSERVER2XML
+{
+
+       public partial class Form1 : Form
+       {
+
+              SqlConnection con;
+              string sql = "";
+              SqlDataAdapter da;
+              string path = "student.xml";
+
+public Form1(){
+       InitializeComponent();
+
+       // Khai báo thêm các hàm t to
+       InitGrid(dgvXML);
+       Connect();
+}
+
+private void Connect(){
+       // Kt ni n CSDL SQL Server
+string strCon = "Server=DESKTOP-AN2NVCS\\EXPRESSQUAN;Database=ute;Integrated
+Security=True;";
+
+                    con = new SqlConnection(strCon);
+                       /*
+                     string server = Environment.MachineName + "\\SQLExpress";
+                     string user = "TH";
+                     string pass = "1234";
+                     string db = "ute";
+                     // Các khai báo trên tùy thuc PC và s cài t SQL Server
+                       string strCon = "Data Source=" + server + ";Initial Catalog=" +
+                               db + ";User ID=" + user + "; Password=" + pass +
+                               ";Persist Security Info=true;";
+                     con = new SqlConnection(strCon);
+                       */
+
+              }
+
+              private void InitGrid(DataGridView dgv){
+                     // nh dng DataGridView
+                     if (dgv.Name == "dgvXML")
+                     {
+                             dgv.ColumnCount = 4;
+                             dgv.Columns[0].Name = "Code";
+                             dgv.Columns[1].Name = "Name";
+                             dgv.Columns[2].Name = "Class";
+                             dgv.Columns[3].Name = "Address";
+                     }
+                     dgv.Columns[0].Width = 70;
+                     dgv.Columns[1].Width = 170;
+                     dgv.Columns[2].Width = 75;
+                     dgv.Columns[3].Width = 170;
+
+              }
+
+              private void Form1_Load(object sender, EventArgs e){}
+
+              private void lklRDS2GRID_LinkClicked(object sender,
+                             LinkLabelLinkClickedEventArgs e)
+
+              {
+                     try
+                     {
+                             // M kt ni, truy vn, np d liu vào datatable và grid
+
+                             con.Open();
+                             sql = "Select * from student";
+                             da = new SqlDataAdapter(sql,con);
+                             DataTable dt=new DataTable();
+                             da.Fill(dt);
+                             dgvRDB.DataSource = dt; // np data vào grid
+                             InitGrid(dgvRDB);
+                     }
+                     catch (SqlException ex)
+                     {
+                             MessageBox.Show(ex.ToString());
+                     }
+              }
+
+              private void lkl2XML_1_LinkClicked(object sender,
+                     LinkLabelLinkClickedEventArgs e){
+                     // To tp XML t d liu trong datatable
+                     sql = "Select * from student for xml auto";
+                     da = new SqlDataAdapter(sql,con);
+                     DataTable dt = new DataTable();
+                     da.Fill(dt);
+                     string xml = "<?xml version='1.0'?><ute>";
+                     xml += dt.Rows[0].ItemArray[0].ToString() + "</ute>";
+                     XmlDocument XmlDoc = new XmlDocument();
+                     XmlDoc.LoadXml(xml); // np chui XML vào cây XML
+                     XmlDoc.Save(path);
+                     ViewXML(path);
+              }
+
+              void ViewXML(string path){
+                     // Xem tp XML, HTML trong trình duyt
+                       var fullpath = Path.GetFullPath(path);
+
+                    //Process.Start("IExplore.exe",fullpath);
+                    //Process.Start("firefox.exe", fullpath);
+                    Process.Start("Explorer.exe", fullpath);
+              }
+
+              private void lklViewXML_LinkClicked(object sender,
+                     LinkLabelLinkClickedEventArgs e)
+
+              {
+                     ViewXML(path);
+
+              }
+
+       }
+}
+

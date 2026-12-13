@@ -1,0 +1,20 @@
+﻿1	1_CoBan.pdf
+2	Bai 1. Xml_Chapter2_Console_Application1.pdf
+3	Bai 2. F_Xml_Chapter2_Windows_Application.pdf
+4	Bai 4a. XML và Chuyển đổi RDB data sang XML.pdf
+5	Bai 4b. Chuyen doi tu xml qua sqlserver.pdf
+6	Bai 5. XML_Chuong4_Thuc hành lớp XDocument.pdf
+7	Bai 6.F _ XDocument và LINQ.pdf
+8	BAI GIANG C#.pdf
+9	bài tập XML.pdf
+10	chuong 5.pdf
+11	chuong 6.pdf
+12	Chương 1 XML1.pdf
+13	CHƯƠNG 2 XML.pdf
+14	Chương 3 XML.pdf
+15	chương 4 XML.pdf
+16	chương 7. ung dung.pdf
+17	Cong nghe XML va Ung dung.pdf
+18	Học XML cơ bản và nâng cao.pdf
+19	XML_XPath_XQuery.pdf
+20	ĐCCT_5505135_Công Nghệ XML.pdf

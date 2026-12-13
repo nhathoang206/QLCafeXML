@@ -1,0 +1,90 @@
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+    var entity = Context.Request.Query["entity"].ToString();
+    if (controller == "Catalog" && string.IsNullOrEmpty(entity)) entity = "Mon";
+    var isAdmin = User.IsInRole("Admin");
+    string Active(bool selected) => selected ? "active" : "";
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#153e35" />
+    <title>@ViewData["Title"] · Cafe XML</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/cafe-theme.css" asp-append-version="true" />
+</head>
+<body class="@(User.Identity?.IsAuthenticated == true ? "app-page" : "auth-page")">
+<a class="skip-link" href="#main-content">Đến nội dung chính</a>
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <aside class="sidebar" id="app-sidebar" aria-label="Điều hướng chính">
+        <div class="sidebar-brand-row">
+            <a class="brand" asp-controller="Home" asp-action="Index" aria-label="Cafe XML · Tổng quan">
+                <span class="brand-mark"><svg class="ui-icon" aria-hidden="true"><use href="/images/icons.svg?v=20261211#cup" /></svg></span>
+                <span>cafe<span class="brand-light">xml</span><small>QUẢN LÝ QUÁN CÀ PHÊ</small></span>
+            </a>
+            <button class="sidebar-close icon-button" type="button" data-close-menu aria-label="Đóng menu"><svg class="ui-icon" aria-hidden="true"><use href="/images/icons.svg?v=20261211#close" /></svg></button>
+        </div>
+        <nav aria-label="Chức năng ứng dụng">
+            <div class="nav-caption">KHÔNG GIAN LÀM VIỆC</div>
+            <a class="@Active(controller == "Home")" aria-current="@(controller == "Home" ? "page" : null)" asp-controller="Home" asp-action="Index"><svg class="ui-icon" aria-hidden="true"><use href="/images/icons.svg?v=20261211#dashboard" /></svg>Tổng quan</a>
+            <a class="@Active(controller == "Invoices" && action == "Tables")" aria-current="@(controller == "Invoices" && action == "Tables" ? "page" : null)" asp-controller="Invoices" asp-action="Tables"><svg class="ui-icon" aria-hidden="true"><use href="/images/icons.svg?v=20261211#table" /></svg>Bàn phục vụ</a>
+            <a class="@Active(controller == "Invoices" && action != "Tables")" aria-current="@(controller == "Invoices" && action != "Tables" ? "page" : null)" asp-controller="Invoices" asp-action="Index"><svg class="ui-icon" aria-hidden="true"><use href="/images/icons.svg?v=20261211#invoice" /></svg>Hóa đơn</a>
+            <a class="@Active(controller == "Catalog" && entity == "Mon")" aria-current="@(controller == "Catalog" && entity == "Mon" ? "page" : null)" asp-controller="Catalog" asp-action="Index" asp-route-entity="Mon"><svg class="ui-icon" aria-hidden="true"><use href="/images/icons.svg?v=20261211#cup" /></svg>Thực đơn đồ uống</a>
+            @if (isAdmin)
+            {
+                <div class="nav-caption">QUẢN LÝ QUÁN</div>
+                <a class="@Active(controller == "Catalog" && entity == "LoaiMon")" asp-controller="Catalog" asp-action="Index" asp-route-entity="LoaiMon"><svg class="ui-icon" aria-hidden="true"><use href="/images/icons.svg?v=20261211#category" /></svg>Loại món</a>
+                <a class="@Active(controller == "Catalog" && entity == "Ban")" asp-controller="Catalog" asp-action="Index" asp-route-entity="Ban"><svg class="ui-icon" aria-hidden="true"><use href="/images/icons.svg?v=20261211#table" /></svg>Danh mục bàn</a>
+                <a class="@Active(controller == "Catalog" && entity == "NhanVien")" asp-controller="Catalog" asp-action="Index" asp-route-entity="NhanVien"><svg class="ui-icon" aria-hidden="true"><use href="/images/icons.svg?v=20261211#employee" /></svg>Nhân viên</a>
+                <a class="@Active(controller == "Admin" && action == "Accounts")" asp-controller="Admin" asp-action="Accounts"><svg class="ui-icon" aria-hidden="true"><use href="/images/icons.svg?v=20261211#shield" /></svg>Tài khoản</a>
+                <div class="nav-caption">DỮ LIỆU & BÁO CÁO</div>
+                <a class="@Active(controller == "Xml" && action != "Report")" asp-controller="Xml" asp-action="Index"><svg class="ui-icon" aria-hidden="true"><use href="/images/icons.svg?v=20261211#xml" /></svg>Trung tâm XML</a>
+                <a class="@Active(controller == "Xml" && action == "Report")" asp-controller="Xml" asp-action="Report"><svg class="ui-icon" aria-hidden="true"><use href="/images/icons.svg?v=20261211#chart" /></svg>Báo cáo LINQ</a>
+                <a class="@Active(controller == "Admin" && action == "Audit")" asp-controller="Admin" asp-action="Audit"><svg class="ui-icon" aria-hidden="true"><use href="/images/icons.svg?v=20261211#history" /></svg>Nhật ký thay đổi</a>
+                <a class="@Active(controller == "Admin" && action == "Backups")" asp-controller="Admin" asp-action="Backups"><svg class="ui-icon" aria-hidden="true"><use href="/images/icons.svg?v=20261211#archive" /></svg>Sao lưu SQL</a>
+            }
+        </nav>
+        <div class="sidebar-bottom"><span class="sidebar-bottom-icon"><svg class="ui-icon" aria-hidden="true"><use href="/images/icons.svg?v=20261211#cup" /></svg></span><div><strong>Chăm chút từng trải nghiệm.</strong><small>Một ngày thật tốt tại quán.</small></div></div>
+    </aside>
+    <button class="sidebar-backdrop" type="button" data-close-menu aria-label="Đóng menu điều hướng" tabindex="-1" hidden></button>
+    <div class="main-shell">
+        <header class="topbar">
+            <div class="topbar-location">
+                <button class="mobile-menu icon-button" type="button" aria-label="Mở menu" aria-controls="app-sidebar" aria-expanded="false"><svg class="ui-icon" aria-hidden="true"><use href="/images/icons.svg?v=20261211#menu" /></svg></button>
+                <span class="topbar-page">@ViewData["Title"]</span><span class="topbar-divider"></span><span class="topbar-date">@CafeClock.Today.ToString("dd.MM.yyyy")</span>
+            </div>
+            <div class="topbar-actions">
+                <form class="topbar-search" asp-controller="Catalog" asp-action="Index" method="get" role="search">
+                    <input type="hidden" name="entity" value="Mon" />
+                    <svg class="ui-icon" aria-hidden="true"><use href="/images/icons.svg?v=20261211#search" /></svg>
+                    <input name="q" aria-label="Tìm đồ uống nhanh" placeholder="Tìm một món uống..." autocomplete="off" />
+                    <button type="submit" aria-label="Tìm đồ uống"><svg class="ui-icon" aria-hidden="true"><use href="/images/icons.svg?v=20261211#arrow" /></svg></button>
+                </form>
+                <details class="account-menu">
+                    <summary aria-label="Mở tài khoản @User.Identity.Name"><span class="avatar">@User.Identity.Name![0].ToString().ToUpperInvariant()</span><span class="account-name">@User.Identity.Name<small>@(isAdmin ? "Quản trị viên" : "Nhân viên")</small></span><svg class="ui-icon account-chevron" aria-hidden="true"><use href="/images/icons.svg?v=20261211#chevron" /></svg></summary>
+                    <div class="account-popover"><span class="eyebrow">TÀI KHOẢN CỦA BẠN</span><strong>@User.Identity.Name</strong><a asp-controller="Account" asp-action="Password"><svg class="ui-icon" aria-hidden="true"><use href="/images/icons.svg?v=20261211#lock" /></svg>Đổi mật khẩu</a><form asp-controller="Account" asp-action="Logout" method="post"><button type="submit"><svg class="ui-icon" aria-hidden="true"><use href="/images/icons.svg?v=20261211#logout" /></svg>Đăng xuất</button></form></div>
+                </details>
+            </div>
+        </header>
+        <main class="page-content" id="main-content" tabindex="-1">
+            @if (TempData["Success"] is string ok) { <div class="alert alert-success" role="status"><svg class="ui-icon" aria-hidden="true"><use href="/images/icons.svg?v=20261211#check" /></svg><span>@ok</span></div> }
+            @if (TempData["Error"] is string error) { <div class="alert alert-danger" role="alert"><svg class="ui-icon" aria-hidden="true"><use href="/images/icons.svg?v=20261211#info" /></svg><span>@error</span></div> }
+            @RenderBody()
+        </main>
+        <footer class="page-footer"><span>cafe<strong>xml</strong></span><span>Quản lý gọn gàng. Phục vụ chu đáo.</span></footer>
+    </div>
+}
+else
+{
+    <main id="main-content" tabindex="-1">@RenderBody()</main>
+}
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

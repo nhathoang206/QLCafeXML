@@ -1,0 +1,158 @@
+﻿Bộ kiểm thử,Mã,Trường hợp,Kết quả,Phạm vi,Ghi chú
+XML,XML-001,XSD + nghiệp vụ: dữ liệu SQL gốc,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-002,"DataSet.ReadXml: 6 bảng, 15 món, 8 chi tiết",Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-003,LINQ join: doanh thu 275.000 đ / 8 dòng,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-004,LINQ lọc HD001 và tổng 75.000 đ,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-005,LINQ ngày và trạng thái,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-006,LINQ group Sum: Bạc xỉu 3 ly / 90.000 đ,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-007,XPath chọn nút,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-008,XPath count,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-009,XPath sum,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-010,XPath sai cú pháp bị từ chối,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-011,XSD từ chối giá âm,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-012,XSD từ chối số lượng 0,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-013,XSD từ chối khóa chính trùng,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-014,XSD từ chối khóa ngoại sai,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-015,XSD từ chối tên quá dài,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-016,Nghiệp vụ từ chối thành tiền sai,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-017,Nghiệp vụ từ chối tổng tiền sai,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-018,XML sai cú pháp,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-019,DTD / XXE bị từ chối,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-020,"XmlDocument thêm, đọc, sửa, xóa",Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-021,"XDocument thêm, sửa, xóa + LINQ tìm kiếm",Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-022,DOM không xóa loại đang tham chiếu,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-023,XDocument không xóa món đã bán,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-024,Khóa phiên bản ngăn ghi đè,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-025,Mã trùng bị từ chối,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-026,Chỉnh XML sai không ảnh hưởng tệp hiện tại,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-027,Xuất DataSet.WriteXml rồi ReadXml không mất dữ liệu,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-028,Bản sao lưu được tạo,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-029,XSLT thực đơn HTML có tên loại,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-030,XSLT tham số Data lọc mã món,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-031,XSLT hóa đơn nối chi tiết,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-032,XSLT danh sách nhân viên,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-033,XSLT escape dữ liệu,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-034,Tìm kiếm + loại + trạng thái XML,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-035,CRUD LoaiMon bằng dom,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-036,CRUD NhanVien bằng dom,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-037,CRUD Ban bằng dom,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-038,CRUD LoaiMon bằng linq,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-039,CRUD NhanVien bằng linq,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-040,CRUD Ban bằng linq,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-041,Nghiệp vụ từ chối ngày sinh tương lai,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-042,XSD từ chối trạng thái hóa đơn ngoài danh sách,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-043,LINQ XML món dưới 30.000 đ,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-044,LINQ XML khoảng giá kết hợp loại,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-045,LINQ trực tiếp XElement price-up,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-046,LINQ trực tiếp XElement price-down,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-047,"LINQ thống kê đủ loại, kể cả loại rỗng",Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-048,Báo cáo LINQ tổng số phần từ XML,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-049,Báo cáo LINQ tìm một phần mã,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-050,Từ chối khoảng giá sai,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-051,Từ chối khoảng ngày sai,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-052,"DOM lưu thật, instance mới đọc lại được",Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-053,XML không tồn tại trả lỗi có hướng dẫn,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-054,XSD thiếu được báo lỗi validation,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-055,XSLT lỗi không trả HTML thành công giả,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-056,Từ chối bàn Có khách không có hóa đơn đang mở,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-057,Từ chối ngày thu tiền trước ngày lập,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-058,Từ chối tiền mặt chưa đủ trong XML,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-059,LINQ báo cáo lọc theo ngày thu tiền thực tế,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-060,Phục hồi bản sao lưu XML từ giao diện service,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-061,Phục hồi không cho truy cập đường dẫn ngoài,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-062,Phục hồi kiểm tra phiên bản XML,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-063,Mật khẩu mới từ chối ngắn hoặc thiếu chữ/số,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-064,Mật khẩu được băm và kiểm tra bằng PasswordHasher,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-065,Quyền sửa danh mục được bảo vệ tại action,Đạt,XML trong thư mục kiểm thử riêng,
+XML,XML-066,Trang quản lý tài khoản chỉ dành cho Admin,Đạt,XML trong thư mục kiểm thử riêng,
+MVC,MVC-001,MVC render /,Đạt,MVC trong bộ nhớ; SQL fixture chỉ đọc,
+MVC,MVC-002,MVC render /Invoices/Tables,Đạt,MVC trong bộ nhớ; SQL fixture chỉ đọc,
+MVC,MVC-003,MVC render /Invoices/Detail/HD001,Đạt,MVC trong bộ nhớ; SQL fixture chỉ đọc,
+MVC,MVC-004,MVC render /Catalog?entity=Mon,Đạt,MVC trong bộ nhớ; SQL fixture chỉ đọc,
+MVC,MVC-005,MVC render /Catalog/Detail/M001,Đạt,MVC trong bộ nhớ; SQL fixture chỉ đọc,
+MVC,MVC-006,MVC render /Xml,Đạt,MVC trong bộ nhớ; SQL fixture chỉ đọc,
+MVC,MVC-007,MVC render /Xml/Report,Đạt,MVC trong bộ nhớ; SQL fixture chỉ đọc,
+MVC,MVC-008,MVC render /Xml/Html?type=menu,Đạt,MVC trong bộ nhớ; SQL fixture chỉ đọc,
+MVC,MVC-009,MVC render /Xml/Html?type=invoices,Đạt,MVC trong bộ nhớ; SQL fixture chỉ đọc,
+MVC,MVC-010,MVC render /Account/Password,Đạt,MVC trong bộ nhớ; SQL fixture chỉ đọc,
+MVC,MVC-011,Phân trang XML giữ đủ dữ liệu,Đạt,MVC trong bộ nhớ; SQL fixture chỉ đọc,
+MVC,MVC-012,Sắp xếp toàn bộ trước khi phân trang dom,Đạt,MVC trong bộ nhớ; SQL fixture chỉ đọc,
+MVC,MVC-013,Sắp xếp toàn bộ trước khi phân trang linq,Đạt,MVC trong bộ nhớ; SQL fixture chỉ đọc,
+MVC,MVC-014,Nhân viên xem chi tiết món và bàn phục vụ,Đạt,MVC trong bộ nhớ; SQL fixture chỉ đọc,
+MVC,MVC-015,Giao diện nhân viên ẩn nút sửa/xóa,Đạt,MVC trong bộ nhớ; SQL fixture chỉ đọc,
+MVC,MVC-016,Phân quyền server chặn nhân viên /Catalog/Edit?entity=Mon,Đạt,MVC trong bộ nhớ; SQL fixture chỉ đọc,
+MVC,MVC-017,Phân quyền server chặn nhân viên /Catalog?entity=Ban,Đạt,MVC trong bộ nhớ; SQL fixture chỉ đọc,
+MVC,MVC-018,Phân quyền server chặn nhân viên /Catalog?entity=Mon&source=xml,Đạt,MVC trong bộ nhớ; SQL fixture chỉ đọc,
+MVC,MVC-019,Phân quyền server chặn nhân viên /Xml,Đạt,MVC trong bộ nhớ; SQL fixture chỉ đọc,
+MVC,MVC-020,Phân quyền server chặn nhân viên /Admin/Accounts,Đạt,MVC trong bộ nhớ; SQL fixture chỉ đọc,
+MVC,MVC-021,Phân quyền server chặn nhân viên /Admin/Audit,Đạt,MVC trong bộ nhớ; SQL fixture chỉ đọc,
+MVC,MVC-022,CSRF chặn POST không có token,Đạt,MVC trong bộ nhớ; SQL fixture chỉ đọc,
+MVC,MVC-023,Biểu mẫu SQL không yêu cầu version XML khi dữ liệu sai,Đạt,MVC trong bộ nhớ; SQL fixture chỉ đọc,
+MVC,MVC-024,Thiếu version vẫn chặn ghi XML và không tạo bản ghi,Đạt,MVC trong bộ nhớ; SQL fixture chỉ đọc,
+MVC,MVC-025,XPath qua controller trả kết quả thật,Đạt,MVC trong bộ nhớ; SQL fixture chỉ đọc,
+MVC,MVC-026,XSD qua controller từ chối XML sai,Đạt,MVC trong bộ nhớ; SQL fixture chỉ đọc,
+MVC,MVC-027,XML qua HTTP từ chối DTD,Đạt,MVC trong bộ nhớ; SQL fixture chỉ đọc,
+MVC,MVC-028,XPath sai qua HTTP trả lỗi có hướng dẫn,Đạt,MVC trong bộ nhớ; SQL fixture chỉ đọc,
+MVC,MVC-029,Lưu XML sai phiên bản không ghi đè,Đạt,MVC trong bộ nhớ; SQL fixture chỉ đọc,
+MVC,MVC-030,Đồng bộ HTTP thiếu bước xem trước bị chặn,Đạt,MVC trong bộ nhớ; SQL fixture chỉ đọc,
+MVC,MVC-031,Upload không có tệp bị từ chối,Đạt,MVC trong bộ nhớ; SQL fixture chỉ đọc,
+MVC,MVC-032,Upload sai đuôi tệp bị từ chối,Đạt,MVC trong bộ nhớ; SQL fixture chỉ đọc,
+MVC,MVC-033,Upload quá 5 MB bị từ chối,Đạt,MVC trong bộ nhớ; SQL fixture chỉ đọc,
+MVC,MVC-034,Upload XML sai XSD không ghi đè tệp,Đạt,MVC trong bộ nhớ; SQL fixture chỉ đọc,
+MVC,MVC-035,Upload XML hợp lệ lưu và tạo bản sao,Đạt,MVC trong bộ nhớ; SQL fixture chỉ đọc,
+MVC,MVC-036,Tải XML và XSD đúng nội dung,Đạt,MVC trong bộ nhớ; SQL fixture chỉ đọc,
+MVC,MVC-037,Báo cáo XSLT nhân viên render qua HTTP,Đạt,MVC trong bộ nhớ; SQL fixture chỉ đọc,
+MVC,MVC-038,Chưa đăng nhập không xem được /,Đạt,MVC trong bộ nhớ; SQL fixture chỉ đọc,
+MVC,MVC-039,Chưa đăng nhập không xem được /Invoices/Tables,Đạt,MVC trong bộ nhớ; SQL fixture chỉ đọc,
+MVC,MVC-040,Chưa đăng nhập không xem được /Xml,Đạt,MVC trong bộ nhớ; SQL fixture chỉ đọc,
+MVC,MVC-041,Cây XML và danh sách phục hồi có giao diện,Đạt,MVC trong bộ nhớ; SQL fixture chỉ đọc,
+MVC,MVC-042,"Bản in dùng snapshot SQL hiện tại, không cần xuất XML",Đạt,MVC trong bộ nhớ; SQL fixture chỉ đọc,
+MVC,MVC-043,Ảnh WebP được phục vụ đúng loại nội dung,Đạt,MVC trong bộ nhớ; SQL fixture chỉ đọc,
+MVC,MVC-044,Giới hạn đăng nhập trả 429 sau 10 lần,Đạt,MVC trong bộ nhớ; SQL fixture chỉ đọc,
+IIS,UI-01,Trang bàn phục vụ,Đạt,IIS Express và SQL thật,Đạt
+IIS,UI-02,Danh sách hóa đơn,Đạt,IIS Express và SQL thật,Đạt
+IIS,UI-03,Danh mục loại món,Đạt,IIS Express và SQL thật,Đạt
+IIS,UI-04,Danh mục nhân viên,Đạt,IIS Express và SQL thật,Đạt
+IIS,UI-05,Thực đơn đồ uống,Đạt,IIS Express và SQL thật,Đạt
+IIS,UI-06,Danh mục bàn,Đạt,IIS Express và SQL thật,Đạt
+IIS,UI-07,Quản lý tài khoản,Đạt,IIS Express và SQL thật,Đạt: mở và đọc danh sách; không đổi mật khẩu tài khoản thật
+IIS,UI-08,Nhật ký thay đổi,Đạt,IIS Express và SQL thật,Đạt: có bản ghi migration V2
+IIS,UI-09,Danh sách sao lưu SQL,Đạt,IIS Express và SQL thật,Đạt: có bản sao lưu trước migration và trước đồng bộ
+IIS,UI-10,Trung tâm XML,Đạt,IIS Express và SQL thật,Đạt
+IIS,UI-11,Báo cáo LINQ,Đạt,IIS Express và SQL thật,"Đạt: 275.000đ, 8 dòng chi tiết, 9 phần đã bán"
+IIS,UI-12,Biểu mẫu đổi mật khẩu,Đạt,IIS Express và SQL thật,Đạt: hiển thị; không thực hiện đổi mật khẩu thật
+IIS,UI-13,Xuất SQL → XML làm mốc khôi phục,Đạt,IIS Express và SQL thật,"Đạt: 6 bảng nghiệp vụ, không có TaiKhoan; nội dung XML giữ nguyên so với trước kiểm tra"
+IIS,UI-14,XPath `count(/NewDataSet/Mon)`,Đạt,IIS Express và SQL thật,Đạt: trả 15
+IIS,UI-15,XSD từ chối giá âm,Đạt,IIS Express và SQL thật,Đạt: báo lỗi MinInclusive; không ghi vào tệp
+IIS,UI-16,Thêm loại món SQL có mã riêng,Đạt,IIS Express và SQL thật,Đạt
+IIS,UI-17,Sửa loại món và hiển thị ký tự HTML,Đạt,IIS Express và SQL thật,Đạt: chuỗi `<b>` được hiển thị dưới dạng văn bản
+IIS,UI-18,Ngày sinh tương lai,Đạt,IIS Express và SQL thật,"Đạt: trình duyệt chặn ngày 2099, max là 09/12/2026"
+IIS,UI-19,Thêm nhân viên SQL có mã riêng,Đạt,IIS Express và SQL thật,Đạt
+IIS,UI-20,Bàn Có khách nhưng không có hóa đơn,Đạt,IIS Express và SQL thật,Đạt: server từ chối
+IIS,UI-21,Thêm bàn trống SQL có mã riêng,Đạt,IIS Express và SQL thật,Đạt
+IIS,UI-22,Giá món âm,Đạt,IIS Express và SQL thật,Đạt: ràng buộc biểu mẫu không chấp nhận
+IIS,UI-23,Thêm món SQL có mã riêng,Đạt,IIS Express và SQL thật,Đạt
+IIS,UI-24,Tìm món theo mã vừa tạo,Đạt,IIS Express và SQL thật,Đạt: đúng 1 kết quả
+IIS,UI-25,Chi tiết món và ảnh,Đạt,IIS Express và SQL thật,Đạt: ảnh tải được
+IIS,UI-26,Sửa giá món thử,Đạt,IIS Express và SQL thật,Đạt: từ 12.500đ thành 15.000đ
+IIS,UI-27,Mở hóa đơn cho bàn thử,Đạt,IIS Express và SQL thật,"Đạt: HD004, bàn chuyển sang Có khách"
+IIS,UI-28,Gọi hai phần món thử,Đạt,IIS Express và SQL thật,Đạt: tổng 30.000đ
+IIS,UI-29,Sửa số lượng thành ba,Đạt,IIS Express và SQL thật,Đạt: tổng 45.000đ
+IIS,UI-30,Bỏ dòng món vừa tạo,Đạt,IIS Express và SQL thật,Đạt: hóa đơn trở về trống
+IIS,UI-31,Khách đưa 10.000đ cho hóa đơn 30.000đ,Đạt,IIS Express và SQL thật,"Đạt: từ chối thanh toán, hóa đơn vẫn mở"
+IIS,UI-32,Khách đưa 50.000đ,Đạt,IIS Express và SQL thật,"Đạt: thanh toán, ghi tiền thừa 20.000đ và khóa giao diện sửa"
+IIS,UI-33,Bản in hóa đơn lấy dữ liệu SQL mới nhất,Đạt,IIS Express và SQL thật,"Đạt: đúng HD004, ngày thu tiền, món, tổng, khách đưa và tiền thừa; không cần xuất XML trước đó"
+IIS,UI-34,Thanh toán giải phóng bàn,Đạt,IIS Express và SQL thật,Đạt: bàn trở về Trống
+IIS,UI-35,Thanh toán hóa đơn không có món,Đạt,IIS Express và SQL thật,Đạt: server từ chối
+IIS,UI-36,Hủy hóa đơn thử HD005,Đạt,IIS Express và SQL thật,Đạt
+IIS,UI-37,Hủy hóa đơn giải phóng bàn,Đạt,IIS Express và SQL thật,Đạt
+IIS,UI-38,Ghi nhận chuyển khoản trên HD006,Đạt,IIS Express và SQL thật,"Đạt: hóa đơn Đã thanh toán, tổng 15.000đ; không thực hiện giao dịch ngân hàng"
+IIS,UI-39,Bản in chuyển khoản,Đạt,IIS Express và SQL thật,"Đạt: ghi đúng phương thức, số lượng và ngày thu"
+IIS,UI-40,Xem trước khôi phục từ XML gốc,Đạt,IIS Express và SQL thật,"Đạt: đúng 9 thay đổi, tất cả chỉ xóa dữ liệu thử đã tạo"
+IIS,UI-41,Áp dụng khôi phục dữ liệu nghiệp vụ,Đạt,IIS Express và SQL thật,Đạt: nội dung trang Tổng quan trùng hoàn toàn với trước thử
+IIS,UI-42,Kiểm tra lại lỗi version sau sửa và restart IIS,Đạt,IIS Express và SQL thật,Đạt: chỉ còn thông báo nghiệp vụ đúng
+IIS,UI-43,Phân trang SQL,Đạt,IIS Express và SQL thật,"Đạt: 12 món ở trang 1, 3 món ở trang 2"
+IIS,UI-44,Sắp xếp giá SQL tăng dần,Đạt,IIS Express và SQL thật,Đạt: thứ tự tăng đúng trên trang đầu
+IIS,UI-45,Tìm ký tự `%`,Đạt,IIS Express và SQL thật,"Đạt: không bị coi là wildcard, trả 0 món"
+IIS,UI-46,Lọc loại L001,Đạt,IIS Express và SQL thật,Đạt: đúng 5 món cà phê
+SQL,SQL-001,UpgradeVerification trên database riêng,Bị chặn,Tiến trình công cụ,"Named Pipes lỗi 40, chưa tạo database thử; không tính là ca đạt"

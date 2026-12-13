@@ -1,0 +1,527 @@
+Bài thc hành 5: Lp XDocument
+
+Các i tng t trên xung, t trái qua ln lt có thuc tính name
+
+                                                                               :
+
+txtCode, txtName, txtClass, txtAddress và dgvStudents
+
+cboClass, btnFind, btnSort, btnNew, btnUpdate, btnDelete, btnNext, btnPre và btnQuit
+
+I. D liu, tp student.xml lu trong bin\debug\data
+
+<?xml version="1.0" encoding="utf-8"?>
+<ute>
+
+   <student code="S01" name="Phm Tun Anh" class="XML01" address="Qung Ninh" />
+   <student code="S02" name="ng Thu Anh" class="XML01" address="Hi Phòng" />
+   <student code="S03" name="Trn Quc Bo" class="XML02" address="Thái Bình" />
+   <student code="S04" name="Vi Vn ô" class="XML02" address="Nam nh" />
+   <student code="S05" name="Trng Hà Ân" class="XML03" address="Ninh Bình" />
+   <student code="S06" name="Nguyn Thúy Hng" class="XML03" address="Thanh Hóa" />
+   <student code="S07" name="Nguyn Thành Hip" class="XML03" address="Ngh An" />
+   <student code="S08" name="Trn Th Ngc Linh" class="XML03" address="Hà Tnh" />
+   <student code="S09" name="Nguyn Gia Minh" class="XML03" address="Qung Bình" />
+   <student code="S10" name="Trng Công Tun" class="XML03" address="Qung Tr" />
+   <student code="S11" name="A" class="B" address="C" />
+</ute>
+
+II. Mã ngun
+1. To lp th viên: Labrary.cs theo gi ý nh sau
+
+using System.Xml.Linq;
+using System.Data;
+namespace Bai5
+
+{
+    public class Library
+      {
+             public XDocument open(string url)
+             {
+                   //Hm load mt file xml vào i tng XDocument
+                   try
+                   {
+                          return XDocument.Load(url);
+                   }
+                   catch
+                   {
+             return null;
+      }
+}
+
+public void insert(string scode, string sname,string sclass, string saddress, string path)
+{
+
+      XDocument doc = open(path);
+      doc.Descendants("ute").Elements("student").Last().AddAfterSelf(new XElement("student",
+
+                                                                                         new XAttribute("code", scode),
+                                                                                         new XAttribute("name", sname),
+                                                                                         new XAttribute("class", sclass),
+                                                                                         new XAttribute("address", saddress)
+                                                                                         ));
+      doc.Save(path);
+
+}
+
+public void update(string scode, string sname, string sclass, string saddress, string path)
+{
+
+      XDocument doc = open(path);
+
+      if (doc.Descendants("student").Where(x => x.Attribute("code").Value.Equals(scode)).Count() == 1)
+      {
+
+             //Nu ã tn ti sn phm có ID này ri thì thc hin cp nht
+             XElement ele = doc.Descendants("student").Where(x => x.Attribute("code").Value.Equals(scode)).First();
+             ele.SetAttributeValue("name",sname);
+             ele.SetAttributeValue("class", sclass);
+             ele.SetAttributeValue("address", saddress);
+
+      }
+
+      doc.Save(path);
+
+}
+
+public XElement find(string scode,string path)
+{
+
+      XDocument doc = open(path);
+
+      var list = doc.Root.Nodes();
+
+      foreach (XElement el in list)
+      {
+
+             if (scode == el.Attribute("code").Value)
+             {
+
+                   return el;
+
+             }
+
+      }
+
+      return null;
+
+} // end of method
+
+public bool delete(string scode, string path)
+{
+
+      XDocument doc = open(path);
+
+      var list = doc.Root.Nodes();
+
+      foreach (XElement el in list)
+      {
+
+             if (scode == el.Attribute("code").Value)
+             {
+
+                // el.RemoveAll();
+                el.Remove();
+
+                   doc.Save(path);
+
+                   // el.Element("student").Remove(); sai
+                   // el.Element("student").RemoveNodes();
+
+                   return true;
+             }
+                   }
+
+                   return false;
+
+             } // end of method
+      }
+}
+
+2. To form StudenManager theo gi ý nh sau
+
+using System;                      // Dùng cho lp XDocument
+using System.Xml.Linq;
+using System.Drawing;              // Dùng cho hashtable
+using System.Windows.Forms;        // Dùng cho list, dictionary
+using System.Collections;
+using System.Collections.Generic;
+
+namespace Bai5
+{
+
+       public partial class StudentManager : Form
+       {
+
+              public string path = "../data/student.xml";
+              public XDocument doc;
+              public int current = 0; // dòng hin ti ca DataGridView
+              public int maxRow=0; // s dòng ca DataGridView=s phn t ca tp XML
+              public string gr = "All";
+
+public StudentManager(){
+       InitializeComponent();
+
+}
+
+public void initCombo(){
+       doc = XDocument.Load(path);
+       var list = doc.Descendants("student");
+
+string tmp = "All";
+this.cboClass.Items.Clear();
+this.cboClass.Items.Add("All");
+string group;
+
+ArrayList myClass = new ArrayList();
+
+foreach(XElement node in list){
+       group=node.Attribute("class").Value;
+       if(!tmp.Contains(group)){
+              tmp=tmp+","+group;
+              myClass.Add(group);
+       }
+
+}
+
+       myClass.Sort();
+       for (int i = 0; i < myClass.Count-1; i++)
+       {
+
+              this.cboClass.Items.Add(myClass[i]);
+       }
+}
+
+private void btnQuit_Click(object sender, EventArgs e)
+{
+       this.Close();
+}
+
+private void Form1_Load(object sender, EventArgs e)
+{
+
+       initGrid(gr);
+       grid2textbox(0);
+}
+
+public void grid2textbox(int cur)
+{
+
+       // a d liu dòng th cur lên textbox
+       this.txtCode.Text =
+
+                this.dgvStudents.Rows[cur].Cells[0].Value.ToString();
+       this.txtName.Text =
+
+                this.dgvStudents.Rows[cur].Cells[1].Value.ToString();
+       this.txtClass.Text =
+
+                this.dgvStudents.Rows[cur].Cells[2].Value.ToString();
+       this.txtAddress.Text =
+
+                this.dgvStudents.Rows[cur].Cells[3].Value.ToString();
+}
+
+public void initGrid(string gr)
+{
+
+       this.dgvStudents.ColumnCount = 4;
+       this.dgvStudents.Columns[0].Name = "Code";
+       this.dgvStudents.Columns[0].DefaultCellStyle
+
+              .Alignment = DataGridViewContentAlignment.MiddleCenter;
+       this.dgvStudents.Columns[0].HeaderCell
+
+              .Style.Alignment = DataGridViewContentAlignment.MiddleRight;
+       this.dgvStudents.Columns[0].Width = 85;
+
+       this.dgvStudents.Columns[1].Name = "Name";
+       this.dgvStudents.Columns[1].Width = 180;
+       this.dgvStudents.Columns[2].Name = "Class";
+       this.dgvStudents.Columns[2].DefaultCellStyle
+
+              .Alignment = DataGridViewContentAlignment.MiddleCenter;
+       this.dgvStudents.Columns[2].HeaderCell
+
+              .Style.Alignment = DataGridViewContentAlignment.MiddleRight;
+       this.dgvStudents.Columns[2].Width = 85;
+
+       this.dgvStudents.Columns[3].Name = "Address";
+       this.dgvStudents.Columns[3].Width = 180;
+
+       Library lb = new Library();
+       doc = lb.open(path);
+       var list = doc.Descendants("student");
+       string code, name, group, add = "";
+
+       this.dgvStudents.Rows.Clear();
+       foreach (XElement node in list)
+       {
+
+              group = node.Attribute("class").Value;
+              if (gr == group || gr == "All")
+              {
+
+                     code = node.Attribute("code").Value;
+                     name = node.Attribute("name").Value;
+                     add = node.Attribute("address").Value;
+                     this.dgvStudents.Rows.Add(code, name, group, add);
+              }
+       }
+       maxRow=this.dgvStudents.RowCount-1; // tr dòng tiêu 
+       initCombo();
+}
+
+private void btnQuit_Click_1(object sender, EventArgs e)
+{
+
+       this.Close();
+}
+
+private void btnFind_Click(object sender, EventArgs e)
+{
+
+       Library lb = new Library();
+       string code=this.txtCode.Text;
+       XElement node = lb.find(code, path);
+       emptyTextBox(true);
+
+       if (node == null)
+       {
+
+              MessageBox.Show("Node not found or Student Code is empty");
+       }
+       else
+       {
+
+              this.txtCode.Text = code;
+              this.txtName.Text = node.Attribute("name").Value;
+              this.txtClass.Text = node.Attribute("class").Value;
+              this.txtAddress.Text = node.Attribute("address").Value;
+       }
+}
+
+private void txtCode_TextChanged(object sender, EventArgs e)
+{
+
+       this.txtName.Text = "";
+       this.txtClass.Text = "";
+       this.txtAddress.Text = "";
+}
+
+private void btnNew_Click(object sender, EventArgs e)
+{
+
+       if (this.btnNew.Text == "New")
+       {
+
+              this.btnNew.Text = "Save";
+              this.btnNew.ForeColor = Color.Red;
+              emptyTextBox(true);
+              this.txtCode.Focus();
+       }
+       else
+       {
+              if (txtCode.Text != "" && txtName.Text != "" &&
+
+                                    txtClass.Text != "" && txtAddress.Text != "")
+              {
+
+                     this.btnNew.Text = "New";
+                     this.btnNew.ForeColor = Color.Black;
+                     Library lb = new Library();
+                     lb.insert(this.txtCode.Text, this.txtName.Text,
+
+                                        this.txtClass.Text, this.txtAddress.Text, path);
+                     initGrid(gr);
+              }
+                else
+                {
+
+                       MessageBox.Show("Không  trng mi fiels");
+                       this.txtCode.Focus();
+                }
+         }
+ }
+
+ public void emptyTextBox(bool ok)
+ {
+
+         if (ok)
+         {
+
+                this.txtCode.Text = "";
+         }
+         this.txtName.Text = "";
+         this.txtClass.Text = "";
+         this.txtAddress.Text = "";
+ }
+
+ private void btnDelete_Click(object sender, EventArgs e)
+ {
+
+       Library lb = new Library();
+       bool ok = false;
+       string code = this.txtCode.Text;
+       DialogResult result =
+
+              MessageBox.Show("You are sure to delete this node?",
+                                             "Important Question",
+                                             MessageBoxButtons.YesNo,
+                                             MessageBoxIcon.Question);
+
+       if (result == DialogResult.Yes && code.Trim()!="")
+       {
+
+              ok = lb.delete(code, path);
+       }
+
+       /* -------------- Chy tt, s dng LINQ ----------------
+       doc.Descendants("student")
+
+              .Where(x => (string)x.Attribute("code") == code)
+              .Remove();
+       doc.Save(path);
+       ---------------------------------------------------------*/
+
+       emptyTextBox(true);
+       initGrid(gr);
+       MessageBox.Show((ok == true ? "Removed!" :
+
+                                      "Don't remove or Node not found"));
+}
+
+ private void btnNext_Click(object sender, EventArgs e)
+ {
+
+         if (current < maxRow - 1){current++;}
+         else {current =0;}
+         grid2textbox(current);
+ }
+
+ private void btnPre_Click(object sender, EventArgs e)
+ {
+
+         if (current>0) { current--; }
+       else { current = maxRow-1; }
+       //MessageBox.Show(current.ToString());
+       grid2textbox(current);
+}
+
+private void btnUpdate_Click(object sender, EventArgs e)
+{
+
+       Library lb = new Library();
+       if (this.btnUpdate.Text=="Update")
+       {
+
+              this.txtName.Focus();
+              this.btnUpdate.Text = "Save";
+              this.btnUpdate.ForeColor = Color.Red;
+              this.txtCode.Enabled = false;
+       }
+       else if (this.btnUpdate.Text == "Save" &&
+
+                       this.txtName.Text != "" &&
+                       this.txtClass.Text != "" &&
+                       this.txtAddress.Text != "")
+       {
+              lb.update(this.txtCode.Text,
+                     this.txtName.Text,
+                     this.txtClass.Text,
+                     this.txtAddress.Text,
+                     path);
+              this.txtCode.Enabled = true;
+              this.btnUpdate.ForeColor = Color.Black;
+              initGrid(gr); grid2textbox(0);
+              this.btnUpdate.Text = "Update";
+       }
+              else
+              {
+                     MessageBox.Show("Không  trng các field",
+
+                             "Thông báo",
+                             MessageBoxButtons.OK,
+                             MessageBoxIcon.Information);
+                     this.txtName.Focus();
+              }
+}
+
+private void btnSort_Click(object sender, EventArgs e)
+{
+
+       MessageBox.Show("1- a d liu vào mng, sp mng, a li tp XML \n
+                           2- Dùng câu lnh LINQ, rt gn. S trình bày  chng sau.",
+
+       "Thông báo",
+       MessageBoxButtons.OK,
+       MessageBoxIcon.Information);
+
+       SortedDictionary<string, sv> student =
+                                      new SortedDictionary<string, sv>();
+
+       XDocument xdoc = new XDocument();
+       xdoc = XDocument.Load(path);
+       //var list = xdoc.Descendants("student");
+       var list =xdoc.Root.Nodes();
+       foreach (XElement el in list)
+       {
+
+              sv s = new sv();
+              string code = el.Attribute("code").Value;
+              string name = el.Attribute("name").Value;
+                      string group = el.Attribute("class").Value;
+                      string address = el.Attribute("address").Value;
+                      s.name = name;
+                      s.group = group;
+                      s.address = address;
+                      student.Add(code, s);
+               }
+               MessageBox.Show("Sorted Dictiary of Object",
+                      "Information",
+                      MessageBoxButtons.OK,
+                      MessageBoxIcon.Information);
+               XDocument doc = new XDocument(new XElement("dct"));
+               foreach (var p in student)
+               {
+                      XElement node = new XElement("student",
+
+                             new XAttribute("code", p.Key),
+                             new XAttribute("name", p.Value.name),
+                             new XAttribute("class", p.Value.group),
+                             new XAttribute("address", p.Value.address)
+                             );
+                      doc.Root.Add(node);
+               }
+               doc.Save(path);
+
+               initGrid(gr);
+               grid2textbox(0);
+        }
+
+        private void dgvStudents_CellContentClick(object sender,
+                               DataGridViewCellEventArgs e)
+
+        {
+               this.txtCode.Text=
+                        this.dgvStudents.CurrentRow.Cells[0].Value.ToString();
+               this.txtName.Text =
+                        this.dgvStudents.CurrentRow.Cells[1].Value.ToString();
+               this.txtClass.Text =
+                        this.dgvStudents.CurrentRow.Cells[2].Value.ToString();
+               this.txtAddress.Text =
+                        this.dgvStudents.CurrentRow.Cells[3].Value.ToString();
+
+        }
+
+        private void cboClass_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+               gr = this.cboClass.Text;
+               initGrid(gr);
+               grid2textbox(0);
+        }
+
+     }
+}
+

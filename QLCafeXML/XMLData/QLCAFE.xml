@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="utf-8"?>
+<NewDataSet>
+  <LoaiMon>
+    <MaLoai>L001</MaLoai>
+    <TenLoai>Cà phê</TenLoai>
+    <MoTa>Các loại cà phê</MoTa>
+  </LoaiMon>
+  <LoaiMon>
+    <MaLoai>L002</MaLoai>
+    <TenLoai>Trà</TenLoai>
+    <MoTa>Các loại trà</MoTa>
+  </LoaiMon>
+  <LoaiMon>
+    <MaLoai>L003</MaLoai>
+    <TenLoai>Nước ép</TenLoai>
+    <MoTa>Nước ép trái cây</MoTa>
+  </LoaiMon>
+  <LoaiMon>
+    <MaLoai>L004</MaLoai>
+    <TenLoai>Đá xay</TenLoai>
+    <MoTa>Các loại đồ uống đá xay</MoTa>
+  </LoaiMon>
+  <LoaiMon>
+    <MaLoai>L005</MaLoai>
+    <TenLoai>Sinh tố</TenLoai>
+    <MoTa>Các loại sinh tố</MoTa>
+  </LoaiMon>
+  <LoaiMon>
+    <MaLoai>L006</MaLoai>
+    <TenLoai>Nước ngọt</TenLoai>
+    <MoTa>Các loại nước ngọt</MoTa>
+  </LoaiMon>
+  <NhanVien>
+    <MaNV>NV001</MaNV>
+    <HoTen>Trần Nhật Hoàng</HoTen>
+    <GioiTinh>Nam</GioiTinh>
+    <NgaySinh>2006-01-01T00:00:00+07:00</NgaySinh>
+    <DiaChi>Hà Tĩnh</DiaChi>
+    <SDT>0901234567</SDT>
+    <ChucVu>Quản lý</ChucVu>
+  </NhanVien>
+  <NhanVien>
+    <MaNV>NV002</MaNV>
+    <HoTen>Nguyễn Văn An</HoTen>
+    <GioiTinh>Nam</GioiTinh>
+    <NgaySinh>2004-05-15T00:00:00+07:00</NgaySinh>
+    <DiaChi>Đà Nẵng</DiaChi>
+    <SDT>0912345678</SDT>
+    <ChucVu>Nhân viên</ChucVu>
+  </NhanVien>
+  <NhanVien>
+    <MaNV>NV003</MaNV>
+    <HoTen>Lê Thị Mai</HoTen>
+    <GioiTinh>Nữ</GioiTinh>
+    <NgaySinh>2005-08-20T00:00:00+07:00</NgaySinh>
+    <DiaChi>Quảng Nam</DiaChi>
+    <SDT>0987654321</SDT>
+    <ChucVu>Nhân viên</ChucVu>
+  </NhanVien>
+  <NhanVien>
+    <MaNV>NV004</MaNV>
+    <HoTen>Phạm Minh Đức</HoTen>
+    <GioiTinh>Nam</GioiTinh>
+    <NgaySinh>2004-11-10T00:00:00+07:00</NgaySinh>
+    <DiaChi>Đà Nẵng</DiaChi>
+    <SDT>0977777777</SDT>
+    <ChucVu>Nhân viên</ChucVu>
+  </NhanVien>
+  <Ban>
+    <MaBan>B001</MaBan>
+    <TenBan>Bàn 01</TenBan>
+    <TrangThai>Trống</TrangThai>
+  </Ban>
+  <Ban>
+    <MaBan>B002</MaBan>
+    <TenBan>Bàn 02</TenBan>
+    <TrangThai>Trống</TrangThai>
+  </Ban>
+  <Ban>
+    <MaBan>B003</MaBan>
+    <TenBan>Bàn 03</TenBan>
+    <TrangThai>Trống</TrangThai>
+  </Ban>
+  <Ban>
+    <MaBan>B004</MaBan>
+    <TenBan>Bàn 04</TenBan>
+    <TrangThai>Trống</TrangThai>
+  </Ban>
+  <Ban>
+    <MaBan>B005</MaBan>
+    <TenBan>Bàn 05</TenBan>
+    <TrangThai>Trống</TrangThai>
+  </Ban>
+  <Ban>
+    <MaBan>B006</MaBan>
+    <TenBan>Bàn 06</TenBan>
+    <TrangThai>Trống</TrangThai>
+  </Ban>
+  <Ban>
+    <MaBan>B007</MaBan>
+    <TenBan>Bàn 07</TenBan>
+    <TrangThai>Trống</TrangThai>
+  </Ban>
+  <Ban>
+    <MaBan>B008</MaBan>
+    <TenBan>Bàn 08</TenBan>
+    <TrangThai>Trống</TrangThai>
+  </Ban>
+  <Ban>
+    <MaBan>B009</MaBan>
+    <TenBan>Bàn 09</TenBan>
+    <TrangThai>Trống</TrangThai>
+  </Ban>
+  <Ban>
+    <MaBan>B010</MaBan>
+    <TenBan>Bàn 10</TenBan>
+    <TrangThai>Trống</TrangThai>
+  </Ban>
+  <Mon>
+    <MaMon>M001</MaMon>
+    <TenMon>Cà phê đen</TenMon>
+    <MaLoai>L001</MaLoai>
+    <DonGia>20000</DonGia>
+    <MoTa>Cà phê đen truyền thống</MoTa>
+    <HinhAnh>capheden.jpg</HinhAnh>
+    <TrangThai>Đang bán</TrangThai>
+  </Mon>
+  <Mon>
+    <MaMon>M002</MaMon>
+    <TenMon>Cà phê sữa</TenMon>
+    <MaLoai>L001</MaLoai>
+    <DonGia>25000</DonGia>
+    <MoTa>Cà phê sữa đá</MoTa>
+    <HinhAnh>caphesua.jpg</HinhAnh>
+    <TrangThai>Đang bán</TrangThai>
+  </Mon>
+  <Mon>
+    <MaMon>M003</MaMon>
+    <TenMon>Bạc xỉu</TenMon>
+    <MaLoai>L001</MaLoai>
+    <DonGia>30000</DonGia>
+    <MoTa>Bạc xỉu thơm béo</MoTa>
+    <HinhAnh>bacxiu.jpg</HinhAnh>
+    <TrangThai>Đang bán</TrangThai>
+  </Mon>
+  <Mon>
+    <MaMon>M004</MaMon>
+    <TenMon>Americano</TenMon>
+    <MaLoai>L001</MaLoai>
+    <DonGia>35000</DonGia>
+    <MoTa>Cà phê Americano</MoTa>
+    <HinhAnh>americano.jpg</HinhAnh>
+    <TrangThai>Đang bán</TrangThai>
+  </Mon>
+  <Mon>
+    <MaMon>M005</MaMon>
+    <TenMon>Cappuccino</TenMon>
+    <MaLoai>L001</MaLoai>
+    <DonGia>40000</DonGia>
+    <MoTa>Cappuccino</MoTa>
+    <HinhAnh>cappuccino.jpg</HinhAnh>
+    <TrangThai>Đang bán</TrangThai>
+  </Mon>
+  <Mon>
+    <MaMon>M006</MaMon>
+    <TenMon>Trà đào cam sả</TenMon>
+    <MaLoai>L002</MaLoai>
+    <DonGia>35000</DonGia>
+    <MoTa>Trà đào kết hợp cam và sả</MoTa>
+    <HinhAnh>tradao.jpg</HinhAnh>
+    <TrangThai>Đang bán</TrangThai>
+  </Mon>
+  <Mon>
+    <MaMon>M007</MaMon>
+    <TenMon>Trà chanh</TenMon>
+    <MaLoai>L002</MaLoai>
+    <DonGia>25000</DonGia>
+    <MoTa>Trà chanh thanh mát</MoTa>
+    <HinhAnh>trachanh.jpg</HinhAnh>
+    <TrangThai>Đang bán</TrangThai>
+  </Mon>
+  <Mon>
+    <MaMon>M008</MaMon>
+    <TenMon>Trà vải</TenMon>
+    <MaLoai>L002</MaLoai>
+    <DonGia>35000</DonGia>
+    <MoTa>Trà vải</MoTa>
+    <HinhAnh>travai.jpg</HinhAnh>
+    <TrangThai>Đang bán</TrangThai>
+  </Mon>
+  <Mon>
+    <MaMon>M009</MaMon>
+    <TenMon>Nước ép cam</TenMon>
+    <MaLoai>L003</MaLoai>
+    <DonGia>35000</DonGia>
+    <MoTa>Nước cam tươi</MoTa>
+    <HinhAnh>nuocepcam.jpg</HinhAnh>
+    <TrangThai>Đang bán</TrangThai>
+  </Mon>
+  <Mon>
+    <MaMon>M010</MaMon>
+    <TenMon>Nước ép dưa hấu</TenMon>
+    <MaLoai>L003</MaLoai>
+    <DonGia>35000</DonGia>
+    <MoTa>Nước ép dưa hấu</MoTa>
+    <HinhAnh>duahau.jpg</HinhAnh>
+    <TrangThai>Đang bán</TrangThai>
+  </Mon>
+  <Mon>
+    <MaMon>M011</MaMon>
+    <TenMon>Chocolate đá xay</TenMon>
+    <MaLoai>L004</MaLoai>
+    <DonGia>45000</DonGia>
+    <MoTa>Chocolate đá xay</MoTa>
+    <HinhAnh>chocolate.jpg</HinhAnh>
+    <TrangThai>Đang bán</TrangThai>
+  </Mon>
+  <Mon>
+    <MaMon>M012</MaMon>
+    <TenMon>Matcha đá xay</TenMon>
+    <MaLoai>L004</MaLoai>
+    <DonGia>45000</DonGia>
+    <MoTa>Matcha đá xay</MoTa>
+    <HinhAnh>matcha.jpg</HinhAnh>
+    <TrangThai>Đang bán</TrangThai>
+  </Mon>
+  <Mon>
+    <MaMon>M013</MaMon>
+    <TenMon>Sinh tố bơ</TenMon>
+    <MaLoai>L005</MaLoai>
+    <DonGia>40000</DonGia>
+    <MoTa>Sinh tố bơ</MoTa>
+    <HinhAnh>sinhtobo.jpg</HinhAnh>
+    <TrangThai>Đang bán</TrangThai>
+  </Mon>
+  <Mon>
+    <MaMon>M014</MaMon>
+    <TenMon>Sinh tố xoài</TenMon>
+    <MaLoai>L005</MaLoai>
+    <DonGia>40000</DonGia>
+    <MoTa>Sinh tố xoài</MoTa>
+    <HinhAnh>sinhtoxoai.jpg</HinhAnh>
+    <TrangThai>Đang bán</TrangThai>
+  </Mon>
+  <Mon>
+    <MaMon>M015</MaMon>
+    <TenMon>Coca Cola</TenMon>
+    <MaLoai>L006</MaLoai>
+    <DonGia>20000</DonGia>
+    <MoTa>Nước ngọt Coca Cola</MoTa>
+    <HinhAnh>coca.jpg</HinhAnh>
+    <TrangThai>Đang bán</TrangThai>
+  </Mon>
+  <HoaDon>
+    <MaHD>HD001</MaHD>
+    <MaBan>B001</MaBan>
+    <MaNV>NV001</MaNV>
+    <NgayLap>2026-10-01T08:30:00+07:00</NgayLap>
+    <TongTien>75000</TongTien>
+    <TrangThai>Đã thanh toán</TrangThai>
+    <NgayThanhToan>2026-10-01T08:30:00+07:00</NgayThanhToan>
+    <NgayThanhToanUocTinh>true</NgayThanhToanUocTinh>
+  </HoaDon>
+  <HoaDon>
+    <MaHD>HD002</MaHD>
+    <MaBan>B002</MaBan>
+    <MaNV>NV002</MaNV>
+    <NgayLap>2026-10-02T09:15:00+07:00</NgayLap>
+    <TongTien>95000</TongTien>
+    <TrangThai>Đã thanh toán</TrangThai>
+    <NgayThanhToan>2026-10-02T09:15:00+07:00</NgayThanhToan>
+    <NgayThanhToanUocTinh>true</NgayThanhToanUocTinh>
+  </HoaDon>
+  <HoaDon>
+    <MaHD>HD003</MaHD>
+    <MaBan>B003</MaBan>
+    <MaNV>NV003</MaNV>
+    <NgayLap>2026-10-03T14:20:00+07:00</NgayLap>
+    <TongTien>105000</TongTien>
+    <TrangThai>Đã thanh toán</TrangThai>
+    <NgayThanhToan>2026-10-03T14:20:00+07:00</NgayThanhToan>
+    <NgayThanhToanUocTinh>true</NgayThanhToanUocTinh>
+  </HoaDon>
+  <ChiTietHoaDon>
+    <MaHD>HD001</MaHD>
+    <MaMon>M001</MaMon>
+    <SoLuong>1</SoLuong>
+    <DonGia>20000</DonGia>
+    <ThanhTien>20000</ThanhTien>
+  </ChiTietHoaDon>
+  <ChiTietHoaDon>
+    <MaHD>HD001</MaHD>
+    <MaMon>M002</MaMon>
+    <SoLuong>1</SoLuong>
+    <DonGia>25000</DonGia>
+    <ThanhTien>25000</ThanhTien>
+  </ChiTietHoaDon>
+  <ChiTietHoaDon>
+    <MaHD>HD001</MaHD>
+    <MaMon>M003</MaMon>
+    <SoLuong>1</SoLuong>
+    <DonGia>30000</DonGia>
+    <ThanhTien>30000</ThanhTien>
+  </ChiTietHoaDon>
+  <ChiTietHoaDon>
+    <MaHD>HD002</MaHD>
+    <MaMon>M003</MaMon>
+    <SoLuong>2</SoLuong>
+    <DonGia>30000</DonGia>
+    <ThanhTien>60000</ThanhTien>
+  </ChiTietHoaDon>
+  <ChiTietHoaDon>
+    <MaHD>HD002</MaHD>
+    <MaMon>M006</MaMon>
+    <SoLuong>1</SoLuong>
+    <DonGia>35000</DonGia>
+    <ThanhTien>35000</ThanhTien>
+  </ChiTietHoaDon>
+  <ChiTietHoaDon>
+    <MaHD>HD003</MaHD>
+    <MaMon>M007</MaMon>
+    <SoLuong>1</SoLuong>
+    <DonGia>25000</DonGia>
+    <ThanhTien>25000</ThanhTien>
+  </ChiTietHoaDon>
+  <ChiTietHoaDon>
+    <MaHD>HD003</MaHD>
+    <MaMon>M009</MaMon>
+    <SoLuong>1</SoLuong>
+    <DonGia>35000</DonGia>
+    <ThanhTien>35000</ThanhTien>
+  </ChiTietHoaDon>
+  <ChiTietHoaDon>
+    <MaHD>HD003</MaHD>
+    <MaMon>M012</MaMon>
+    <SoLuong>1</SoLuong>
+    <DonGia>45000</DonGia>
+    <ThanhTien>45000</ThanhTien>
+  </ChiTietHoaDon>
+</NewDataSet>

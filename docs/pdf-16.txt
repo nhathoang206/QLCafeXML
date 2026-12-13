@@ -1,0 +1,216 @@
+CHNG 7. NG DNG XML
+                                 ng dng RSS
+
+ thy c ý ngha ca vic phân tích XML trong ng dng
+thc tin; Trong bài thc hành này,
+chúng ta s cùng tìm hiu cách thc hin ly tin thông qua
+kênh RSS ca mt t báo ni ting 
+Vit Nam: Thanhnien có a ch http://thanhnien.vn.
+V c bn, RSS là mt dng tài liu XML c các website
+hot ng trên nn tng Internet cung cp phc v cho mc
+tiêu chia s thông tin. Nh RSS, ngi dùng Internet có c hi
+tip nhn các tin tc mi mt cách nhanh chóng nht
+
+2  SE-PRO
+                                 ng dng RSS
+
+RSS là thut ng vit tt  ch mt trong các tiêu chun sau:
+- Rich Site Summary (RSS 0.91)
+- RDF Site Summary (RSS 0.9 and 1.0)
+- Really Simple Syndication (RSS 2.0.0)
+Bây gi ta tin hành kho sát thông tin do Thanhnien cung cp
+thông qua kênh RSS, bn hãy truy
+cp Thanhnien, sau ó quan sát ti phn u trang, ti v trí
+ngay Menu, s thy biu tng RSS
+cung cp có hình mô t nh di ây
+
+3  SE-PRO
+                               ng dng RSS
+
+Hãy Click vào biu tng RSS, bn s thy danh mc các
+kênh RSS do Thanhnien cung cp bao
+gm các ch  nh hình mô t sau
+
+4  SE-PRO
+   ng dng RSS
+
+5              SE-PRO
+                                 ng dng RSS
+
+Bây gi ta chn 1 kênh  kho sát, ví d kênh cung cp tin
+"Tình hung". Sau khi click, cu trúc XML dành cho tin "Tình
+hung" c m ra trên trình duyt vi các thông tin nh sau
+- Thông tin chung ca kênh cung cp tin tc (Channel) vi các
+thành phn: Tiêu  (title), Din
+gii cho kênh tin tc (description), ngày xut bn (pubDate),
+ni xut bn (generator), liên kt
+cung cp (link)
+
+6  SE-PRO
+                                 ng dng RSS
+
+- Ni dung (Các tin thuôc kênh) ca channel cung cp tin bao
+gm các thành phn c gi là item
+Hãy quan sát hình mô t kênh "Tình hung" c cung cp
+bi Thanhnien thông qua hình di ây (Bn có th click vào
+du  bên trái ca các item tag  óng các item li và quan
+sát ging nh hình minh ho bên di)
+
+7  SE-PRO
+                                 ng dng RSS
+
+- Ni dung (Các tin thuôc kênh) ca channel cung cp tin bao
+gm các thành phn c gi là item
+Hãy quan sát hình mô t kênh "Tình hung" c cung cp
+bi Thanhnien thông qua hình di ây (Bn có th click vào
+du  bên trái ca các item tag  óng các item li và quan
+sát ging nh hình minh ho bên di)
+
+8  SE-PRO
+                                 ng dng RSS
+
+Nh chúng ta thy, mi kênh tin do Thanhnien cung cp
+thng có nhiu tin tc, mi tin tc cung
+cp c xác nh bi cp tag <item> và </item>.
+Trong th item s có nhng th tag con nh sau:
+- title: Tiêu  tin, bài vit
+- description: Din gii, ni dung ca mt tin.  ây chúng ta
+thy phn tóm tt ni dung ca
+mt tin h dùng d liu CDATA  lu tr.
+- pubDate: Ngày xut bn, ngày cung cp tin
+- link: Liên kt tr n bài vit gc, phn ni dung tin chính t
+ti Thanhnien
+
+9  SE-PRO
+                                 ng dng RSS
+
+Nh chúng ta thy, mi kênh tin do Thanhnien cung cp
+thng có nhiu tin tc, mi tin tc cung
+cp c xác nh bi cp tag <item> và </item>.
+Trong th item s có nhng th tag con nh sau:
+- title: Tiêu  tin, bài vit
+- description: Din gii, ni dung ca mt tin.  ây chúng ta
+thy phn tóm tt ni dung ca
+mt tin h dùng d liu CDATA  lu tr.
+- pubDate: Ngày xut bn, ngày cung cp tin
+- link: Liên kt tr n bài vit gc, phn ni dung tin chính t
+ti Thanhnien
+
+10  SE-PRO
+               ng dng Web Service
+
+Khái nim
+
+Là nhng thành phn ng dng dùng  chuyn i mt ng
+
+dng thông thng sang mt
+
+ng dng web. ng thi nó cng xut bn các chc nng
+
+ca mình  mi ngi dùng internet trên th gii u có th
+
+s dng thông qua nn tng web. Web Serviece truyn thông
+
+bng cách s dng các giao thc m, tài nguyên phn mm
+
+có th xác nh bng a ch URL, thc hin các chc nng và
+
+a ra các thông tin ngi dùng yêu cu, các ng dng  lp
+
+và t mô t chính nó. Nó bao gm các modun c lp cho
+
+hot ng ca khác hàng và doanh nghip và bn thân nó
+
+c thc thi trên server. Nn tng c bn ca WS là XML +
+
+HTTP. Bt c mt ng dng nào cng u có th có mt thành
+
+phn WS. WS có th c to ra bng bt k mt ngôn ng
+
+lp trình nào.
+
+11                                                SE-PRO
+                           ng dng Web Service
+
+5.2.2 c im:
++ Cho phép client và server tng tác ngay c trong môi
+trng khác nhau. (Ví d
+server chy linux, client chy windows).
++ Phn ln c xây dng da trên mã ngun m và phát
+trin các chun ã c
+công nhn. (Ví d XML).
++ Nó có th trin khai bi 1 phn mm ng dng phía server
+(Ví d : PHP, Oracle
+Application server, Microsoft .NET)
+
+12  SE-PRO
+                           ng dng Web Service
+
+5.2.2 c im:
+Mc dù có nhiu u im : Có nhiu mô-un và có th công
+b lên internet, kh nng
+hot ng rng ln vi phn mm khác nhau chy nn tng
+khác nhau, s dng các giao
+thc chun m, nâng cao kh nng tái s dng, cho phép các
+tin trình / chc nng
+nghip v óng gói trong giao din dch v web, d dàng cho
+vic phát trin các ng
+dng phân tán. Nhng nhng thit hi ln s xy ra vào
+khong thi gian cht ca dch
+v web, có quá nhiu chun cho dch v web khin ngi
+dùng khó nm bt, phi quan
+tâm nhiu hn ti vn  an toàn và bo mt.
+
+13  SE-PRO
+                           ng dng Web Service
+
+Cách thc hot ng:
+1. Nn tng c bn ca WS là XML + HTTP.
+2. XML cung cp mt ngôn ng mà có th c s dng gia
+ngôn ng lp trình vàcác nn tng khác. ng thi, nó con có
+th c dùng  mô t nhng thôngip và chc nng phc
+tp. Do web service là s kt hp ca nhiu thành phn
+khác nhau, do ó web serices s dng các tính nng và c
+trng a các thành phn này  giao tip vi nhau. Vì vy
+XML là mt công c chính yu  giiquyt vn  này. Web
+service tn dng kh nng gii quyt vn  ca các ng dng
+ln trên các h iu hành khác nhau cho chúng giao tip vi
+nhau. Yêu cunày c áp ng vi lp trình Java, mt ngôn
+ng vit mt ln s dng mi ni là mt la chn thích hp
+cho phát trin web service.
+
+14  SE-PRO
+                           ng dng Web Service
+
+Cách thc hot ng:
+3. Giao thc HTTP là giao thc c s dng nhiu nht
+trong các giao thúc trên
+internet.
+4. Nn tng ca WS bao gm các thành phn:
+5. SOAP (Sinple Object Access Protocol): Giao thc truy cp
+i tng n gin.
+6. UDDI (Universal Description, Discovered and Integrated).
+7. WSDL (Web Services Desription Language): Ngôn ng mô
+t WS.
+
+15  SE-PRO
+                                 ng dng khác
+
+Không ch có th s dng cho web, XML phù hp vi c các
+phn mm, h thng khác nhau.
+XML thng c dùng làm c s cho các nh dng tài liu
+khác nhau. Mt s nh dng bn có th bit nh:
+· ATOM và RSS: mô t cách ng dng c x lý ngun cp
+
+   web.
+· Microsoft Office 2007 và các phiên bn tip theo u s
+
+   dng XML làm c s cu trúc tài liu. Mt s nh dng tài
+   liu bn có th thy nh .docx, ch "X" c s dng xut
+   phát t file XML. Bên cnh ó, bn cng có th gp nh
+   dng này trong excel và powerpoint.
+· Microsoft .NET cng s dng XML cho các file có cu hình
+   nh ca nó.
+
+16  SE-PRO
+

@@ -1,0 +1,32 @@
+﻿Mô phỏng các hệ thống quản lý bằng window form và XML hoặc web và XML;mô tả ứng dụng web service hoặc RSS:
+Quản lý café, nhà hàng, khách sạn, vật liệu xây dựng, băng đĩa, trắc nghiệm, bán hàng: thời trang, giày dép, xe máy….(nội dụng mở tự chọn)
+Chỉ cần mô phỏng một số chức năng chính, nếu hoàn chỉnh càng tốt(xem file mẫu)
+Gợi ý
+Phần Mềm Quản lý nhân sự
+Xây Dựng ứng dụng quản lý sinh viên
+Xây dựng phần mềm quản lý sinh viên
+Quản lý cửa hàng xe máy
+Quản lý bệnh nhân nhiễm covid-19
+Phần mềm quản lý sân bóng
+Phần mềm quản lý quán Cafe
+Quản lí nhân viên
+Quản lý kho sách
+Quản lý Điểm Sinh Viên
+Ứng Dụng quản lý kho sách
+Quản Lý Nhà Đất
+Phần mềm quản lý cửa hàng điện thoại
+
+Xây dựng website hoặc winform quản lý sổ liên lạchọc sinh
+– Phân tích thiết kế và xây dựng website sổ liên lạc học sinh gồm các chức năng sau:+ Quản lý giáo viên+ Quản lý học sinh+ Quản lý phụ huynh+ Thực hiện thống kê, báo cáo tình hình học tập của học sinh+ Thực hiện tư vấn online
+Xây dựng website hoặc winform quản lý thi trắcnghiệm tại Trường Đại họcCông nghiệp Thực phẩm 
+– Tìm hiểu tổng quan về lý thuyết trắc nghiệm khách quan, các phương pháp đánh giá độ đo của câu hỏi và độ tin cậy của đề thi trắcnghiệm.– Soạn thảo ngân hàng đề thi: soạn chương, câu hỏi, câu trả lời (có thể mở rộng những dạng câu hỏi có: 2, 3, 4 tùy chọn hoặc câu hỏidạng điền khuyết, ...)– Tạo và trộn đề– Tổ chức thi, quản lý kết quả bài thi và thông tin chi tiết của mỗi bài thi
+Xây dựng website bán nôngsản trực tuyến
+– Quản lý danh mục sản phẩm, chi tiết sản phẩm, các sản phẩm bán chạy nhất, các sản phẩm đang bán– Quản lý tin tức, chăm sóc khách hàng– Cho phép: đặt mua và huỷ đơn hàng trực tuyến– Quản lý tư vấn khách hàng bằng hệ thống Chatbot– Tìm hiểu các thuật toán tìm kiếm sản phẩn trên Website
+Xây dựng hệ thống quản lýcửa hàng bán thức ăn nhanh
+- Tìm hiểu nghiệp vụ tại cửa hàng bán thức ăn nhanh: đặt hàng, bán hàng, giao hàng,...- Tim hiểu về công nghệ Firebase- Phân tích thiết kế website mua bán đồ ăn nhanh- Xây dựng chương trình quản lý tại cửa hàng cho nhận viên- Xây dựng App trên android hỗ trợ việc đặt hàng cho khách hàng
+Xây dựng phần mềm đăng kýđồ án tốt nghiệp
+- Quản lý được các loại đồ án, các đợt đồ án- Quản lý được danh sách các đề tài- Quản lý việc xét duyệt đề tài- Quản lý được sinh viên của các đợt đồ án- Quản lý được tiến độ thực hiện- Quản lý được nhóm đang ký- Quản lý việc đăng ký đề tài của sinh viên- Quản lý được điểm đánh giá của đồ án của GVHD và GVPB- Quản lý được việc phân quyền của việc đăng ký đồ án- Báo cáo thống kê
+Xây dựng phần mềm quản lýphòng trọ
+- Quản lý được phòng cho thuê theo loại phòng - Quản lý đặt phòng, thuê phòng, trả phòng - Quản lý khách thuê phòng trọ - Quản lý về tạm trú, tạm vắng của khách thuê phòng trọ - Quản lý số lần vi phạm nội qui phòng trọ - Quản lý trang thiết bị phòng trọ - Quản lý người thân tạm trú phòng trò - Quan lý tiền điện, nước, và các dịch vụ khác - Tạo được các báo cáo thông kê cần thiết: báo cáo doanh thu (theo phòng, theo tháng, theo ngày, theo tuần,…) 
+
+

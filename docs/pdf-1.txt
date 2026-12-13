@@ -1,0 +1,46 @@
+                                        CÂU HI ÔN TP
+
+Phn I ­ XML c bn
+
+    1. XML là t vit tt ca t nào?
+    2. Mc ích thit k ca XML?
+    3. Câu lnh khai báo ca tài liu XML là gì?
+    4. Trong on mã XML sau, i tng A c gi là gì? (phn t, thuc tính, giá
+
+        tr, ni dung)
+    5. Trong lnh khai báo XML, thuc tính version mô t thông tin gì?
+    6. Phiên bn thông dng ca XML trong thi im hin ti là?
+    7. File XML có phn m rng là gì?
+    8. Trong lnh khai báo XML, thuc tính encoding mô t thông tin?
+    9. Trong lnh khai báo XML, thuc tính giá tr thuc tính encoding là A có ý
+
+        ngha gì?
+    10. Mã tin x lý ca XML nm trong cp chui gì?
+    11. Chú thích trong mã XML nm trong cp chui gì?
+    12. D liu dng CDATA nm trong cp chui gì?
+    13. Trình phân tích s làm gì khi gp cp chui CDATA?
+    14. Tên th nào sau ây là sai?
+    15. Tên th nào sau ây là úng?
+    16. Tài liu XML c phân cp theo cu trúc d liu nào?
+    17. Tài liu XML hp l có my nút gc?
+    18. Phát biu nào sau ây nm trong quy nh t tên th?
+    19. on mã XML nào sau ây là hp l?
+    20. on mã XML nào sau ây là không hp l?
+    21.  i din cho các ký t c bit, ngi ta nh ngha khái nim nào  thay
+
+        th?
+    22. Ký t nào sau ây không th hin th trc tip?
+    23. Thc th sau i din cho ký t nào?
+    24. Thc th bt u và kt thúc bi cp du nào?
+    25. Tài liu XML có các loi th nào?
+    26. Loi th nào sau ây c dùng trong XML?
+    27. Th nào sau sau ây không c dùng trong XML?
+    28. Giá tr ca thuc tính phi c t trong cp chui nào?
+    29. Loi th nào sau ây khác loi th còn li?
+    30. Tài liu sau có my phn t?
+    31. D liu c lu tr  âu trong tài liu XML?
+    32. Thông tin v d liu c lu tr  âu trong tài liu XML?
+    33. Trong mô hình lp trình MVC (Model-View-Control) hin nay, XML thng
+
+        h tr cho vic thit k thành phn nào?
+

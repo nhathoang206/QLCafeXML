@@ -1,0 +1,7069 @@
+Công ngh XML và ng dng
+
+                                             2007
+                                                 ð cng
+
+1. Mc tiêu
+
+- Cung cp các kin thc c bn v công ngh XML
+- Rèn luyn các k nng lp trình x lý trên tài liu XML
+
+== > ng dng tt các công ngh DTD, DOM, XSLT trong quá trình thit k và thc hin phn mm
+
+2. Ni dung
+
+Chng 1 : M ñu
+1. Các ví d m ñu
+2. Tài liu XML
+3. Công ngh XML
+4. Gii thiu v DOM
+
+Chng 2 : ðc t cu trúc và ni dung tài liu XML
+1. Các khái nim
+2. ðc t cu trúc tài liu XML vi DTD
+3. ðc t cu trúc tài liu XML vi Xml-Schema
+
+Chng 3 : Truy xut tài liu XML vi DOM
+1. Gii thiu chung v DOM
+2. Các thao tác c bn
+3. Ngôn ng XPath
+4. DOM và các công ngh khác
+
+Chng 4 : Bin ñi tài liu XML vi XSLT
+1. Gii thiu chung v XSLT
+2. H thng các th c bn
+
+3. Môi trng thc hành
+
+Visual Studio.NET 2005
+
+4. Tài liu tham kho
+
+- Sách :
+   Sách v môi trng Visual Studio.NET ( phn liên quan XML )
+   Sách k thut liên quan XML,DOM,Xpath,XSLT
+
+- Giáo trình :
+ Giáo trình "Công ngh XML và ng dng " - Nguyn tin Huy
+
+5. Thi
+
+Thi lý thuyt : 5 ñim
+Thi thc hành : 5 ñim
+Chng 1 : M ñu
+
+Gii thiu chung v chng 1
+
+I. Các ví d m ñu
+
+Mc tiêu :
+ - Minh ha vic s dng tp tin Xml ñ lu tr thông tin các ñi tng trong thc t
+ - M ñu cho vic trình bày các khái nim v tài liu Xml cùng vi ñnh chun Xml
+
+1. Phân s
+
+Tp tin Phan_so.xml biu din thông tin v phân s 4/7 trên b nh ph
+<?xml version="1.0" encoding="utf-8" ?>
+<PHAN_SO Tu_so="4" Mau_so="7" />
+
+2. Dãy s nguyên
+
+Tp tin Day_so.xml biu din thông tin v dãy các s nguyên
+-4,22,-3,15,7,12
+
+<?xml version="1.0" encoding="utf-8" ?>
+<DAY_SO>
+<SO Gia_tri="-4" />
+<SO Gia_tri="22" />
+<SO Gia_tri="-3" />
+<SO Gia_tri="15" />
+<SO Gia_tri="7" />
+<SO Gia_tri="12" />
+</DAY_SO>
+
+3. ðng tròn
+
+Tp tin Duong_tron.xml biu din thông tin v ñng tròn C có tm O(2,1) và bán kính R=4
+
+<?xml version="1.0" encoding="utf-8" ?>
+<DUONG_TRON Ban_kinh="4">
+
+   <DIEM x="2"y="1" />
+</DUONG_TRON>
+
+4. Bng ñn giá thuê phòng
+
+Tp tin Bang_don_gia.Xml biu din thông tin v bng ñn giá thuê phòng ca khách sn
+
+<?xml version="1.0" encoding="utf-8" ?>
+<KHACH_SAN Ten="X" Dia_chi="123 ABC" >
+<LOAI_PHONG Ten="Loi A" Don_gia="280000" />
+<LOAI_PHONG Ten="Loi B" Don_gia="240000" />
+<LOAI_PHONG Ten="Loi C" Don_gia="180000" />
+<LOAI_PHONG Ten="Loi ñc bit" Don_gia="320000" />
+</KHACH_SAN>
+
+5. Bng t giá
+
+Tp tin Bang_ty_gia.xml biu din thông tin bng t giá các ngoi t
+
+<?xml version="1.0" encoding="utf-8" ?>
+<BANG_TY_GIA Ngay="14/6/2007">
+<NGOAI_TE Ten="ðô la M" Ky_hieu="USD"
+
+                  Mua_tien_mat="16103" Mua_chuyen_khoan="16124" Ban="16127" />
+<NGOAI_TE Ten="Bng Anh" Ky_hieu="GBP"
+
+                   Mua_tien_mat="31604" Mua_chuyen_khoan="31699" Ban="31910" />
+<NGOAI_TE Ten="ðô la HongKong" Ky_hieu="HKD"
+
+                   Mua_tien_mat="2030" Mua_chuyen_khoan="2054" Ban="2074" />
+</BANG_TY_GIA>
+
+6. Kt qu x s
+
+Tp tin Ket_qua_xo_so.xml biu din thông tin kt qu x s tnh Bình thun
+
+<?xml version="1.0" encoding="utf-8" ?>
+<KET_QUA Ngay="14/6/2007" Tinh="Bình Thun" >
+<GIAI Ten="Gii tám" >
+
+   <SO Gia_tri="98" />
+</GIAI>
+<GIAI Ten="Gii by" >
+
+   <SO Gia_tri="709" />
+</GIAI>
+<GIAI Ten="Gii sáu" >
+
+   <SO Gia_tri="6137" />
+   <SO Gia_tri="0429" />
+   <SO Gia_tri="1351" />
+</GIAI>
+<GIAI Ten="Gii nm" >
+   <SO Gia_tri="1268" />
+</GIAI>
+<GIAI Ten="Gii bn" >
+   <SO Gia_tri="00044" />
+   <SO Gia_tri="74572" />
+   <SO Gia_tri="49335" />
+   <SO Gia_tri="38644" />
+   <SO Gia_tri="74331" />
+   <SO Gia_tri="05085" />
+   <SO Gia_tri="66071" />
+</GIAI>
+<GIAI Ten="Gii ba" >
+   <SO Gia_tri="20579" />
+   <SO Gia_tri="49194" />
+</GIAI>
+<GIAI Ten="Gii nhì" >
+   <SO Gia_tri="54621" />
+
+</GIAI>
+<GIAI Ten="Gii nht" >
+
+   <SO Gia_tri="58998" />
+</GIAI>
+<GIAI Ten="Gii ñc bit" >
+
+   <SO Gia_tri="02700" />
+</GIAI>
+</KET_QUA>
+
+7. Mch ñin
+
+Tp tin Mach_dien.xml biu din thong tin v mch ñin vi các ñin tr
+
+<?xml version="1.0" encoding="utf-8" ?>
+<MACH_NOI_TIEP>
+<DIEN_TRO Gia_tri="4" />
+<MACH_SONG_SONG>
+
+   <DIEN_TRO Gia_tri="2" />
+   <MACH_NOI_TIEP>
+    <DIEN_TRO Gia_tri="2" />
+    <MACH_SONG_SONG>
+
+      <DIEN_TRO Gia_tri="3" />
+      <DIEN_TRO Gia_tri="3" />
+    </MACH_SONG_SONG>
+    <DIEN_TRO Gia_tri="4" />
+   </MACH_NOI_TIEP>
+   <MACH_NOI_TIEP>
+    <DIEN_TRO Gia_tri="2" />
+    <DIEN_TRO Gia_tri="1" />
+   </MACH_NOI_TIEP>
+</MACH_SONG_SONG>
+<DIEN_TRO Gia_tri="8" />
+<DIEN_TRO Gia_tri="6" />
+</MACH_NOI_TIEP>
+
+II. Tài liu XML
+
+Mc tiêu :
+
+ - Trình bày khái nim và ý ngha s dng ca tài liu Xml
+ - Trình bày chi tit v ñnh chun Xml
+
+1. Khái nim v tài liu XML
+
+ Vn bn có cu trúc theo ñnh chun XML
+  cho phép biu din thông tin v các ñi tng trong thc t
+ði tng x thuc loi X trong thc t
+          ==== > Th X trong tài liu Xml
+
+Thuc tính a ca ñi tng x thuc loi X trong thc t
+          === > Thuc tính a ca th X trong tài liu Xml
+
+Ví d 1 :
+
+  Phân s 4/5 trong thc t
+    == > Th <PHAN_SO Tu_so="4" Mau_so="5" />
+
+Ví d 2 :
+
+  Dãy các s nguyên a bao gm các s nguyên 1,4,5,-3
+   === > Th <DAY_SO>
+
+                    <SO Gia_tri="1" />
+                    <SO Gia_tri="4" />
+                     <SO Gia_tri="5" />
+                     <SO Gia_tri="-3" />
+                  </DAY_SO>
+
+2. ðnh chun XML
+
+* Qui ñnh 1 : H thng các th ñánh du
+
+Các th ñánh du trong ngôn ng theo ñnh chun XML ch bao gm 2 loi : Th có ni dung và th rng.
+    Các th có ni dung có dng
+             <Tên> Ni dung </Ten>
+    Các th rng có dng
+             <Tên />
+    Các th (nói chung ) có th có hoc không các thuc tính vi các tên khác nhau ( trong cùng th ).
+
+Thuc tính trong mt th có dng
+    Ten_thuoc_tinh="Gia_tri"
+
+Hay
+    Ten_thuoc_tinh='Gia_tri'
+
+Ví d : vi tài liu XML
+    <?xml version="1.0" encoding="utf-8"?>
+    <DUONG_TRON Ban_kinh="5">
+         <DIEM x="4" y="2"/>
+    </DUONG_TRON>
+Th có ni dung là th DUONG_TRON
+Th rng là th DIEM
+Th DUONG_TRON có 1 thuc tính là Ban_kinh
+Th DIEM có 2 thuc tính là x, y
+
+* Qui ñnh 2 : Quan h lng nhau ( cha trong ) gia các th có ni dung
+
+Ni dung bên trong th có ni dung có th là các th khác ( có ni dung hay rng). Khi th A có ni dung
+là th B ta gi
+
+         Th A là th cha ca B , th A cha th B
+         Th B là th con ca A, th B ñuc cha trong A
+Qui ñnh 2 yêu cu các th vi quan h lng nhau hoàn toàn. Khi th A là th cha ca th B, A phi cha
+phn bt ñu và c phn kt thúc ca B
+Ví d :
+         Th A là th cha ca B vi dng lng nhau hoàn toàn ( hp l)
+
+                  <A>
+                           <B> ....</B>
+
+                  </A>
+
+         Th A là th cha ca B vi dng lng nhau không hoàn hoàn toàn ( không hp l)
+                  <A>
+                           <B> ....</A>
+                  </B>
+
+* Qui ñnh 3 : Th ñánh du gc
+
+Qui ñnh 3 yêu cu tài liu XML phi có duy nht ( mt và ch mt) th cha ( trc tip hay gián tip ) tt
+c các th còn li ( nu có )
+Ví d : Tài liu XML sau biu din thông tin 2 ñung tròin là không hp l vì không có th gc
+
+<?xml version="1.0" encoding="utf-8"?>
+<DUONG_TRON Ban_kinh="5">
+
+     <DIEM x="4" y="2"/>
+</DUONG_TRON>
+
+<DUONG_TRON Ban_kinh="5">
+     <DIEM x="4" y="2"/>
+
+</DUONG_TRON>
+
+III. Công ngh XML
+
+Mc tiêu :
+ - Trình bày khái nim và ý ngha ca công ngh Xml
+ - Trình bày các kh nng ng dng c bn ca công ngh Xml
+
+1. Khái nim v công ngh Xml
+Ni dung
+- Mô t tóm tt v các loi công ngh trong lnh vc công ngh thông tin
+- Trình bày quá trình hình thành ca công ngh Xml và quan h vi các loi công ngh khác
+
+a. Công ngh thông tin
+
+- Ngành khoa hc ngiên cu v vic xây dng các h thng tin hc tng ng vi h thng thc t
+- Ngành khoa hc nghiên cu v vic biu din và x lý thông tin ca h thng tin hc tng ng vi các
+thông tin và nghip v ca h thng thc t
+
+Hai hng nghiên cu chính trong Công ngh thông tin
+- Công ngh phn cng
+- Công ngh phn mm
+
+* Công ngh x lý thông tin
+
+- Mt trong các hng nghiên cu chính ca công ngh phn mm
+- Ngành khoa hc nghiên cu v các mô hình, phng phàp, k thut x lý thông tin
+
+Các mô hình x lý (chung) chính trong Công ngh x lý thông tin
+- Th tc/Hàm (Procedure/Function)
+- ðn th (Module)
+- ði tng (Object)
+- Thành phn (Component)
+- Dch v (Service)
+- ....
+
+* Công ngh biu din thông tin
+
+- Mt trong các hng nghiên cu chính ca công ngh phn mm
+- Ngành khoa hc nghiên cu v các mô hình, phng phàp, k thut biu din thông tin
+
+Các mô hình biu din (chung) chính trong Công ngh biu din thông tin
+- Tp tin (File) : Thông tin lu tr trên b nh ph
+- C s d liu ( Database) : Thông tin lu tr trên b nh ph
+- Cu trúc d liu (Data Structure) : Thông tin x lý trong b nh chính
+- Trang Web (WebPage) : Thông tin th hin
+- Lung d liu (Data Stream) : Thông tin trao ñi ni b bên trong mt h thng tin hc hay gia các các
+h thng tin hc
+- ....
+
+b. Công ngh Xml
+
+Khái nim v Công ngh XML
+- Thuc loi công ngh biu din thông tin
+- Hình thành t nhu cu và vn ñ cn gii quyt ca vic trao ñi thông tin
+- Có phm vi nghiên cu và ng dng trên tt c mô hình biu din ca công ngh biu din thông tin
+- Có hng nghiên cu cho phép ng dng mt mô hình x lý thông tin mi thuc v công ngh x lý
+thông tin
+* Nhu cu trao ñi thông tin
+
+1. Trao ñi thông tin ni bô bên trong h thng tin hc
+    S phát trin v qui mô, ñ phc tp, phm vi s dng ca các h thng tin hc dn ñn s phân r h
+
+thng cn xây dng thành các h thng con ( kin trúc ña tng là mt ví d ñin hình v s phân r nh
+th )
+=== > Nhu cu v trao ñi thông tin bên trong các h thng con
+
+2. Trao ñi thông tin gia các h thng tin hc
+         - S phát trin ca Internet và các ng dng trên Web , ñc bit là các ng dng trong lnh vc
+
+thng mi ñin t
+==== > Nhu cu v trao ñi thông tin gia các ng dng này
+
+         - Các yêu cu cao v cht lng phn mm ( Tin dng, Tng thích, Bo mt, v.v...) kh nng
+ñáp ng cao, chuyên bit ca mt s h thng sn có (WebBrowser, Excel, Word, Fax, v.v...)
+==== > Nhu cu v trao ñi thông tin gia h thng ñang xây dng và các h thng có sn
+
+* Mô hình trao ñi thông tin
+
+         Mô hình trao ñi thông tin trc khi XMl ra ñi ch yu da trên công ngh v lung d liu (
+Data Stream ) vi 2 dng chính
+- Dng nh phân : D liu trao ñi là chui các byte theo mt cu trúc và ng ngha riêng bit ca tng
+ng dng
+- Dng vn bn : D liu trao ñi là chui các ký t theo cách mã hóa chung nhng cu trúc và ng
+ngha vn là riêng bit cho tng ng dng
+
+    C 2 dng trao ñi trên ñu không thích hp vi các nhu cu phía trên
+    vi cùng khuyt ñim :
+   "Thông tin cn trao ñi có cu trúc và ng ngha riêng bit theo tng ng dng "
+
+=== > Nhu cu v mt ñnh chun chung khi trao ñi thông tin
+
+* S ra ñi ca Công ngh XML
+
+         Công ngh XML ra ñi là kt qu ca các nghiên cu v dng biu din thông tin khi cn trao ñi
+gia các h thng tin hc. Dng biu din cn tha mn các yêu cu sau
+
+   1) Cho phép trao ñi trên phm vi rng ( Internet)
+2) D dàng trong vic kt xut và tip nhn khi trao ñi
+3) Tuân theo mt ñnh chun chung ñc chp nhn và h tr ca nhiu môi trng phát trin phn mm
+
+Ghi chú :
+         Công ngh XML ñã ra ñi và ñ xut mt dng biu din thích hp cho các yêu cu trên ( tài liu
+
+XML). Tuy nhiên vi bn cht hình thành ca mình, phm vi ng dng ca các tài liu XML không ch
+dng  vic trao ñi thông tin mà bao hàm c các vn ñ biu din thông tin khác nh : Lu tr thông tin ,
+cu trúc d liu , th hin thông tin , v.v.. ( chi tit trong phn ng dng ca XML)
+
+2. Mt s ng dng ca công ngh Xml
+Ni dung :
+Trình bày các hng ng dng chính ca công ngh Xml
+* Trao ñi thông tin
+
+ng dng Xml trong vic trao ñi thông tin
+
+Trao ñi thông tin là xut phát ñim cho s hình thành ca công ngh XML.
+Trao ñi thông tin là ng dng chính yu nht ca XML
+Có 2 dng trao ñi thông tin chính
+Dng 1 : Trao ñi thông tin ni b gia các thành phn ca cùng h thng tin hc
+Dng 2 : Trao ñi thông tin gia các h thng tin hc khác nhau
+
+XML có th ng dng tt cho c 2 dng trao ñi thông tin trên
+
+     A có nhu cu trao ñi thông tin vi B
+Dng 1 :
+- A, B là 2 thành phn bên trong mt h thng tin hc ( giao din hay x lý hay lu tr )
+- Tài liu XML ñuc thit k cho vic s dng ni b
+Dng 2 :
+- A là h thng tin hc ñang xem xét
+- B là h thng ñã có trc vi kh nng chuyên bit nào ñó
+- A phi s dng tài liu XML có cu trúc do do B ñ xut
+
+Ví d : XML có th ñc s dng ñ
+- Trao ñi thông tin gia các tng ca mt ng dng ñuc thit k theo mô hình kin trúc ña tng
+- Trao ñi thông gia mt tng vi h thng khác bên ngoài
+C th có th
+- S dng XML trao ñi thông tin gia h thng lu tr d liu ( thông thng là h qun tr c s d liu
+) và tng x lý lu tr d liu
+- S dng XML trao ñi thông tin gia tng d liu và tng x lý nghip v
+- S dng XML trao ñi thông tin gia tng x lý nghip v và tng th hin
+- S dng XML trao ñi thông tin gia các tng x lý nghip v ( khi h thng có nhiu tng x lý nghip
+v )
+
+* Lu tr thông tin
+
+ng dng Xml trong vic lu tr thông tin
+
+Có 3 cách ng dng chính ca XML ñ lu tr d liu bên trong h thng tin hc
+Cách 1 : Ch s dng các tp tin XML ñ lu tr d liu
+Cách 2 : Mt s d liu lu tr di dng tp tin XML, mt s khác lu tr bên trong c s d liu
+Cách 3 : Lu tr toán b bên trong c s d liu, tài liu XML khi ñó ñuc nhúng vào ni dung các bng
+d liu
+
+Cách 1 :
+- u ñim chính :
+
+             Không cn s h tr ca các h qun tr c s d liu
+              == > D cài ñt, trin khai
+- Khuyt ñim chính :
+             Tính hiu qu không cao khi khi lng d liu l
+- Nhn xét :
+             Các phn mm trò chi là ng viên tt cho ng dng XMl theo cách 1
+             Các phn mm qun lý không thích hp cho cách ng dng này
+             Rt thích hp cho các ng dng trên các mi trng tin hc không có (hoc cha có ) h qun
+tr c s d liu nh : ðin thoi di ñng, Máy công c , v.v...
+
+Cách 2, 3 :
+- u ñim chính :
+
+             Có th kt hp tt u ñim ca c 2 mô hình lu tr thông tin : XML , C c d liu
+- Khuyt ñim chính :
+
+             Cn có s cân nhc và quyt ñnh ñúng ñn loi thông tin nào s ñùng hình thc lu tr nào
+- Nhn xét :
+
+             Cách 2 là cách s dng ph bin nht hin nay
+             Cu hình ca h thng tin hc ( phân h ng dng ) là loi thông tin thng ñc chn ñ lu
+tr theo dng tài liu XML
+
+* Cu trúc d liu
+
+ng dng Xml vi các cu trúc d liu
+
+Vi mô hình DOM ( ñuc gii thiu tóm tt trong phn k tip và chi tit trong chng 3 ), có th s
+dng tài liu XMLnh mt loi cu trúc d liu ñng vi nhiu u ñim
+
+- ðc/Ghi d dàng
+    Các cu trúc d liu ñng nh Mng ñng ( Dynamic Array), Xâu (List ), Ngn xp ( Stack), Hàng
+
+ñi ( Queue), Cây (Tree), ... có nhiu tính nng tt trong vic biu din và x lý thông tin trong b nh
+chính. Tuy nhiên vic ñc/ghi thông tin ca các cu trúc d liu này t/vào b nh ph ( thông thng
+thông qua tp tin ) là không ñn giãn và thng phi thc hin gián tip vi mt b ñc ghi. Tài liu
+XML có th s dng ñ cài ñt li hu ht các cu trúc d liu ñng trên ( vi mt s chc nng b sung
+vào DOM qua c ch k tha hay bao bc ca hng ñi tng !!!) và ñc bit là vic ñc/ghi rt d dàng
+( thông thng ch là mt lnh gi hàm ñn giãn )
+
+Ví d : Vi VB.NET
+    ñc tài liu XML
+         Tai_lieu.Load(Ten_tap_tin_XML)
+    ghi tài liu XML
+          Tai_lieu.Save (Ten_tap_tin_XML)
+
+- Kh nng truy vn cao
+    Vic truy vn các thành phn/tp hp thành phn ca các cu trúc d liu ñng phía trên thông thng
+
+phi thông qua các vòng lp duyt ñn tng phn t. Vi tài liu XML, có th s dng ngôn ng truy vn
+Xpath ñ truy xut ñn thành phn/tp hp thành phn mt cách rt d dàng ( và thông thng cng ch
+thông qua mt lnh gi hàm ñn giãn )
+
+Ví d : Vi VB.Net , gi s có Tai_lieu tng ng thông tin v cây các s nguyên. ð lp danh sách các
+nút ( thành phn ca cây ) có giá trí dng
+
+    Nut_duong=Tai_lieu.SelectNodes("//Phan_tu[@Gia_tri >0]")
+
+* X lý thông tin
+Ung dng Xml khi x lý thông tin
+
+Nh ñã trình bày trong các phn trên , công ngh XML ñuc xp vào loi công ngh biu din thông tin,
+và nh th các hng ng dng chính ca XML ñu nhm vào gii quyt/ ci tin các vn ñ v biu din
+thông tin trên các loi hình biu din khác nhau.
+
+    Tuy nhiên mt trong các kh nng ng dng khá thú v và có nhiu ha hn s phát trin mnh trong
+tng li liên quan ñn công ngh x lý thông tin vi vic ñ xut mt mô hình x lý thông tin mi theo
+hng ñc t thay vì lp trình ( chi tit v hng ng dng này ñuc trình bày chi tit trong chng cui )
+
+    Ý tng xut phát t vic tài liu XML cho phép biu din rt tt các vn bn có cu trúc. Và chng
+trình ngun trong các ngôn ng lp trình cng là các vn bn có cu trúc. Có nên hay không ? to ra mt
+ngôn ng lp trình mi tng t nh ngôn ng lp trình hin nay nhng vi các t khóa là các th ñánh
+du ( ví d <for> ....</for>, <function>....<function> )
+
+    Câu tr li rt tic là không, vì lp trình trên mt ngôn ng nh th là rt khó khn, không t nhiên
+theo các thut gii ñã ñ xut.
+
+    Ý tng v mt ngôn ng lp trình mi theo ñnh chun XML không thành công, nhng ny thay
+vì s dng ngôn ng lp trình mà li s dng ngôn ng ñc t ( ch mô t mà không ñi vào chi tit thut
+gii) thì kt qu có ñuc rt kh quan. Ngôn ng ñc t XSLT ñã ra ñi trong bi cnh nh th.)
+
+    Vi XSLT có th xây dng mt chng trình theo hng ñc t vi các th x lý có ng ngha rt cao
+(mà ñc bit là mt c ch mi v vòng lp) và tính d mang chuyn tt nht có th có ( vì ñy là ngôn
+ng XML ). XSLT còn có nhiu ñc tính thú v khác s ñuc trình bày chi tit trong chng cui
+
+IV. Gii thiu v DOM
+
+Khái nim v DOM (Document Object Model)
+
+-          Mô hình ñi tng cho phép x lý trên tài liu XML t các ngôn ng lp trình
+
+-          Cu trúc d liu ñng biu din thông tin ca vn bn có cu trúc nói chung và tài liu XML
+
+nói riêng
+
+DOM bao gm h thông các ñi tng th vin cho phép truy xut ni dung ca tài liu Xml
+
+Toàn b tp tin Xml trên bô nh ph
+
+=== > ði tng XmlDocument ca DOM
+
+Mi th bên trong tp tin Xml
+
+=== > ði tng XmlElement ca DOM
+
+Mi thuc tính ca th
+
+==== > ði tng XmlAttribute ca DOM
+
+      Ví d 1 :
+Tp tin Duong_tron.xml biu din thông tin v ñng tròn C có tm O(2,1) và bán kính R=4
+<?xml version="1.0" encoding="utf-8" ?>
+<DUONG_TRON Ban_kinh="4">
+
+   <DIEM x="2"y="1" />
+</DUONG_TRON>
+
+Tng ng
+1 ñi tng XmlDocument
+2 ñi tng XmlElement
+3 ñi tng XmlAttribute
+
+Ví d 2 :
+Tp tin Bang_don_gia.Xml biu din thông tin v bng ñn giá thuê phòng ca khách sn
+<?xml version="1.0" encoding="utf-8" ?>
+
+          <KHACH_SAN Ten="X" Dia_chi="123 ABC" >
+              <LOAI_PHONG Ten="Loi A" Don_gia="280000" />
+              <LOAI_PHONG Ten="Loi B" Don_gia="240000" />
+              <LOAI_PHONG Ten="Loi C" Don_gia="180000" />
+              <LOAI_PHONG Ten="Loi ñc bit" Don_gia="320000" />
+
+           </KHACH_SAN>
+ Tng ng
+1 ñi tng XmlDocument
+5 ñi tng XmlElement
+10 ñi tng XmlAttribute
+
+1. Các thao tác c bn
+
+Trình bày các thao tác c bn nht v DOM
+
+* Khai báo s dng th vin DOM
+
+Khai báo s dng DOM
+VB6
+
+    S dng th vin Microsoft XML, v50
+             Khai báo trong chc nng Project- References
+
+VB.NET
+    S dng th vin Xml
+             Imports System.Xml
+
+C#
+    S dng th vin Xml
+             using System.Xml ;
+
+* Khai báo s dng tài liu Xml
+
+Khai báo s dng tài liu XML
+VB6
+
+     Khai báo ñi tng thuc lp DOMDocument
+             Dim Tai_lieu As New DOMDocument
+
+VB.NET
+    Khai báo ñi tng thuc lp XmlDocument
+             Dim Tai_lieu As New XmlDocument
+
+C#
+    Khai báo ñi tng thuc lp XmlDocument
+             XmlDocument Tai_lieu = new XmlDocument ();
+
+* ðc - Ghi tài liu Xml
+
+ðc/ghi tài liu Xml
+VB6
+      ðc : Kq= Tai_lieu.Load (Ten_tap_tin)
+     Ghi : Tai_lieu.Save(Ten_tap_tin)
+
+VB.NET
+    ðc : Tai_lieu.Load (Ten_tap_tin)
+    Ghi : Tai_lieu.Save(Ten_tap_tin)
+
+C#
+    ðc : Tai_lieu.Load (Ten_tap_tin) ;
+    Ghi : Tai_lieu.Save(Ten_tap_tin) ;
+
+* Truy xut nút gc
+
+Truy xut ñn nút gc ca tài liu XML
+VB6
+
+     Khai báo ñi tng thuc giao din IXMLDOMElement và nhn ñi tng t chc nng tng ng
+trong Tai_lieu
+
+             Dim Goc As IXMLDOMElement
+             Set Goc= Tai_lieu.documentElement
+
+VB.NET
+    Khai báo ñi tng thuc giao din XmlElement và nhn ñi tng t chc nng tng ng trong
+
+Tai_lieu
+             Dim Goc As XmlElement
+             Goc=Tai_lieu.DocumentElement
+
+C#
+    Khai báo ñi tng thuc giao din XmlElement và nhn ñi tng t chc nng tng ng trong
+
+Tai_lieu
+             XmlElement Goc ;
+             Goc=Tai_lieu.DocumentElement;
+
+* Truy xut nút con trc tip ca nút
+
+Truy xut ñn nút con trc tip ca mt nút
+VB6
+
+    Khai báo ñi tng Nut_con thuc giao din IXMLDOMElement và nhn ñi tng t chc nng
+tng ng ca Nut_cha
+
+    Dim Nut_con As IXMLDOMElement
+    Set Nut_con= Nut_cha.selectSingleNode(Ten_nut_con)
+
+VB.NET
+    Khai báo ñi tng Nut_con thuc giao din XmlElement và nhn ñi tng t chc nng tng ng
+
+ca Nut_cha
+             Dim Nut_con As XmlElement
+             Nut_con= Nut_cha.SelectSingleNode(Ten_nut_con)
+
+C#
+    Khai báo ñi tng Nut_con thuc giao din XmlElement và nhn ñi tng t chc nng tng ng
+
+ca Nut_cha
+             XmlElement Nut_con ;
+             Nut_con= Nut_cha.SelectSingleNode(Ten_nut_con) ;
+
+* Truy xut thuc tính ca nút
+
+Truy xut ñn thuc tính ca mt nút
+VB6
+
+     Nhn giá tr :
+             Gia_tri=Nut.getAttribute(Ten_thuoc_tinh)
+
+    Cp nht/b sung thuc tính vi giá tr
+             Nut.setAttribute Ten_thuoc_tinh, Gia_tri
+
+VB.NET
+    Nhn giá tr :
+             Gia_tri=Nut.GetAttribute(Ten_thuoc_tinh)
+    Cp nht/b sung thuc tính vi giá tr
+             Nut.SetAttribute (Ten_thuoc_tinh, Gia_tri)
+
+C#
+    Nhn giá tr :
+             // Nhn mt s nguyên
+             Gia_tri=int.Parse(Nut.GetAttribute(Ten_thuoc_tinh)) ;
+    Cp nht/b sung thuc tính vi giá tr
+             Nut.SetAttribute(Ten_thuoc_tinh, Gia_tri.ToString()) ;
+
+* Truy xut ni dung ca nút
+
+Truy xut ñn ni dung ( giá tr chui ) ca mt nút
+VB6
+
+     Nhn ni dung :
+             Gia_tri=Nut.nodeValue
+
+    Cp nht ni dung
+             Nut.nodeValue=Gia_tri
+
+VB.NET
+    Nhn ni dung :
+             Gia_tri=Nut.InnerText
+    Cp nht ni dung
+             Nut.InnerTextt=Gia_tri
+
+C#
+    Nhn ni dung :
+             // Nhn s thc
+             Gia_tri=Double.Parse(Nut.InnerText);
+    Cp nht ni dung
+             Nut.InnerTextt=Gia_tri.ToSstring();
+
+* To nút mi
+
+To nút mi
+
+VB6
+    Khai báo ñi tng Nut thuc giao din IXMLDOMElement
+và nhn ñi tng t chc nng tng ng ca Tai_lieu
+    Dim Nut As IXMLDOMElement
+    Set Nut= Tai_lieu.CreateElement(Ten_nut)
+
+VB.NET
+    Khai báo ñi tng Nut thuc giao din XmlElement và nhn ñi tng t chc nng tng ng
+
+ca Tai_lieu
+    Dim Nut As XmlElement
+    Nut= Tai_lieu.CreateElement(Ten_nut)
+
+C#
+    Khai báo ñi tng Nut thuc giao din XmlElement và nhn ñi tng t chc nng tng ng
+
+ca Tai_lieu
+    XmlElement Nut ;
+    Nut= Tai_lieu.CreateElement(Ten_nut) ;
+
+* B sung nút vào nút cha
+
+B sung nút con vào nút cha
+
+VB6
+    Nut_cha.appendChild Nut_con
+
+VB.NET
+    Nut_cha.AppendChild( Nut_con)
+
+C#
+    Nut_cha.appendChild (Nut_con);
+
+2. Ví d minh ha
+
+Gii thiu chung v các ví d minh ha
+
+* ðc phân s
+
+Cách 1 : Ch s dng hàm Main
+
+Imports System.Xml
+Module Doc_phan_so_Main
+
+   Public Sub Main()
+      Dim Tu_so, Mau_so As Integer
+      Dim Duong_dan As String = "..\..\Du_lieu\Phan_so.xml"
+      Dim Tai_lieu As New XmlDocument
+      Tai_lieu.Load(Duong_dan) ' Cha x lý li
+      Dim Goc As XmlElement = Tai_lieu.DocumentElement
+      Tu_so = Goc.GetAttribute("Tu_so")
+      Mau_so = Goc.GetAttribute("Mau_so")
+      Dim Chuoi As String = "Phân s : "
+      Chuoi &= Tu_so & "/" & Mau_so
+      Console.Write(Chuoi)
+      Console.ReadLine()
+   End Sub
+End Module
+=========================
+Cách 2 : S dng kiu & hàm t ñnh ngha
+Imports System.Xml
+Module Doc_phan_so_Kieu_Ham
+   Structure PHAN_SO
+
+      Public Tu_so As Integer
+      Public Mau_so As Integer
+   End Structure
+   Public Sub Main()
+      Dim Ps As PHAN_SO
+      Dim Duong_dan As String = "..\..\Du_lieu\Phan_so.xml"
+      Ps = Doc_phan_so(Duong_dan)
+      Dim Chuoi As String = "Phân s : " & Chuoi_phan_so(Ps)
+      Console.Write(Chuoi)
+      Console.ReadLine()
+   End Sub
+   Public Function Doc_phan_so(ByVal Duong_dan As String) As PHAN_SO
+      Dim Kq As PHAN_SO
+      Dim Tai_lieu As New XmlDocument
+      Tai_lieu.Load(Duong_dan) ' Cha x lý li
+     Dim Goc As XmlElement = Tai_lieu.DocumentElement
+      Kq.Tu_so = Goc.GetAttribute("Tu_so")
+      Kq.Mau_so = Goc.GetAttribute("Mau_so")
+      Return Kq
+   End Function
+   Public Function Chuoi_phan_so(ByVal Ps As PHAN_SO) As String
+      Dim Kq As String = ""
+      Kq &= Ps.Tu_so & "/" & Ps.Mau_so
+      Return Kq
+   End Function
+End Module
+
+- ðc phân s VB.NET
+
+Cách 1 : Ch s dng hàm Main
+
+Imports System.Xml
+Module Doc_phan_so_Main
+
+   Public Sub Main()
+      Dim Tu_so, Mau_so As Integer
+      Dim Duong_dan As String = "..\..\Du_lieu\Phan_so.xml"
+      Dim Tai_lieu As New XmlDocument
+      Tai_lieu.Load(Duong_dan) ' Cha x lý li
+      Dim Goc As XmlElement = Tai_lieu.DocumentElement
+      Tu_so = Goc.GetAttribute("Tu_so")
+      Mau_so = Goc.GetAttribute("Mau_so")
+      Dim Chuoi As String = "Phân s : "
+      Chuoi &= Tu_so & "/" & Mau_so
+      Console.Write(Chuoi)
+      Console.ReadLine()
+   End Sub
+End Module
+=========================
+Cách 2 : S dng kiu & hàm t ñnh ngha
+Imports System.Xml
+Module Doc_phan_so_Kieu_Ham
+   Structure PHAN_SO
+      Public Tu_so As Integer
+      Public Mau_so As Integer
+   End Structure
+   Public Sub Main()
+      Dim Ps As PHAN_SO
+      Dim Duong_dan As String = "..\..\Du_lieu\Phan_so.xml"
+      Ps = Doc_phan_so(Duong_dan)
+      Dim Chuoi As String = "Phân s : " & Chuoi_phan_so(Ps)
+      Console.Write(Chuoi)
+      Console.ReadLine()
+   End Sub
+   Public Function Doc_phan_so(ByVal Duong_dan As String) As PHAN_SO
+      Dim Kq As PHAN_SO
+      Dim Tai_lieu As New XmlDocument
+      Tai_lieu.Load(Duong_dan) ' Cha x lý li
+     Dim Goc As XmlElement = Tai_lieu.DocumentElement
+      Kq.Tu_so = Goc.GetAttribute("Tu_so")
+      Kq.Mau_so = Goc.GetAttribute("Mau_so")
+      Return Kq
+   End Function
+   Public Function Chuoi_phan_so(ByVal Ps As PHAN_SO) As String
+      Dim Kq As String = ""
+      Kq &= Ps.Tu_so & "/" & Ps.Mau_so
+      Return Kq
+   End Function
+End Module
+
+- ðc phân s C#
+
+Cách 1 : Ch s dng hàm Main
+
+using System;
+using System.Xml;
+public class Doc_phan_so_Main
+{
+
+   public static void Main()
+   {
+
+      int Tu_so, Mau_so;
+      String Duong_dan = "..\\..\\Du_lieu\\Phan_so.xml";
+      XmlDocument Tai_lieu = new XmlDocument();
+      Tai_lieu.Load (Duong_dan) ; // Cha x lý li
+      XmlElement Goc=Tai_lieu.DocumentElement ;
+      Tu_so =int.Parse (Goc.GetAttribute ("Tu_so")) ;
+      Mau_so =int.Parse (Goc.GetAttribute ("Mau_so"));
+      String Chuoi = "Phân s :";
+      Chuoi += Tu_so + "/" + Mau_so;
+      Console.Write(Chuoi);
+      Console.ReadLine();
+   }
+}
+
+Cách 2 : S dng kiu & hàm t ñnh ngha
+
+using System;
+using System.Xml;
+public class Ghi_phan_so_Kieu_Ham
+{
+
+   public struct PHAN_SO
+   {
+
+      public int Tu_so; // > 0
+      public int Mau_so; // > 0
+   }
+   public static void Main()
+   {
+      PHAN_SO Ps;
+      Ps = Nhap_phan_so();
+      String Duong_dan = "..\\..\\Du_lieu\\Phan_so.xml";
+      if (Ghi_phan_so(Ps, Duong_dan))
+
+         Console.Write("ðã ghi ");
+      else
+
+         Console.Write("Li khi ghi ");
+      Console.ReadLine();
+   }
+   public static PHAN_SO Nhap_phan_so()
+   {
+      PHAN_SO Kq;
+      Console.Write("T s:");
+      Kq.Tu_so = int.Parse(Console.ReadLine()); // Cha x lý li
+      Console.Write("Mu s:");
+      Kq.Mau_so = int.Parse(Console.ReadLine()); // Cha x lý li
+      return Kq;
+   }
+   public static Boolean Ghi_phan_so(PHAN_SO Ps, String Duong_dan )
+   {
+      Boolean Kq = true;
+      XmlDocument Tai_lieu = new XmlDocument();
+      XmlElement Goc = Tai_lieu.CreateElement("PHAN_SO");
+      Goc.SetAttribute("Tu_so", Ps.Tu_so.ToString());
+      Goc.SetAttribute("Mau_so", Ps.Mau_so.ToString());
+      Tai_lieu.AppendChild(Goc);
+      // Ghi tài liu Xml
+
+      Tai_lieu.Save(Duong_dan);
+
+      return Kq;
+   }
+}
+
+* ðc ñng tròn
+
+Imports System.Xml
+Module Doc_duong_tron
+
+   Structure DIEM
+      Public x As Double
+      Public y As Double
+
+   End Structure
+   Structure DUONG_TRON
+
+      Public Tam As DIEM
+      Public Ban_kinh As Double
+   End Structure
+   Public Sub Main()
+      Dim Dt As DUONG_TRON
+      Dim Duong_dan As String = "..\..\Du_lieu\Duong_tron.xml"
+      Dt = Doc_duong_tron(Duong_dan)
+      Dim Chuoi As String = "Phng trình dng tròn : " & Chuoi_duong_tron(Dt)
+      Console.Write(Chuoi)
+      Console.ReadLine()
+   End Sub
+   Public Function Doc_duong_tron(ByVal Duong_dan As String) As DUONG_TRON
+      Dim Kq As DUONG_TRON
+      Dim Tai_lieu As New XmlDocument
+      Tai_lieu.Load(Duong_dan) ' Cha x lý li
+      Dim Goc As XmlElement = Tai_lieu.DocumentElement
+      Kq.Ban_kinh = Goc.GetAttribute("Ban_kinh")
+      Dim Nut As XmlElement = Goc.ChildNodes(0)
+      Kq.Tam.x = Nut.GetAttribute("x")
+      Kq.Tam.y = Nut.GetAttribute("y")
+      Return Kq
+   End Function
+   Public Function Chuoi_duong_tron(ByVal Dt As DUONG_TRON) As String
+      Dim Kq As String = ""
+      Kq &= String.Format(" (x -{0})^2 + ( y -{1})^2 = {2} ^2", Dt.Tam.x, Dt.Tam.y, Dt.Ban_kinh)
+      Return Kq
+   End Function
+End Module
+
+* ðc dãy s
+
+Imports System.Xml
+Module Doc_day_so
+
+   Public Sub Main()
+      Dim a As ArrayList
+      Dim Duong_dan As String = "..\..\Du_lieu\Day_so.xml"
+      a = Doc_day_so(Duong_dan)
+      Dim Chuoi As String = "Dãy s : " & Chuoi_day_so(a)
+      Console.Write(Chuoi)
+      Console.ReadLine()
+
+   End Sub
+   Public Function Doc_day_so(ByVal Duong_dan As String) As ArrayList
+
+      Dim Kq As New ArrayList
+      Dim Tai_lieu As New XmlDocument
+      Tai_lieu.Load(Duong_dan) ' Cha x lý li
+      Dim Goc As XmlElement = Tai_lieu.DocumentElement
+      For Each Nut As XmlElement In Goc.ChildNodes
+
+         Kq.Add(Nut.GetAttribute("Gia_tri"))
+      Next
+      Return Kq
+   End Function
+   Public Function Chuoi_day_so(ByVal a As ArrayList) As String
+      Dim Kq As String = ""
+      For Each So As Integer In a
+
+         Kq &= So & " "
+      Next
+      Return Kq
+   End Function
+End Module
+
+* Ghi phân s
+
+Cách 1 : Ch s dng hàm Main
+Imports System.Xml
+Module Ghi_phan_so_Main
+
+   Public Sub Main()
+      Dim Tu_so, Mau_so As Integer
+      'Nhp liu
+      Console.Write("T s:")
+      Tu_so = Integer.Parse(Console.ReadLine) ' Cha kim tra
+      Console.Write("Mu s:")
+      Mau_so = Integer.Parse(Console.ReadLine) ' Cha kim tra
+
+      ' To tài liu Xml \
+      Dim Tai_lieu As New XmlDocument
+      Dim Goc As XmlElement = Tai_lieu.CreateElement("PHAN_SO")
+      Goc.SetAttribute("Tu_so", Tu_so)
+      Goc.SetAttribute("Mau_so", Mau_so)
+      Tai_lieu.AppendChild(Goc)
+      'Ghi
+      Dim Duong_dan As String = "..\..\Du_lieu\Phan_so.xml"
+      Tai_lieu.Save(Duong_dan)
+      Console.ReadLine()
+   End Sub
+End Module
+==============================
+Cách 2 : S dng kiu & hàm t ñnh ngha
+Imports System.Xml
+Module Ghi_phan_so_Kieu_Ham
+   Structure PHAN_SO
+      Public Tu_so As Integer
+      Public Mau_so As Integer
+   End Structure
+   Public Function Nhap_phan_so() As PHAN_SO
+      Dim Kq As PHAN_SO
+      Console.Write("T s")
+      Kq.Tu_so = Integer.Parse(Console.ReadLine) ' Cha kim tra
+      Console.Write("Mu s")
+      Kq.Mau_so = Integer.Parse(Console.ReadLine) ' Cha kim tra
+      Return Kq
+   End Function
+   Public Function Ghi_phan_so(ByVal Ps As PHAN_SO, ByVal Duong_dan As String) As Boolean
+      Dim Kq As Boolean = True
+      Dim Tai_lieu As New XmlDocument
+      Dim Goc As XmlElement = Tai_lieu.CreateElement("PHAN_SO")
+      Goc.SetAttribute("Tu_so", Ps.Tu_so)
+      Goc.SetAttribute("Mau_so", Ps.Mau_so)
+      Tai_lieu.AppendChild(Goc)
+      Tai_lieu.Save(Duong_dan)
+      Return Kq
+   End Function
+   Public Sub Main()
+      Dim Ps As PHAN_SO
+      Ps = Nhap_phan_so()
+      Dim Duong_dan As String = "..\..\Du_lieu\Phan_so.xml"
+      Ghi_phan_so(Ps, Duong_dan)
+      Console.ReadLine()
+   End Sub
+End Module
+
+- Ghi phân s VB.NET
+
+Cách 1 : Ch s dng hàm Main
+Imports System.Xml
+Module Ghi_phan_so_Main
+
+   Public Sub Main()
+      Dim Tu_so, Mau_so As Integer
+      'Nhp liu
+      Console.Write("T s:")
+      Tu_so = Integer.Parse(Console.ReadLine) ' Cha kim tra
+      Console.Write("Mu s:")
+      Mau_so = Integer.Parse(Console.ReadLine) ' Cha kim tra
+
+      ' To tài liu Xml \
+      Dim Tai_lieu As New XmlDocument
+      Dim Goc As XmlElement = Tai_lieu.CreateElement("PHAN_SO")
+      Goc.SetAttribute("Tu_so", Tu_so)
+      Goc.SetAttribute("Mau_so", Mau_so)
+      Tai_lieu.AppendChild(Goc)
+      'Ghi
+      Dim Duong_dan As String = "..\..\Du_lieu\Phan_so.xml"
+      Tai_lieu.Save(Duong_dan)
+      Console.ReadLine()
+   End Sub
+End Module
+==============================
+Cách 2 : S dng kiu & hàm t ñnh ngha
+Imports System.Xml
+Module Ghi_phan_so_Kieu_Ham
+   Structure PHAN_SO
+      Public Tu_so As Integer
+      Public Mau_so As Integer
+   End Structure
+   Public Function Nhap_phan_so() As PHAN_SO
+      Dim Kq As PHAN_SO
+      Console.Write("T s")
+      Kq.Tu_so = Integer.Parse(Console.ReadLine) ' Cha kim tra
+      Console.Write("Mu s")
+      Kq.Mau_so = Integer.Parse(Console.ReadLine) ' Cha kim tra
+      Return Kq
+   End Function
+   Public Function Ghi_phan_so(ByVal Ps As PHAN_SO, ByVal Duong_dan As String) As Boolean
+      Dim Kq As Boolean = True
+      Dim Tai_lieu As New XmlDocument
+      Dim Goc As XmlElement = Tai_lieu.CreateElement("PHAN_SO")
+      Goc.SetAttribute("Tu_so", Ps.Tu_so)
+      Goc.SetAttribute("Mau_so", Ps.Mau_so)
+      Tai_lieu.AppendChild(Goc)
+      Tai_lieu.Save(Duong_dan)
+      Return Kq
+   End Function
+   Public Sub Main()
+      Dim Ps As PHAN_SO
+      Ps = Nhap_phan_so()
+      Dim Duong_dan As String = "..\..\Du_lieu\Phan_so.xml"
+      Ghi_phan_so(Ps, Duong_dan)
+      Console.ReadLine()
+   End Sub
+End Module
+
+- Ghi phân s C#
+Cách 1 : Ch s dng hàm Main
+
+using System;
+using System.Xml;
+public class Ghi_phan_so_Main
+{
+
+   public static void Main()
+   {
+
+      int Tu_so, Mau_so;
+      // Nhp liu
+      Console.Write ("T s:");
+      Tu_so =int.Parse (Console.ReadLine() ) ; // Cha x lý li
+      Console.Write("Mu s:");
+      Mau_so =int.Parse (Console.ReadLine() ) ; // Cha x lý li
+
+      // To ni dung tài liu Xml
+      XmlDocument Tai_lieu = new XmlDocument();
+      XmlElement Goc=Tai_lieu.CreateElement ("PHAN_SO");
+      Goc.SetAttribute ("Tu_so",Tu_so.ToString ());
+      Goc.SetAttribute ("Mau_so",Mau_so.ToString ());
+      Tai_lieu.AppendChild (Goc) ;
+
+      // Ghi tài liu Xml
+      String Duong_dan = "..\\..\\Du_lieu\\Phan_so.xml";
+      Tai_lieu.Save (Duong_dan) ;
+
+      Console.ReadLine();
+   }
+}
+======================
+Cách 2 : S dng kiu & hàmt ñnh ngha
+
+using System;
+using System.Xml;
+public class Ghi_phan_so_Kieu_Ham
+{
+
+   public struct PHAN_SO
+   {
+
+      public int Tu_so; // > 0
+      public int Mau_so; // > 0
+   }
+   public static void Main()
+   {
+      PHAN_SO Ps;
+      Ps = Nhap_phan_so();
+      String Duong_dan = "..\\..\\Du_lieu\\Phan_so.xml";
+      if (Ghi_phan_so(Ps, Duong_dan))
+
+         Console.Write("ðã ghi ");
+      else
+         Console.Write("Li khi ghi ");
+      Console.ReadLine();
+   }
+   public static PHAN_SO Nhap_phan_so()
+   {
+      PHAN_SO Kq;
+      Console.Write("T s:");
+      Kq.Tu_so = int.Parse(Console.ReadLine()); // Cha x lý li
+      Console.Write("Mu s:");
+      Kq.Mau_so = int.Parse(Console.ReadLine()); // Cha x lý li
+      return Kq;
+   }
+   public static Boolean Ghi_phan_so(PHAN_SO Ps, String Duong_dan )
+   {
+      Boolean Kq = true;
+      XmlDocument Tai_lieu = new XmlDocument();
+      XmlElement Goc = Tai_lieu.CreateElement("PHAN_SO");
+      Goc.SetAttribute("Tu_so", Ps.Tu_so.ToString());
+      Goc.SetAttribute("Mau_so", Ps.Mau_so.ToString());
+      Tai_lieu.AppendChild(Goc);
+
+      // Ghi tài liu Xml
+
+      Tai_lieu.Save(Duong_dan);
+
+      return Kq;
+   }
+}
+
+* Ghi ñng tròn
+
+Imports System.Xml
+Module Ghi_duong_tron
+
+   Structure DIEM
+      Public x As Double
+      Public y As Double
+
+   End Structure
+   Structure DUONG_TRON
+
+      Public Tam As DIEM
+      Public Ban_kinh As Double
+   End Structure
+   Public Function Nhap_duong_tron() As DUONG_TRON
+      Dim Kq As DUONG_TRON
+      Console.Write("Hoành ñ tâm:")
+      Kq.Tam.x = Double.Parse(Console.ReadLine) ' Cha kim tra
+      Console.Write("Tung ñ tâm:")
+      Kq.Tam.y = Double.Parse(Console.ReadLine) ' Cha kim tra
+      Console.Write("Bán kính :")
+      Kq.Ban_kinh = Double.Parse(Console.ReadLine) ' Cha kim tra
+      Return Kq
+   End Function
+   Public Function Ghi_duong_tron(ByVal Dt As DUONG_TRON, ByVal Duong_dan As String) As
+Boolean
+
+      Dim Kq As Boolean = True
+      Dim Tai_lieu As New XmlDocument
+      Dim Goc As XmlElement = Tai_lieu.CreateElement("DUONG_TRON")
+      Goc.SetAttribute("Ban_kinh", Dt.Ban_kinh)
+      Tai_lieu.AppendChild(Goc)
+      Dim Nut As XmlElement = Tai_lieu.CreateElement("DIEM")
+      Nut.SetAttribute("x", Dt.Tam.x)
+      Nut.SetAttribute("y", Dt.Tam.y)
+      Goc.AppendChild(Nut)
+      Tai_lieu.Save(Duong_dan)
+     Return Kq
+   End Function
+   Public Sub Main()
+      Dim Dt As DUONG_TRON
+      Dt = Nhap_duong_tron()
+      Dim Duong_dan As String = "..\..\Du_lieu\Duong_tron.xml"
+      Ghi_duong_tron(Dt, Duong_dan)
+      Console.ReadLine()
+   End Sub
+End Module
+
+* Ghi dãy s
+
+Imports System.Xml
+Module Ghi_day_so
+
+   Public Function Nhap_day_so() As ArrayList
+      Dim Kq As New ArrayList
+      Console.Write("Dãy s")
+      Dim Chuoi As String = Console.ReadLine
+      Dim M As String() = Chuoi.Split(",") ' Cha kim tra
+      For Each Con As String In M
+         Kq.Add(Integer.Parse(Con)) ' Cha kim tra
+      Next
+      Return Kq
+
+   End Function
+   Public Function Ghi_day_so(ByVal a As ArrayList, ByVal Duong_dan As String) As Boolean
+
+      Dim Kq As Boolean = True
+      Dim Tai_lieu As New XmlDocument
+      Dim Goc As XmlElement = Tai_lieu.CreateElement("DAY_SO")
+      Tai_lieu.AppendChild(Goc)
+      For Each So As Integer In a
+
+         Dim Nut As XmlElement = Tai_lieu.CreateElement("SO")
+         Nut.SetAttribute("Gia_tri", So)
+         Goc.AppendChild(Nut)
+      Next
+      Tai_lieu.Save(Duong_dan)
+      Return Kq
+   End Function
+   Public Sub Main()
+
+      Dim a As ArrayList
+      a = Nhap_day_so()
+      Dim Duong_dan As String = "..\..\Du_lieu\Day_so.xml"
+      Ghi_day_so(a, Duong_dan)
+      Console.ReadLine()
+   End Sub
+End Module
+
+V. Bài tp
+
+Bài tp
+Gii thiu chung v các bài tp
+
+1. Biu din thông tin vi Xml
+
+* Tam giác
+
+Yêu cu :
+Biu din thông tin tam giác ABC vi A(1,0) , B(-8,3), C(4,4) vi Xml
+
+Bài gii :
+<TAM_GIAC>
+
+ <DIEM Ten="A" x="1" y="0" />
+ <DIEM Ten="B" x="-8" y="3" />
+ <DIEM Ten="C" x="4" y="4" />
+</TAM_GIAC>
+
+* ða thc
+
+Yêu cu :
+Biu din thông tin ña thc
+
+  P(x) = 4x5 -7x3 +2x2 +4 vi Xml
+Bài gii :
+<DA_THUC Ten="P" Bien_so="x">
+<DON_THUC He_so="4" So_mu="5" />
+<DON_THUC He_so="-7" So_mu="3" />
+<DON_THUC He_so="2" So_mu="2" />
+<DON_THUC He_so="4" So_mu="0" />
+</DA_THUC>
+
+* Ma trn
+
+Yêu cu :
+Biu din thông tin ma trn các s nguyên
+
+     1 2 -4 6
+     8 0 7 12
+     0 9 11 -3
+vi Xml
+
+Bài gii :
+
+Cách 1 :
+<MA_TRAN>
+
+ <SO y="0" x="0" Gia_tri="1" />
+ <SO y="0" x="1" Gia_tri="2" />
+ <SO y="0" x="2" Gia_tri="-4" />
+ <SO y="0" x="3" Gia_tri="6" />
+
+ <SO y="1" x="0" Gia_tri="8" />
+ <SO y="1" x="1" Gia_tri="0" />
+ <SO y="1" x="2" Gia_tri="7" />
+ <SO y="1" x="3" Gia_tri="12" />
+
+ <SO y="2" x="0" Gia_tri="0" />
+ <SO y="2" x="1" Gia_tri="9" />
+ <SO y="2" x="2" Gia_tri="11" />
+ <SO y="2" x="3" Gia_tri="-3" />
+
+</MA_TRAN>
+
+* Bng ñim danh
+
+Yêu cu :
+Biu din thông tin bng ñim danh
+
+                        Bng ñim danh hc sinh lp !0A
+                               Tháng 11/2007
+
+H tên Vng có phép Vng không phép
+...
+....
+
+vi Xml
+
+Bi gii :
+<BANG_DIEM_DANH Ten_lop="10A" Thang="11" Nam="2007">
+<HOC_SINH Ho_ten="Trn vn Long" Vang_co_phep="0" Vang_khong_phep="2" />
+<HOC_SINH Ho_ten="Lê th bé Nh" Vang_co_phep="0" Vang_khong_phep="0" />
+<HOC_SINH Ho_ten="Nguyn vn A" Vang_co_phep="0" Vang_khong_phep="0" />
+<HOC_SINH Ho_ten="H th ðp" Vang_co_phep="0" Vang_khong_phep="0" />
+<HOC_SINH Ho_ten="Lê vn Tt" Vang_co_phep="1" Vang_khong_phep="4" />
+</BANG_DIEM_DANH>
+
+* Bàn c carô
+
+Yêu cu :
+Biu din thông tin v các quân c ca mt bàn c carô
+
+Hng dn :
+ S dng tp tin Caro.xml vi th gc BAN_CO
+ ( có th ch có 1 thuc tính So_dong
+
+   hay ch có 1 thuc tính So_cot
+   hay c 2 thuc tính So_dong, So_cot
+   hay không có thuc tính nào ht !!! )
+
+ Th BAN_CO gm nhiu th QUAN_CO
+  ( Các thuc tính ca QUAN_CO tng ng thông tin v qun c )
+
+* S ñ gh
+
+Yêu cu :
+Biu din thông tin v s ñ gh ca mt sân khu biu din bt ký ( Ví d Idecaf, Hòa Bình, Nhà vn
+hóa qun 1, Nhà hát thành ph, v.v..)
+
+Hng dn :
+
+ S dng tp tin So_do_ghe.xml vi th gc SO_DO
+ ( có th ch có 1 thuc tính So_dong
+
+   hay ch có 1 thuc tính So_cot
+   hay c 2 thuc tính So_dong, So_cot
+   hay không có thuc tính nào ht !!! )
+
+ Th SO_DO gm nhiu th GHE
+  ( Các thuc tính ca GHE tng ng thông tin ca gh )
+
+* Bng lch tàu thng nht
+
+Yêu cu :
+Biu din thông tin v bng lch tàu thng nht
+
+Ghi chú :
+ðây là bài tp khó dành cho các sinh viên t xp mình vào loi khá, gii
+
+* S ñ các chuyn bay ni ña
+
+Yêu cu :
+Biu din thông tin v s ñ các chuyn bay ni ña ca VN
+
+Ghi chú :
+ðây là bài tp khó dành cho các sinh viên t xp mình vào loi gii
+
+2. Lp trình vi DOM
+
+* Tính giá tr ñn thc
+
+Yêu cu :
+Vit chng trình tính giá tr ñn thc P(x) =axn ( có thông tin ñuc lu tr dui dng tp tin Xml ) vi
+x0 cho trc
+Hng dn thit k chng trình :
+
+Biu din thông tin :
+ - Bô nh ph :
+    S dng tp tin Xml vi mt th duy nht DON_THUC ( gm 2 thuc tính )
+ - Bô nh chính :
+   S dng 3 bin
+     P : DON_THUC
+     x0 : S thc
+    Kq : S thc
+   vi DON_THUC là kiu cu trúc gm 2 thành phn
+
+Biu din x lý :
+ S dng các hàm sau
+ Hàm x lý chính Main
+    Khai báo các bin P,x0,Kq
+    P = D liu ñc t tp tin Xml
+    x0 = D liu nhp t ngi dùng
+    Kq = Giá tr ca P vi x0
+    Xut Kq
+
+ Hàm Doc_don_thuc
+   Tham s : Chui Duong_dan ñn tp tin Xml
+    Kt qu : ðon thc tng ng
+
+ Hàm Nhap_so_thuc
+   Tham s : Chui Ghi_chu
+   Kt qu : S thc nhp t ngi dùng
+
+ Ham Gia_tri
+   Tham s : ðn thc P, Giá tr x0
+   Kt qu : Giá tr ca P vi x0
+
+VB.NET
+Imports System.Xml
+Module Tinh_gia_tri_don_thuc_Kieu_Ham
+
+   Structure DON_THUC
+      Public He_so As Double
+      Public So_mu As Integer ' >=0
+
+   End Structure
+   Public Sub Main()
+
+      Dim Duong_dan As String = "..\..\Du_lieu\Don_thuc.xml"
+      Dim P As DON_THUC
+      Dim x0 As Double
+
+      Dim Kq As Double
+
+      ' ðc ñn thc
+      ' Nhp x0
+
+      ' Tính Kq
+      ' Xut Kq
+   End Sub
+   Public Function Doc_don_thuc(ByVal Duong_dan As String) As DON_THUC
+
+      Dim Kq As DON_THUC
+      ' ðc d liu ca tp tin vào ñi tng Tai_lieu XmlDocument
+
+      ' Gán giá tr ca kt qu t gc ca Tai_lieu
+      Return Kq
+   End Function
+   Public Function Gia_tri(ByVal P As DON_THUC, ByVal x0 As Double) As Double
+      Dim Kq As Double
+      Kq = P.He_so * Math.Pow(x0, P.So_mu)
+      Return Kq
+   End Function
+   Public Function Chuoi_don_thuc(ByVal P As DON_THUC) As String
+      Dim Kq As String = ""
+      Kq &= P.He_so & "x^" & P.So_mu ' Cha xem xét các trng hp ñc bit
+      Return Kq
+   End Function
+   Public Function Nhap_so_thuc(ByVal Ghi_chu As String) As Double
+      Dim Kq As Double
+      Console.Write(Ghi_chu)
+      Kq = Double.Parse(Console.ReadLine) ' Cha x lý li
+      Return Kq
+   End Function
+End Module
+
+C#
+using System;
+using System.Xml;
+public class Tinh_gia_tri_don_thuc_Kieu_Ham
+{
+
+   public struct DON_THUC
+   {
+
+      public Double He_so;
+      public int So_mu; // > 0
+   }
+   public static void Main()
+   {
+      String Duong_dan = "..\\..\\Du_lieu\\Don_thuc.xml";
+
+      DON_THUC P;
+      Double x0;
+
+      Double Kq;
+
+      // ðc ñn thc P
+      // Nhp giá tr x0
+      // Tính Kq
+
+     // Xut Kq
+   }
+   public static DON_THUC Doc_don_thuc(String Duong_dan )
+   {
+
+      DON_THUC Kq;
+      // ðc d liu ca tp tin vào ñi tng Tai_lieu XmlDocument
+
+      // Gán giá tr cho Kq t nút gc ca Tai_lieu
+      return Kq;
+   }
+   public static Double Gia_tri(DON_THUC P, Double x0 )
+   {
+      Double Kq;
+      Kq = P.He_so * Math.Pow(x0, P.So_mu);
+      return Kq;
+   }
+   public static String Chuoi_don_thuc(DON_THUC P)
+   {
+      String Kq = "";
+      Kq += P.He_so;
+      Kq += "x^";
+      Kq += P.So_mu; // Cha xem xét các trng hp ñc bit
+      return Kq;
+   }
+   public static Double Nhap_so_thuc(String Ghi_chu)
+   {
+      Double Kq;
+      Console.Write(Ghi_chu);
+      Kq = Double.Parse(Console.ReadLine()); // Chua xem xét ngi dùng nhp chui
+      return Kq;
+   }
+}
+
+* Gii phng trình bc 2
+
+Yêu cu :
+Vit chng trình gii phng trình bc 2
+ax2+bx+c=0 ( a khác 0)
+có thông tin ñuc lu tr dui dng tp tin Xml
+
+Hng dn thit k chng trình :
+
+Biu din thông tin
+ - Bô nh ph :
+    S dng tp tin Xml vi mt th duy nht TAM_THUC ( gm 3 thuc tính )
+ - Bô nh chính :
+   S dng 3 bin
+     P : TAM_THUC
+     Ng : Mng 1 chiu(dãy) các s thc vi kích thc ti ña 2
+   vi TAM_THUC là kiu cu trúc gm 3 thành phn
+Biu din x lý :
+ S dng các hàm sau
+ Hàm x lý chính Main
+    Khai báo các bin P,Ng
+    P = Tam thc ñc t tp tin Xml
+    Ng = Nghim ca P
+    Chuoi = Chui tng ng nghim Ng
+    Xut Chuoi
+ Hàm Doc_tam_thuc
+   Tham s : Chui Duong_dan ñn tp tin Xml
+    Kt qu : Tam thc tng ng
+ Hàm Giai_phuong_trinh
+   Tham s : Tam thc P
+   Kt qu : Mng 1 chiu(dãy) các s thc vi kích thc ti ña 2
+ Ham Chuoi_nghiem
+   Tham s : Mng 1 chiu(dãy) các s thc vi kích thc ti ña 2
+   Kt qu : Chui tng ng
+
+VB.NET
+Imports System.Xml
+Module Giai_phuong_trinh_bac_2_Kieu_Ham
+
+   Structure TAM_THUC
+      Public a As Double ' khác 0
+      Public b As Double
+      Public c As Double
+
+   End Structure
+   Public Sub Main()
+
+      Dim Duong_dan As String = "..\..\Du_lieu\Tam_thuc.xml"
+      Dim P As TAM_THUC
+
+      Dim Ng As New ArrayList
+
+      ' ðc tam thc P
+
+      ' Tính nghim Ng
+
+      ' Xut nghim Ng
+   End Sub
+   Public Function Doc_tam_thuc(ByVal Duong_dan As String) As TAM_THUC
+
+      Dim Kq As TAM_THUC
+      Dim Tai_lieu As New XmlDocument
+      Tai_lieu.Load(Duong_dan) ' Cha x lý li
+      Dim Goc As XmlElement = Tai_lieu.DocumentElement
+      Kq.a = Goc.GetAttribute("a")
+      Kq.b = Goc.GetAttribute("b")
+      Kq.c = Goc.GetAttribute("c")
+      Return Kq
+   End Function
+   Public Function Giai_phuong_trinh(ByVal P As TAM_THUC) As ArrayList
+      Dim Kq As New ArrayList
+      Dim Delta As Double = P.b * P.b - 4 * P.a * P.c
+     ' Tính nghim và ña vào Kq da trên xét du ca Delta
+      Return Kq
+
+   End Function
+   Public Function Chuoi_tam_thuc(ByVal P As TAM_THUC) As String
+
+      Dim Kq As String = ""
+      Kq &= String.Format("{0}x^2 + {1}x +{2}", P.a, P.b, P.c)
+      ' Cha xem xét trình bày s âm, 0
+      Return Kq
+   End Function
+   Public Function Chuoi_nghiem(ByVal Ng As ArrayList) As String
+      Dim Kq As String = ""
+      If Ng.Count = 0 Then
+
+         Kq = "Phng trình vô nghim"
+      ElseIf Ng.Count = 1 Then
+
+         Kq = String.Format("Phng trình có nghim kép x1=x2={0:F2}", Ng(0))
+      ElseIf Ng.Count = 2 Then
+
+         Kq = String.Format("Phng trình có 2 nghim x1={0:F2} , x2={1:F2}", Ng(0), Ng(1))
+      End If
+      Return Kq
+   End Function
+End Module
+
+C#
+using System;using System.Xml;using System.Collections; // Khai báo th vin hàm cho phép s dng
+ArrayList
+public class Giai_phuong_trinh_bac_2_kieu_ham
+{
+
+   public struct TAM_THUC
+   {
+
+      public Double a; // Khác 0
+      public Double b;
+      public Double c;
+   }
+   public static void Main()
+   {
+      String Duong_dan = "..\\..\\Du_lieu\\Tam_thuc.xml";
+
+      TAM_THUC P;
+
+      ArrayList Ng;
+
+       // ðc tam thc P
+
+      // Tính nghim Ng
+
+      // Xut nghim Ng
+   }
+   public static TAM_THUC Doc_tam_thuc(String Duong_dan)
+   {
+
+      TAM_THUC Kq;
+      XmlDocument Tai_lieu = new XmlDocument();
+      Tai_lieu.Load(Duong_dan); // Cha x lý li
+      XmlElement Goc = Tai_lieu.DocumentElement;
+      Kq.a = Double.Parse(Goc.GetAttribute("a"));
+      Kq.b = Double.Parse(Goc.GetAttribute("b"));
+      Kq.c = Double.Parse(Goc.GetAttribute("c"));
+      return Kq;
+   }
+   public static ArrayList Giai_phuong_trinh(TAM_THUC P)
+   {
+      ArrayList Kq = new ArrayList();
+      Double Delta = P.b * P.b - 4 * P.a * P.c;
+
+     // Tính nghim và ña vào Kq da trên xét ñu ca Delta
+      return Kq;
+   }
+   public static String Chuoi_tam_thuc(TAM_THUC P)
+   {
+      String Kq = "";
+      Kq = String.Format("{0}x^2 + {1}x + {2}", P.a, P.b, P.c);
+       // Cha xem xét các trng hp ñc bit
+      return Kq;
+   }
+   public static String Chuoi_nghiem(ArrayList Ng )
+   {
+      String Kq = "";
+      if (Ng.Count == 0)
+
+         Kq = "Phng trình vô nghim";
+      else if (Ng.Count == 1)
+
+         Kq = String.Format("phng trình có nghim kép x1=x2={0:F2}", Ng[0]);
+      else if (Ng.Count == 2)
+
+         Kq = String.Format("phng trình có 2 nghim x1{0:F2} , x2={1:F2}", Ng[0],Ng[1]);
+      return Kq;
+   }
+}
+
+* Tính giá tr hàm s
+
+Yêu cu :
+Vit chng trình tính giá tr hàm s f(x)
+
+   f(x) = (a1x2+b1x+c1) /(a2x2+b2x+c2)
+có thông tin ñc lu tr dui dng tp tin Xml
+vi x0 cho trc
+
+Hng dn thit k chng trình :
+
+Biu din thông tin :
+ - Bô nh ph :
+    S dng tp tin Xml vi th gc HAM_SO bao gm 2 th conTAM_THUC
+
+ - Bô nh chính :
+   S dng 3 bin
+     f : HAM_SO
+     x0 : S thc
+    Kq : S thc
+   vi HAM_SO là kiu cu trúc gm 2 thành phn tng ng vi 2 tam thc P,Q
+
+Biu din x lý :
+ S dng các hàm sau
+ Hàm x lý chính Main
+    Khai báo các bin f,x0,Kq
+    f = Hàm s ñc t tp tin Xml
+    x0 = D liu nhp t ngi dùng
+    Kq = Giá tr ca f vi x0
+    Xut Kq
+
+ Hàm Doc_ham_so
+   Tham s : Chui Duong_dan ñn tp tin Xml
+    Kt qu : Hàm s tng ng
+
+ Hàm Nhap_so_thuc
+   Tham s : Chui Ghi_chu
+   Kt qu : S thc nhp t ngi dùng
+
+ Ham Gia_tri
+   Tham s : Hàm s f , Giá tr x0
+   Kt qu : Giá tr ca f vi x0
+
+* Tính tin thuê phòng
+
+Yêu cu :
+Vit chng trình tính tin thuê phòng khi bit s ngày thuê lai phòng da trên bng ñn giá ñã ñuc
+lu tr di dng tp tin Xml
+
+Hng dn thit k chng trình :
+
+Biu din thông tin :
+ - Bô nh ph :
+    S dng tp tin Bang_don_gia.Xml vi th gc BANG_DON_GIA bao gm các th con
+
+LOAI_PHONG ( có các thuc tính Ten, Don_gia )
+ - Bô nh chính :
+   S dng 3 bin
+     Bdg: Mng 1 chiu( dãy) các LOAI_PHONG
+     So_ngay_thue : S nguyên >0
+     ChI_so : S nguyên tng ng s th t ca loi phòng thuê trong Bdg
+                  ( Chi_so>=0 và Chi_so < S các loi phòng)
+     Tien_phai_tra : S nguyên
+   vi LOAI_PHONG là kiu cu trúc
+Biu din x lý :
+ S dng các hàm sau
+ Hàm x lý chính Main
+    Khai báo các bin Bdg,So_ngay_thue,Chi_so,Tien_phai_tra
+    Bdg = Bng ñn giá ñc t tp tin Xml
+    So_ngay_thue = D liu nhp t ngi dùng
+    ChI_so= D liu nhp t ngi dùng
+
+    Tien_phai_tra = Tin phi tr vi So_ngay_thue và loi phòng Bdg[Chi_so]
+    Xut Tien_phai_tra
+
+ Hàm Doc_bang_don_gia
+   Tham s : Chui Duong_dan ñn tp tin Xml
+    Kt qu : Bng ñn giá tng ng
+
+ Hàm Nhap_so_nguyen
+   Tham s : Chui Ghi_chu , Can_duoi, Can_tren
+   Kt qu : S nguyên n nhp t ngi dùng vi Can_duoi<=n<=Can_tren
+
+ Ham Tinh_tien
+   Tham s : Bng ñn giá , S ngày thuê, Ch s ca loi phòng
+   Kt qu : Tin phi tr
+
+* ði ngai t
+
+Yêu cu :
+Vit chng trình ñi ngai t khi bit s tin cn ñi, lai ngai t, hình thc ñi da trên bng t giá
+ñã ñuc lu tr di dng tp tin Xml
+
+Hng dn thit k chng trình :
+
+Biu din thông tin :
+ - Bô nh ph :
+    S dng tp tin Bang_ty_gia.Xml vi th gc BANG_TY_GIA bao gm các th con NGOAI_TE ( có
+
+các thuc tính Ten, Mua_tien_mat,Mua_chuyen_khoan, Ban )
+ - Bô nh chính :
+   S dng 3 bin
+     Btg: Mng 1 chiu( dãy) các NGOAI_TE
+     So_tien_doi : S nguyên >0
+     Hinh_thuc_doi : Chui vi 1 trong 3 giá tr "MTM", "MCK", "BAN"
+     Ngoai_te_doi : Ngoi t cn ñi
+     Tien_doi_duoc : S thc
+
+   vi NGOAI_TE là kiu cu trúc
+Biu din x lý :
+ S dng các hàm sau
+ Hàm x lý chính Main
+
+    Khai báo các bin Btg,So_tien_doi, Ngoai_te_doi,Tien_doi_duoc
+    Btg = Bng t giá ñc t tp tin Xml
+    So_tien_doi = D liu nhp t ngi dùng
+    Ngoai_te_doi= Ngoi t ñc chn t ngi dùng
+    Hinh_thuc_doi=Hình thc ñi ñc chn t ngi dùng
+
+    Tien_doi_duoc = Tin ñi ñc vi
+                  Bng t giá,S tin ñi, Ngoi t ñi và hình thc ñi
+    Xut Tien_doi_duoc
+
+ Hàm Doc_bang_ty_gia
+   Tham s : Chui Duong_dan ñn tp tin Xml
+    Kt qu : Bng t giá tng ng
+
+ Hàm Nhap_so_nguyen
+   Tham s : Chui Ghi_chu , Can_duoi, Can_tren
+   Kt qu : S nguyên n nhp t ngi dùng vi Can_duoi<=n<=Can_tren
+
+ Hàm Chon_ngoai_te
+   Tham s : ???
+   Kt qu : Ngoi t ñc chn
+
+ Hàm Chon_hinh_thuc
+   Tham s :
+    Kt qu : Hình thc ñi ñc chn
+
+ Ham Doi_tien
+   Tham s : ???
+   Kt qu : S tin ñi ñc
+
+* Dò vé s
+
+Yêu cu :
+Vit chng trình dò vé s da trên kt qu x s ñã ñuc lu tr di dng tp tin Xml
+
+Hng dn thit k chng trình :
+
+Biu din thông tin :
+ - Bô nh ph :
+    S dng tp tin Kqxs.Xml vi th gc KET_QUA bao gm các th con GIAI ( có các thuc tính
+Ten, Tien_thuong ) , th GIAI bao gm các th con SO ( vi thuc tính Gia_tri )
+ - Bô nh chính :
+   S dng 3 bin
+     Kqxs: Mng 1 chiu( dãy) các GIAI
+     Ve_so : S nguyên
+     Tien_thuong : S nguyên
+   vi GIAI là kiu cu trúc tng ng cu trúc tp tin Xml
+
+Biu din x lý :
+ S dng các hàm sau
+ Hàm x lý chính Main
+    Khai báo các bin Kqxs ,Ve_so, Tien_thuong
+    Kqxs = Kt qu x s ñc t tp tin Xml
+    Ve_so = D liu nhp t ngi dùng
+
+    Tien_thuong= Tng tin thng vi kt qu x s và Ve_so
+           ( Mt vé s có th trúng thng nhiu gii)
+
+    Xut Tien_thuong
+
+ Hàm Doc_ket_qua_xo_so
+ Hàm Nhap_so_nguyen
+ Ham Tinh_tien_thuong
+* Tính tng tr
+
+Yêu cu :
+Vit chng trình tính tng tr ca mch ñin ch gm các ñin tr ( có thông tin lu tr dui dng tp
+tin Xml)
+
+Ghi chú : Bài tp khó dành cho các sinh viên t xp mình vào loi khá gii
+
+Gi ý :
+  K thut ñ qui
+
+hay
+   K thut lp trình hng ñi tng vi k thut ña x
+
+* S ñ chuyn bay
+
+Yêu cu :
+Vit chng xut s ñ các chuyn bay vi thông tin ñã ñc lu tr trên mt tp tin Xml
+
+Ghi chú :
+Bài tp khó dành cho các sinh viên t xp mình vào loi gii
+Chng 2 : ðc t ni dung & cu trúc tài liu XML
+
+Mc tiêu :
+   - Trình bày các kh nng ca công ngh Xml khi ñc ng dng trong giai ñon thit k thành phn d
+
+liu
+   - Rèn luyn k nng ñc t tài liu Xml biu din thông tin ca ñi tng trong thc t
+   - Bc ñu ng dng Xml trong ng dng nh, ñn giãn
+
+I. M ñu
+
+1. Ni dung tài liu XML
+
+Khái nim v ni dung tài liu Xml
+Ni dung ca tài liu XML bao gm 2 phn
+
+    Ni dung chính
+           H thng các th ñánh du ( có hay không có ni dung ) tng ng vi các thông tin cn biu
+
+din
+    Ni dung ph
+           H thng các th khác có ý ngha b sung, tng cng mt s thông tin v tài liu XML. Các th
+
+này có tác dng giúp cho vic s dng, x lý trên tài liu XML tt hn trong mt s trng hp nht ñnh
+
+Các th bên trong ni dung ph bao gm loi sau
+
+-        Th khai báo tham s
+
+-        Th ch th x lý
+
+-        Th ghi chú
+
+-        Th CDATA
+
+-        Th khai báo cu trúc
+
+-        Th khai báo thc th
+
+Các th khai báo tham s, th ch th x lý,th ghi chú và th CDATA có ý ngha s dng ñn gin s
+ñuc din gii chi tit ngay trong phn sau
+
+Th khai báo cu trúc liên quan ñn cu trúc tài liu XML vi nhiu khái nim khác. Th này s ñuc
+trình bày chi tit trong phn "ðc t cu trúc vi DTD"
+
+Th khai báo thc th liên quan ñn nhiu k thut khác nhau có th áp dng trên tài liu XML. Th này
+s ñc trình bày chi tit trong phn "K thut ñc t ni dung tài liu XML"
+
+* Th khai báo tham s
+
+Th khai báo tham s
+Th khai báo tham s cho phép mô t thêm mt s thông tin chung (tham s ) v tài liu XML ngoài các
+thông tin ñã biu din trong ni dung chính.
+
+         Dng khai báo chung nh sau
+
+   <?xml Ten_1="Gia_tri_1" Ten_2="Gia_tri_2" ... ?>
+Ten_1, Ten_2, ... là các tên ca các tham s và Gia_tri_1, Gia_tri_2, ... là các giá tr tng ng. Cho ñn
+hin nay có 3 tham s ñuc dùng là version, encoding, và standalone. Tham s version bt buc phi có
+nu các tham s khác ñuc s dng
+
+Tham s version : Khai báo v phiên bn ca ñnh chun XML ñuc s dng
+Ví d :
+
+         Tài liu XML thuc ñnh chun 1.0
+                  <?xml version="1.0" ?>
+
+Tham s encoding : Khai báo v cách mã hóa các ký t trong tài liu
+Ví d
+
+         Tài liu XML s dng cách mã hóa Unicode ký hiu utf-8
+                  <?xml version="1.0" encoding="utf-8" ?>
+
+         Tài liu XML s dng cách mã hóa Unicode ký hiu utf-16
+                  <?xml version="1.0" encoding="utf-16" ?>
+
+Tham s standalone : Khai báo v liên kt ca tài liu XML và các tài liu khác. Tham s này ch có 2 giá
+tr hp l là "yes" , "no". Giá tr ñnh sn là "no"
+Ví d :
+
+         Tài liu XML có liên kt vi các tài liu khác
+                  <?xml standalone="yes" ?>
+
+         Tài liu XML không có liên kt vi các tài liu khác
+                  <?xml version="1.0" standalone="no" ?>
+
+* Th ch th x lý
+
+Th ch th x lý
+Ý ngha chung ca các th ch th x lý là cho phép mô t thêm mt s thông tin ( liên quan x lý ) v tài
+liu XML có ý ngha riêng vi mt công c x lý nào ñó. ðây chính là mt phng pháp cho phép m
+rng, b sung các x lý riêng vào mt lp tài liu XML cùng thuc mt h thng phân lp nào ñó
+
+         Dng khai báo chung nh sau
+
+         <? Bo_xu_ly Du_lieu ?>
+
+Bo_xu_ly là ký hiu ca b x lý s tin hành mt s x lý nào ñó trên tài liu XML . Du_lieu là thông
+tin ñc gi ñn Bo_xu_ly
+
+Ví d:
+         <?xml-stylesheet type="text/css" href="Dinh_dang.css" ?>
+
+         Là th ch th cn x lý ñnh dng th hin tài liu XML vi "chng trình ñnh dng " theo ngôn
+ng css ñuc lu tr bên trong tp tin Dinh_dang.css
+
+         Th này s có ý ngha vi mt s trình duyt Web nh E ( phiên bn 50. v sau ), Netscape (
+phiên bn 6.0 v sau)
+
+* Th ghi chú
+Th ghi chú
+Th ghi chú cho phép b sung các thông tin ghi chú có ý ngha ñi vi con ngi và hoàn toàn không có ý
+ngha vi các h thng x lý tài liu XML
+
+         Dng khai báo chung nh sau
+         <-- Ni dung ghi chú -->
+
+* Th CDATA
+
+Th CDATA
+Th CDATA có ý ngha yêu cu các b phân tích tài liu XML b qua và không phân tích vào ni dung
+bên trong ca th này. Tác dng ca th là cho phép s dng trc tip bên trong th mt s ký hiu không
+ñuc phép nu s dng bên ngoài ( ví d các ký t "<" , ">" , ...)
+
+         Dng khai báo chung nh sau
+                  <![CDATA [ Ni dung ]]>
+
+2. Cu trúc tài liu XML
+
+Khái nim v cu trúc tài liu XML
+
+- Ch tng ng cu trúc ca ni dung chính
+
+- Cách thc t chc, sp xp ca các th (có hay không có ni dung) trong ni dung chính
+
+Khái nim v ñc t cu trúc tài liu XML
+
+-        Mô t ngn gn, chính xác cu trúc tài liu XML
+
+-        Mô t ngn gn, chính xác cách thc t chc, sp xp ca các th
+
+* Ngôn ng ñc t cu trúc
+
+Có rt nhiu ngôn ng ñc t ñuc ñ xut ñ mô t cu trúc tài liu Xml nh DTD, XML Schema, XMl-
+Data, Schematron , RELAX NG, v,v.. .Trong s ñó có 2 ngôn ng thông dng là DTD, XML Schema
+
+   ðc ñim ca DTD
+
+-        Ra ñi rt sm
+
+-        Cho phép mô t vn bn có cu trúc bt k
+
+-        ðn gin, d hc và s dng
+
+-        Ch cho phép ñc t mt s "kiu d liu ñn gin" trong ni dung chính ca tài liu XML
+
+ðc ñim ca XML Schema
+
+-        ðuc ñ xut bi W3C
+
+-        Ch áp dng cho tài liu XML
+
+-        Khó hc và s dng so vi DTD
+
+-        Cho phép ñc t chi tit v các "kiu d liu" ñuc s dng trong ni dung chính ca tài
+
+liu XML
+
+Ví d : Vi tài liu Xml
+
+<?xml version="1.0" encoding="utf-8"?>
+<PHAN_SO>
+
+         <Tu_so> 4 </Tu_so>
+         <Mau_so> 3 </Mau_so>
+</PHAN_SO>
+
+ðc t vi DTD
+<!DOCTYPE PHAN_SO [
+<!ELEMENT PHAN_SO (Tu_so, Mau_so) >
+<!ELEMENT Tu_so #PCDATA >
+
+         <!-- Tu_so : S nguyên // >0 -->
+<!ELEMENT Mau_so #PCDATA>
+
+         <!-- Mau_so : S nguyên // >0 -->
+]>
+ðc t vi Xml Schema
+
+<?xmlversion="1.0"encoding="utf-8"?>
+<xs:schemaid="PHAN_SO"
+
+             targetNamespace="http://tempuri.org/PHAN_SO.xsd"
+             xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+   <xs:elementname="PHAN_SO" type="PHAN_SO"/>
+
+   <xs:complexTypename="PHAN_SO">
+          <xs:sequence>
+             <xs:elementname="Tu_so"type="SO_NGUYEN_DUONG"
+                           minOccurs="1"maxOccurs="1"/>
+             <xs:elementname="Mau_so"type=" SO_NGUYEN_DUONG "
+                           minOccurs="1"maxOccurs="1" />
+          </xs:sequence>
+
+     </xs:complexType>
+
+        <xs:simpleTypename="SO_NGUYEN_DUONG">
+            <xs:restrictionbase="xs:int">
+               <xs:minExclusivevalue="0"/>
+            </xs:restriction>
+
+        </xs:simpleType>
+</xs:schema>
+
+* S dng ñc t cu trúc
+
+Ý ngha ca ñc t cu trúc
+
+Có 2 trng hp chính cn thit s dng các tài liu ñc t cu trúc
+
+-  Trng hp 1 : S dng cho vic trao ñi thông tin ngi ­ ngi
+
+-  Trng hp 1 : S dng cho vic trao ñi thông tin ngi ­ h thng x lý
+
+Trng hp 1 là trng hp thông dng nht, vi trng hp này tài liu ñc t cu trúc
+
+-  ðc s dng nh phng tin giao tip gia các chuyên viên tin hc có liên quan ñn tài
+
+liu XML tng ng
+
+-  Có th ñuc lu tr theo bt k ñnh dng nào thích hp cho vic s dng ( trình bày, xem
+
+báo cáo , v.v..)
+
+Ví d : Có th s dng các tài liu ñc t cu trúc ( DTD/ XML Schema trên ) trong
+
+-  H s thit k phn mm hay giáo trình này ( theo dng tp tin ca Microsoft Word)
+
+-  Tài liu mô t cách thc trao ñi thông tin gia các chuyên viên tin cùng xây dng các
+
+phn mm bài tp phân s
+Ghi chú :
+
+-          ðây là trng hp s dng chính và thông dng nht
+
+-          ðây là trng hp d s dng nht vì không yêu cu tht cht ch v cú pháp. Nu trong tài
+
+liu ñc t cu trúc có sai sót mt ít v cú pháp thì ngi s dng cng có th hiu hay cng có th phát
+
+hin và trao ñi li vi ngi to lp
+
+-          Vi trng hp này, tùy vào tng trng hp c th vi các mt s qui c riêng mang
+
+tính cc b trong mt nhóm ngi nào ñó, có th m rng các ngôn ng ñc t cu trúc hin có ñ b
+
+sung thêm các t vng, cú pháp và ng ngha riêng
+
+Trng hp 2 ch ñuc s dng khi
+
+-          Có h thng x lý (phn mm, hàm , ñi tng th vin ) "hiu" và thc hin các x lý
+
+tng ng nào ñó vi tài liu ñc t cu trúc (x lý thông dng nht là kim tra mt tài liu XML có theo
+
+ñúng cu trúc ñuc mô t trong tài liu ñc t cu trúc hay không.)
+
+-          Tht s có nhu cu cn ñn các x lý ca h thng x lý nói trên
+
+Ví d :
+
+-          Có th s dng các tài liu ñc t cu trúc ( DTD/ XML Schema trên ) vi b phân tích
+
+XmlTextReader trong VB.NET ñ yêu cu b phân tích này kim tra tính hp l ca tài liu XML. Tuy
+
+nhiên, mt cách tng quát x lý kim tra này không tht s cn thit !!!
+
+-          Vi các ng dng thng mi ñin t vic trao ñi các tài liu XML liên quan các nghip
+
+v thng mi ( thông tin v các mt hàng, ñn ñt hàng , phiu giao hàng, v.v...) ñt ra nhu cu tht s
+
+v vic kim tra mt tài liu XML có ñúng theo cu trúc mong ñi hay không. Vi ng cnh này nht
+
+thit phi to lp và s dng các b phân tích cú pháp thích hp ñ tin hành kim tra tính hp l và x lý
+
+tng ng
+
+Ghi chú :
+
+-          Trng hp này yêu cu tài liu ñc t cu trúc phi tuân th hoàn toàn theo ngôn ng ñc
+
+t cu trúc tng ng, mi sai sót v cú pháp s không ñuc b phân tích cú pháp chp nhn
+
+-          Cn cân nhc khi s dng tài liu ñc t cu trúc trong trng hp này vì mt trong các ñc
+
+ñim quan trng trong tip cn ca XML là
+
+"Cho phép ñc t ni dung mà không nht thit ñc t cu trúc "
+
+II. Mt s k thut ñc t ni dung
+
+1. S dng th thc th
+
+K thut s dng th thc th
+Ý ngha chung các th khai báo thc th là cho phép tài liu XML tham chiu ñn mt tp hp các giá tr
+ñã chun b trc di dng mt tên gi nh ( tên thc th).
+
+         Mi cách thc tham chiu và "loi" ca tp hp giá tr ñuc tham chiu tng ng vi mt ý
+ngha/mc tiêu ( dng s dng ) riêng và s yêu cu dng th khai báo thc th thích hp.
+
+        Có 4 dng s dng chính các thc th
+
+-          Dng 1 : Tham chiu ñn mt chui giá tr bên trong tài liu XML ñang xem xét
+
+-          Dng 2 : Tham chiu ñn các ký t ñc bit ñuc ñnh ngha trc
+
+-          Dng 3 : Tham chiu ñn mt tp hp các giá tr bên ngoài tài liu
+
+-          Dng 4 : Tham chiu ñn mt tài liu XML khác
+Cách thc khai báo và s dng chung các th khai báo thc th ( cho c 4 dng trên ) nh sau
+
+Khai báo
+
+<!DOCTYPE Ten_goc [
+         Khai báo thc th X
+         Khai báo thc th Y
+
+]>
+
+S dng
+
+&X; < -- S dng tham chiu ca X -->
+
+&Y; <-- S dng tham chiu ca Y -->
+
+* Dng 1
+
+Tham chiu ñn mt chui giá tr bên trong tài liu XML ñang xem xét
+
+Ý ngha :
+
+-         Tng cng tính d ñc ca tài liu XML
+
+-         Tng cng tính d bo trì ca tài liu XML
+
+Dng khai báo và s dng :
+      <?xml version="1.0" encoding="utf-8"?>
+
+  <!DOCTYPE Goc [
+      <!ENTITY Ten_1 "Chuoi_1" >
+      <!ENTITY Ten_2 "Chuoi_2" >
+
+    ]>
+    <Goc>
+
+             <A X="&Ten_1;">
+                      <B>
+                               &Ten_2;
+                      </B>
+
+             </A>
+
+          <C Y="&Ten_1;"> &Ten_2; </C>
+
+          <D Y> &Ten_2; </C>
+
+         </Goc>
+Tài liu XML trên khai báo và s dng 2 thc th
+
+    Thc th th 1 : Tên là Ten_1 và ñuc s dng trong thuc tính ca 2 th A,C
+    Thc th th 2 : Tên là ten_2 và ñuc s dng trong ni dung ca 3 th B,C,D
+
+Vic s dng thc th trong trng hp này giúp
+
+-         Tài liu d ñc hn : Dùng gián tip các tên Ten_1, ten_2 vi ng ngha c th nào ñó thay
+
+vì trc tip các Chuoi_1, Chuoi_2
+
+-         Tài liu d bo trì hn khi cn thay ñi ni dung ca Chuoi_1, Chuoi_2 ( ch cn thay ñi
+
+trong khai báo )
+* Dng 2
+
+Tham chiu ñn các ký t ñc bit ñuc ñnh ngha trc
+
+Ý ngha :
+    Cho phép s dng mt s ký t ñc bit
+
+S dng ký t ñc bit ñc ñnh ngha trc
+
+   &lt;           Ký t <
+   &gt;           Ký t >
+   &quot;         Ký t nháy kép "
+   &apos;         Ký t nháy ñn `
+   &amp;          Ký t &
+
+S dng các ký t thông qua mã s trong cách mã hóa
+
+   Nu dùng h thp phân
+
+           &#So_thap_phan;
+
+                  Ký t có mã s là s thp phân
+
+   Ví d :
+
+           &#48;   Ký s 0
+
+           &#97;   Ký t a
+
+   Nu dùng h thp lc phân
+
+           &#xSo_thap_luc_phan;
+
+                  Ký t có mã s là s thp lc phân
+
+   Ví d :
+
+           &#x30;  Ký s 0
+
+           &#x41;  Ký t a
+
+* Dng 3
+
+Tham chiu ñn mt tp hp các giá tr bên ngoài tài liu XML
+Ý ngha :
+
+    Cho phép tham chiu ñn tp tin cha giá tr cn s dng nào ñó. Các giá tr này không nht thit theo
+ñnh chun XML.
+
+    Cách s dng này ca thc th thông thng ñ b sung vào ni dung các hình nh, âm thanh,
+
+v.v.v.
+
+Dng khai báo thông dng :
+             <!ENTITY Ten_thuc_the SYSEM Ten_tap_tin >
+
+   Thc th Ten_thuc_the tham chiu ñn tp tin có v trí ñuc cho bi Ten_tap_tin
+
+Ghi chú :
+
+-          Ten_tap_tin bao hàm c ñung dn
+
+-          Có th dùng ña ch URL nh Ten_tap_tin
+
+Ví d :
+    Gi s ñã có tp tin Hinh.jpg lu tr hình nh mt nhân viên trong th mc hin hành
+<!DOCTYPE NHAN_VIEN [
+<!ENTITY Hinh_nhan_vien SYSTEM "Hinh.jpg" >
+]>
+<NHAN_VIEN Hinh="&Hinh_nhan_vien;" ....>
+
+    ....
+
+</NHAN_VIEN>
+
+* Dng 4
+
+Tham chiu ñn mt tài liu XML khác
+Ý ngha :
+
+    Cho phép phân r tài liu XML thành các tài liu con ñuc lu tr trong các tp tin ñc lp.
+
+Dng khai báo thông dng : tng t dng trên
+             <!ENTITY Ten_thuc_the SYSEM Ten_tap_tin >
+
+Ví d :
+
+Gi s ñã có các tp tin Thu_tien_1.xml , Thu_tien_2.xml , .... Thu_tien_12.xml lu tr thông tin v các
+phiu thu tin trong các tháng 1,2,..12 ca nm ñang xét.
+Tp tin Thu_tien.xml lu tr thông tin v các phiu thu trong nm ñang xét nh sau
+
+<!DOC_TYPE THU_TIEN [
+<!ENTITY Thu_tien_1 SYSTEM "Thu_tien_1.xml" >
+<!ENTITY Thu_tien_2 SYSTEM "Thu_tien_2.xml" >
+
+...
+<!ENTITY Thu_tien_12 SYSTEM "Thu_tien_12.xml" >
+]>
+<THU_TIEN>
+
+    &Thu_tien_1;
+    &Thu_tien_2;
+    ...
+    &Thu_tien_12;
+</THU_TIEN>
+
+2. S dng tên
+
+K thut s dng tên th
+
+Tên th , tên các thuc tính trong tài liu XML thuc v 1 trong 2 loi sau
+Loi 1 : Tên không tin t
+Loi 2 : Tên có tin t
+
+Tên không tin t
+         Mô t ñy ñ các qui tc ñt tên cho các tên th, thuc tính là công vic không ñn gin và ñc
+
+bit là cng không cn thit.
+         Mt cáchtóm tt ( và tt nhiên cha ñy ñ ! ) tên
+là chui bao gm các ký t ch ( a-z, A-Z), ký s (0-9) và mt s ký t khác nh `­` , "_" , ".".
+
+Tên có tin t
+         Tên có tin t có dng 2 chui ký t cách nhau bi ký t `:'
+         Chuoi_tien_to : Chuoi_ten
+
+Ví d :
+
+         <A:MAT_HANG ..../>
+         <B:MAT_HANG .../>
+
+Th A:MAT_HANG tng ng thông tin v mt hàng trong công ty A. Th B:MAT_HANG tng ng
+thông tin v mt hàng trong công ty B. 2 th này có th có các thuc tính khác nhau.
+
+S dng tên có tin t :
+         Nu ch s dng tài liu XML ñn l, riêng cho ng dng cc b thì không cn thit dùng tin t
+
+trong tên. Tuy nhiên nu cn thit tip nhn, kt xut toàn b/mt phn tài liu XML t/ñn mt ng dng
+khác ( rt thông dng trong thng mi ñin t ) vic s dng tên vi tin t là rt cn thit.
+
+         Tin t ca tên s ñùng ñ phân bit ñuc ngun gc ca mt th trong tài liu XML ñuc to
+thành t nhiu tài liu XML khác có các th trùng phân tên không tin t
+
+Thuc tính xmlns
+         Xét tài liu XML vi vic s dng các tin t A tng ng tên công ty A trong giao dch thng
+
+mi ñin t
+
+<A:The_goc>
+         <A:The_1 .... / >
+         <A:The_2>
+                  Ni dung
+         </A:The_2>
+         ...
+         <A:The_2>
+                  Ni dung
+         </A:The_2>
+         ...
+         <A:The_3 ..../>
+
+</A:The_goc>
+
+Vic s dng thuc tính xmlns cho phép ñn gin hóa tài liu XML trên
+
+<The_goc xmlns="A" >
+         <The_1 .... / >
+         <The_2>
+                  Ni dung
+         <The_2>
+         ...
+         <The_2>
+                  Ni dung
+         <The_2>
+         <The_3 ..../>
+
+<The_goc>
+
+Cú pháp khai báo ca thuc tính xmlns nh sau
+Dng 1 :
+
+         <Ten_the xmlns="Chuoi_tien_to" ....>
+                  ...
+
+         </Ten_the>
+Khai báo trên có ý ngha rng tt c các tên bên trong th ñang xét ( bao hàm chính th này ) nu không
+có tin t thì tin t chính là Chuoi_tien_to
+
+Dng 2 :
+<Ten_the xmlns:Chuoi_tien_to_1="Chuoi_tien_to_2" ....>
+
+                  ...
+</Ten_the>
+Khai trên có ý ngha rng tt c các tên bên trong th ñang xét ( bao hàm chính th này ) nu có tin t là
+chuoi_tien_to_1 thì tin t thc s là Chuoi_tien_to_2
+
+Khai báo trên thông thng ñc dùng khi trong tài liu XML có s dng ñng thi nhiu tin t khác
+nhau và khai báo dng 1 ch có th áp dng ñc vi mt trong s các tin t ñó và các tin t còn li thì
+li quá dài ( nhng ti sao li ñt dài ?)
+
+Không gian tên ( namespace)
+         Bn cht ca không gian tên chính là Chuoi_tien_to ñc s dng trong mt s các tài liu XML
+
+         Không gian tên là chuoi_tien_to vi ñc ñim quan trng nh sau : Chuoi_tien_to phi là duy nht
+trên phm vi toàn cu
+
+         ðc ñim trên nhm bo ñm rng khi mt ñn v/ng dng s dng các tài liu XML ca mình
+vi Chuoi_tien_to thì không có tài liu XML nào ca các ñn v/ng dng khác trên phm vi toàn cu s
+dng Chuoi_tien_to ñó.
+
+         Vi ñc ñim trên thông thng không gian tên ñuc chn là chui tng ng vi mt ña ch
+URL ca mt tên min trong ñnh v ca th gii Internet
+
+         Cách dùng trên lý gii vì sao li phi dùng các Chuoi_tien_to rt dài trong tài liu XML.
+
+III. ðc t cu trúc vi DTD
+
+ðc t cu trúc tài liu XML vi DTD
+
+Có nhiu dng khác nhau cho phép khai báo ( ñc t ) cu trúc ca tài liu XML
+
+Dng 1 : Khai báo cu trúc tài liu XML ñuc lu tr ngay bên trong chính tài liu XML ñó
+         <!DOCTYPE Ten_the_goc [
+                  ðc t cu trúc ni dung các th
+                  ðc t thuc tính các th
+         ]>
+Dng 2 : Khai báo cu trúc tài liu XML ñuc lu tr bên ngoài di dng mt tp tin cha ðc t cu
+trúc ni dungcác th , ðc t thuc tính các th
+
+         <!DOCTYPE Ten_the_goc SYSTEM Ten_tap_tin >
+Ví d :
+
+<!DOCTYPE DUONG_TRON SYSTEM "DUONG_TRON.dtd" >
+
+Dng 3 : Khai báo cu trúc tài liu XML ñã ñc chun hóa , có phm vi s dng rng ri. dng này
+thng ñuc dùng vi các ngôn ng XML chung có phm vi áp dng toàn cu nh MathML, VML,
+XHTML, v.v...
+
+<!DOCTYPE Ten_the_goc PUBLIC Chuoi_nhan_dang >
+
+1. ðc t cu trúc ni dung các th
+
+Cú pháp chung ñc t cu trúc ni dung ca mt th nh sau
+<!ELEMENT Ten_the Bieu_thuc_dac_ta__cau_truc_noi_dung >
+
+Bieu_thuc_cau_truc_dac_ta_noi_dung có th ch là mt t khoá
+
+Bieu_thuc_cau_truc_dac_ta_noi_dung cng có th bao gm nhiu t khóa khác mô t cách b trí, sp
+xép các thành phn con bên trong th
+Vi A, B là 2 th con ca th X
+
+         A, B A, B sp xp theo th t tun t A ñn B
+         A* A có th lp li ít nht 0 ln
+         B+ B có th lp li ít nht 1 ln
+         A? A có th có hay không có
+         A|B Có th chn s dng A hay B
+
+* Dng 1
+
+T khóa ANY : Th có ni dung bt ký theo ñnh chun XML
+Ví d :
+
+         <!ELEMENT X ANY >
+X có th cha ni dung bt k. Thông thng cách khai báo này ch ñ mô t s tn ti ca X bên trong
+mt th khác
+
+T khóa EMPTY : Th không có ni dung
+Ví d :
+
+         <!ELEMENT PHAN_SO EMPTY >
+
+PHAN_SO không th có ni dung mà ch có th có các thuc tính
+
+T khóa #PCDATA : Th vi ni dung là chui vn bn
+Ví d :
+
+         <!ELEMENT Ho_ten (#PCDATA) >
+
+Ho_ten có ni dung là chui và không th cha các th khác. ðây là mt trong các gii hn chính ca
+DTD vì không cho phép mô t chi tit v "kiu" hay "loi" ca chui vn bn.
+Vi DTD mun mô t chi tit hn có th dùng th ghi chú
+Ví d :
+
+         <!ELEMENT He_so (#PCDATA) >
+                  <!-- He_so : A_Float -->
+
+* Dng 2
+
+Bieu_thuc_dac_ta_cau_truc_noi_dung cng có th bao gm nhiu t khóa khác mô t cách b trí, sp
+xép các thành phn con bên trong th
+Vi A, B là 2 th con ca th X
+
+         A, B A, B sp xp theo th t tun t A ñn B
+         A* A có th lp li ít nht 0 ln
+         B+ B có th lp li ít nht 1 ln
+         A? A có th có hay không có
+         A|B Có th chn s dng A hay B
+
+- Tun t
+
+Dng tun t : Các th con ch có th xut hin 1 ln duy nht và phi theo ñúng th t xut hin trong
+biu thc
+
+Cú pháp :
+
+         <!ELEMENT Ten_the (Ten_the_1, Ten_the_2, ....) >
+Ý ngha :
+
+         The_1, The_2, ..., The_k phi xut hin mt ln duy nht theo ñúng th t trên
+Ví d :
+
+         <!ELEMENT DON_THUC(He_so,So_mu) >
+Th DON_THUC phi bao hàm bên trong 2 th con He_so,So_mu theo ñúng th t trên
+
+Ghi chú :
+
+-       Các th bên trong có th có tên trùng nhau
+
+Ví d :
+
+        <!ELEMENT TAM_GIAC (DIEM,DIEM,DIEM) >
+
+Th TAM_GIAC phi bao hàm bên trong ñúng 3 th con vi tên th là DIEM
+
+-          Có th s dng t khóa #PCDATA trong biu thc tun t ( và các loi biu thc khác )
+
+Ví d :
+
+        <!ELEMENT X (#PCDATA,A,#PCDATA)>
+
+Th X phi bao gm 3 thành phn :
+
+        Thành phn th 1 là chui vn bn
+
+        Thành phn thc 2 là th có tên A
+
+        Thành phn th 3 là chui vn bn
+
+- Tùy chn
+
+Dng tùy chn : Th con có th ñc s dng hay không s dng
+Cú pháp ( dng ñn gin) :
+
+         <!ELEMETNT Ten_the (Ten_the_con ?) >
+Th ñang xét có th cha 1 hay 0 ln xut hin ca th có tên là Ten_the_con
+Ví d :
+         <!ELEMETNT DON_THUC (Ten?) >
+
+Th DON_THUC có th cha hay không th Ten
+
+Ghi chú :
+
+-          Có th kt hp vi biu thc tun t
+
+        <!ELEMENT X (A,B?,C) >
+
+Thành phn ñu tiên ca th X là th A, k ñn có th có hay không có th B và thành phn cui cùng
+
+phi là C
+
+-          Có th cho phép tùy chn mt tp hp các th
+
+        <!ELEMENT X (A,B,C)? >
+
+X có th bao hàm bên trong các th A,B,C ( theo th t trên ) hay cng có th không cha bt k th nào
+
+Dng chn : Bt buc chn mt th con ñ s dng trong tp hp th cho trc
+Cú pháp ( dng ñn gin) :
+
+         <!ELEMETNT Ten_the(Ten_the_1|Ten_the_2|..|Ten_the_k) >
+Th ñang xét bt buc phi cha duy nht mt trong các th có tên Ten_the_1 hay ten_the_2, hay ...
+Ten_the_k
+
+Ghi chú :
+
+-          Có th kt hp vi biu thc tun t
+
+        <!ELEMENT X (A,B|C,D) >
+
+Thành phn ñu tiên ca th X là th A, k ñn là th B hay th C và thành phn cui cùng phi là D
+
+-          Có th cho phép chn mt tp hp các th
+
+        <!ELEMENT X ( (A,B) | (C,D) ) >
+
+X có th bao hàm bên trong cp th A,B ( theo th t trên ) hay cp th C,D ( theo th t trên )
+
+- Lp
+
+Dng lp ít nht 0 ln : Các th con có th lp li nhiu ln hay có th không có ln nào
+Cú pháp :
+
+         <!ELENEMT Ten_the (Ten_the_con*) >
+Ý ngha :
+
+         Th ñang xét có th bao hàm bên trong nhiu th có tên là Ten_the_con hay cng có th là th
+rng ( không có ni dung )
+Ví d :
+
+         <!ELEMENT LOP (HOC_SINH*) >
+Th LOP có th cha nhiu th HOC_SINH hay không có th HOC_SINH nào
+
+Ghi chú :
+
+-          Có th mô t lp ñng thi nhiu th con
+
+        <!ELEMENT X (A,B,C)* >
+
+Các th A,B,C theo th t trên có th lp li ít nht 0 ln trong th X
+
+-          Có th kt hp vi biu thc tun t
+
+Ví d :
+
+        <!ELEMENT X (A,B*,C) >
+Th X có thành phn ñu tiên là th A, k ñn có th có nhiu hay 0 ln lp ca th B và cui cùng là th
+
+C
+
+-             Có th kt hp vi biu thc tùy chn
+
+Ví d :
+
+        <!ELEMENT X (A,B*,C?,D) >
+
+Th X có thành phn ñu tiên là th A, k ñn có th có nhiu hay 0 ln lp ca th B, k ñn có th có
+
+hay không th C và cui cùng là th D
+
+-             Có th kt hp vi biu thc chn
+
+Ví d :
+
+        <!ELEMENT X (A|B,C*,D) >
+
+Th X có thành phn ñu tiên là th A hay th B , k ñn có th có nhiu hay 0 ln lp ca th B và cui
+
+cùng là th D
+
+Dng lp ít nht 1 ln : Các th con có th lp li nhiu ln và ít nht là mt ln
+
+Cú pháp :
+
+        <!ELENEMT Ten_the (Ten_the_con+) >
+
+Ý ngha :
+
+        Th ñang xét có th bao hàm bên trong ít nht mt th có tên là Ten_the_con
+
+Ví d :
+
+        <!ELEMENT DA_THUC (DON_THUC+) >
+
+Th DATHUC phi bao hàm bên trong ít nht mt th DON_THUC
+
+Ghi chú :
+
+-             Có th mô t lp ñng thi nhiu th con
+
+        <!ELEMENT CT_HOA_DON
+
+              (Mat_hang,So_luong,Don_gia) + >
+
+Các th CT_HOA_DON phi bao hàm ít nht 3 th Mat_hang,So_luong,Don_gia
+
+-             Có th kt hp vi biu thc tun t
+
+Ví d :
+
+        <!ELEMENT DA_GIAC (DIEM,DIEM,DIEM+) >
+
+Các th DA_GIAC phi bao hàm ít nht 3 th DIEM
+
+-             Có th kt hp vi biu thc tùy chn
+
+Ví d :
+
+        <!ELEMENT BIEU_THUC (Ten?,PHAN_SO+) >
+
+Th BIEU_THUC có th cha hay không thành phn ñu là th Ten và k ñn ít nht mt th PHAN_SO
+
+-             Có th kt hp vi biu thc chn
+
+Ví d :
+
+        <!ELEMENT X (A|B,C+,D) >
+
+Th X có thành phn ñu tiên là th A hay th B , ñn ít nht mt th B và cui cùng là th D
+
+2. ðc t thuc tính ca th
+
+Cú pháp khai báochung :
+Cú pháp khai báo các thuc tính ca th tng t nh cú pháp khai báo kiu cu trúc trong ngôn ng lp
+trình
+
+<!ATTLIST Ten_the
+         Ten_thuoc_tinh_1 Kieu_1 Tham_so_1
+         Ten_thuoc_tinh_2 Kieu_2 Tham_so_2
+
+         ...
+
+         Ten_thuoc_tinh_k Kieu_k Tham_so_k
+
+>
+Ý ngha :
+
+         Ten_the : tên th cn khai báo các thuc tính
+         Ten_thuoc_tinh_1,Ten_thuoc_tinh_2, ...Ten_thuoc_tinh_k : Tên các thuc tính ca th ñang khai
+báo
+         Kieu_1,Kieu_2, ..., Kieu_k : Mô t tp hp các giá tr mà thuc tính có th nhn
+         Tham_so_1,Tham_so_2,.., Tham_so_k : Mô t mt s tính cht trên thuc tính tng ng
+
+Ví d : ðc t cu trúc tài liu XML biu din thông tin v biu thc phân s P = 4/5 + 6/7*1/3 - 10/3
++11/2*2/3
+
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE BIEU_THUC [
+
+<!ELEMENT BIEU_THUC (PHAN_SO | TICH_SO)+ >
+
+<ATTLIST BIEU_THUC
+
+       Ten     CDATA #IMPLIED
+
+              <!-- Ten : A_String -->
+
+>
+
+<!ELEMENT PHAN_SO EMPTY >
+
+<ATTLIST PHAN_SO
+
+       Tu_so   CDATA #REQUIRED
+
+       <!-- Tu_so : A_Int -->
+
+       Mau_so          CDATA #REQUIRED
+
+       <!-- Mau_so : A_Int // >0 -->
+
+>
+
+<!ELEMENT TICH_SO (PHAN_SO)+ >
+
+]>
+
+* Kiu
+
+Kiu : Mô t tp hp các giá tr ca thuc tính
+Có nhiu cách khác nhau cho phép mô t tp hp các giá tr có th có ca mt thuc tính. Phn sau ch
+gii thiu 2 cách mô t chính và thông dng. ð bit thêm chi tit v các cách mô t khác xin tham kho
+các tài liu chuyên bit v DTD
+Cách 1 : Dùng t khoá CDATA
+Cú pháp :
+
+         <!ATTLIST Ten_the
+
+         ...
+
+         Ten_thuoc_tinh CDATA
+
+         ...
+
+         >
+Ý ngha :
+
+         Tp hp các giá tr ca huc tính vi khai báo CDATA chính là tp hp các chui. ðây là trng
+hp s dng thông dng nht, và ñây cng là mt trong các gii hn ca DTD vì không cho phép mô t
+chi tit hn v kiu ca thuc tính. Tng t nh ni dung vn bn ca th, ñ mô t thêm thông tin cn
+s dng các ghi chú
+Ví d : ðc t cu trúc tài liu XMl biu din phng trình ñung thng trong mt phng
+
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE DUONG_THANG [
+
+<!ELEMENT DUONG_THANG EMPTY>
+         <!--phng trình ax + by+c =0 -->
+
+<ATTLIST DUONG_THANG
+
+    Ten     CDATA                 #IMPLIED
+
+            <!-- Ten : A_String -->
+
+    a       CDATA                 #REQUIRED
+
+            <!-- a : A_Float -->
+
+    b       CDATA                 #REQUIRED
+
+            <!-- b : A_Float -->
+
+    c       CDATA                 #REQUIRED
+
+            <!-- c : A_Float -->
+
+>
+
+    <!--a,b không ñng thi là 0 -->
+
+]>
+
+Cách 2 : Dùng biu thc lit kê
+Cú pháp :
+
+         <!ATTLIST Ten_the
+         ...
+         Ten_thuoc_tinh ( Gia_tri_1,Gia_tri_2,...._gia_tri_k)
+         ...
+         >
+Ý ngha :
+         Tp hp các giá tr có th có ca thuc tính ñang xét chính là tp hp các giá tr ñc lit kê
+Gia_tri_1,Gia_tri_2, ....,Gia_tri_k. Các giá tr này là các chui ký t
+
+Ví d : ðc t cu trúc tài liu XML biu din thông tin v phiu ñim ca mt hc sinh
+
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE PHIEU_DIEM [
+
+<!ELEMENT PHIEU_DIEM (HOC_SINH, DIEM_SO+ ) >
+
+<!ELEMENT HOC_SINH EMPTY >
+
+<ATTLIST HOC_SINH
+
+    Ho_ten  CDATA                            #REQUIRED
+
+            <!-- Ho_ten : A_String -->
+
+    Ngay_sinh CDATA                          #REQUIRED
+
+            <!--Ngay_sinh : A_Date -->
+
+    Xep_loai ("Gii", "Khá", Trung bình", Yu") #IMPLIED
+
+>
+<!ELEMENT DIEM_SO EMPTY >
+
+<ATTLIST DIEM
+
+    Ten_mon               CDATA         #REQUIRED
+
+             <!-- Ten_mon : A_String -->
+
+    Gia_tri    CDATA                    #REQUIRED
+
+             <!-- Gia_tri : A_Float // t 0 ñn 10 -->
+
+>
+
+]>
+
+* Tham s
+
+Tham_so : Mô t tính cht ca thuc tính
+Có nhiu cách khác nhau cho phép mô t tp hp các giá tr có th có ca mt thuc tính. Phn sau ch
+gii thiu 3 cách mô t chính và thông dng. ð bit thêm chi tit v các cách mô t khác xin tham kho
+các tài liu chuyên bit v DTD
+
+Cách 1 : Dùng t khóa #REQUIRED
+Cú pháp :
+
+         <!ATTLIST Ten_the
+         ...
+         Ten_thuoc_tinh Kieu #REQUIRED
+         ...
+         >
+Ý ngha :
+         Thuc tính ñang xét là thuc tính bt buc phi có. ðây là cách s dng ph bin nht
+
+Ví d : ðc t cu trúc tài liu XML biu din thông tin v các ñn thc vi tên bt buc phi có
+
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE DON_THUC [
+
+<!ELEMENT DON_THUC (He_so, So_mu ) >
+
+<ATTLIST DON_THUC
+
+    Ten        CDATA            #REQUIRED
+
+    <!-- Ten : A_String -->
+
+    Bien_so    CDATA            #REQUIRED
+
+    <!-- Bien_so: A_String -->
+
+>
+
+<!ELEMENT He_so #PCDATA >
+
+    <!-- He_so : A_Float        -->
+
+<!ELEMENT So_mu #PCDATA >
+         <!-- So_mu : A_Int // >=0 -->
+
+]>
+
+Cách 2 : Dùng t khóa #IMPLIED
+Cú pháp :
+
+         <!ATTLIST Ten_the
+         ...
+         Ten_thuoc_tinh Kieu #IMPLIED
+         ...
+         >
+Ý ngha :
+         Thuc tính ñang xét là tùy chn và không bt buc phi có
+
+Ví d : ðc t cu trúc tài liu XML biu din thông tin v tam thc P(x) =2x2 -4x +6
+
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE TAM_THUC [
+
+<!ELEMENT TAM_THUC (DON_THUC,DON_THUC,DON_THUC) >
+
+<ATTLIST TAM_THUC
+
+    Ten      CDATA    #IMPLIED
+
+           <!-- Ten : A_String -->
+
+    Bien_so  CDATA    "x"
+
+           <!-- Bien_so: A_String // ñnh sn là x -->
+
+>
+
+<!ELEMENT DON_THUC EMPTY >
+
+<ATTLIST DON_THUC
+
+    He_so    CDATA    #REQUIRED
+
+           <!-- He_so : A_Float // Khác 0 nu So_mu=2 -->
+
+    So_mu    (0,1,2)  #REQUIRED
+
+           <!-- So_mu : A_Int // =0,1,2 và khác nhau -->
+
+>
+
+]>
+
+Cách 3 : Dùng t khóa #FIXED
+Cú pháp :
+
+         <!ATTLIST Ten_the
+         ...
+         Ten_thuoc_tinh Kieu #FIXED Gia_tri
+         ...
+         >
+Ý ngha :
+         Thuc tính ñang xét phi có giá tr c ñnh là Gia_tri. Trng hp này ít ñc s dng
+
+Ví d :
+      ðc t cu trúc tài liu XML biu din thông tin v các ñn thc ch vi bin s x
+
+<?xm lversion="1.0" encoding="utf-8"?>
+
+<!DOCTYPE DON_THUC [
+
+<!ELEMENT DON_THUC (He_so, So_mu ) >
+
+<ATTLIST DON_THUC
+
+    Ten      CDATA #REQUIRED
+   <!-- Ten : A_String -->
+
+   Bien_so  CDAT #FIXED "x"
+
+   <!-- Bien_so: A_String -->
+
+>
+
+<!ELEMENT He_so (#PCDATA) >
+
+   <!-- He_so : A_Float        -->
+
+<!ELEMENT So_mu (#PCDATA) >
+         <!-- So_mu : A_Int // >=0 -->
+
+]>
+
+IV. ðc t cu trúc vi XML-Schema
+
+    ðc t cu trúc tài liu XML vi Xml-Schema
+         XML Schema thuc h các ngôn ng XML nên khai báo XML Schema chính là to lp tài liu
+
+XML mà ni dung chính là các th ñánh du, các th này s mô t cho cu trúc các th ca mt tài liu
+XML khác. Cu trúc chung ( thông dng ) ca các tài liu trong XML Shema nh sau
+
+<?xmlversion="1.0"encoding="utf-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+         ðc t các th
+         ðc t các kiu
+
+</xs:schema>
+
+Vi DTD, ðc t cu trúc tài liu XML bao gm 2 phn : ðc t cu trúc ni dung các th , ðc t thuc
+tính các th. Thông tin v mt th ñc mô t qua 2 phn tách bit nhau : ðc t cu trúc ni dung mô t
+cách sp xp các thành phn bên trong ca th ñang xét, ðc t thuc tính mô t h thng các thuc tính
+ca th ñang xét.
+
+         Vi XML Schema, thông tin v mt th ñc mô t tp trung qua mt ý nim duy nht là kiu.
+Mi th s có tng ng mt kiu. ðc t kiu mô t kiu ca th cùng vi mt s tính cht khác. ðc t
+kiu mô t các thông tin v các th thuc kiu ( có th có nhiu th cùng thuc mt kiu ) bao hàm c các
+thông tin v cách sp xp các thành phn bên trong ca th và h thng các thuc tính ca th.
+Ví d
+
+<?xml version="1.0" encoding="utf-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+   <xs:element name="DA_THUC" type="K_DA_THUC"/>
+
+   <xs:complexType name="K_DA_THUC">
+      <xs:sequence>
+         <xs:element name="DON_THUC"
+                        type="K_DON_THUC"
+                        minOccurs="1"/>
+      </xs:sequence>
+      <xs:attribute name="Ten" type="xs:string" />
+      <xs:attribute name="Bien_so" type="xs:string"/>
+
+   </xs:complexType>
+  <xs:complexType name="K_DON_THUC">
+      <xs:attribute name="He_so" type="xs:float"/>
+      <xs:attribute name="So_mu" type="SO_TU_NHIEN"/>
+
+  </xs:complexType>
+
+  <xs:simpleType name="SO_TU_NHIEN">
+       <xs:restriction base="xs:int">
+            <xs:minInclusive value="0"/>
+       </xs:restriction>
+
+  </xs:simpleType>
+</xs:schema>
+
+Ý ngha ca ñc t :
+
+   <xs:element name="DA_THUC" type="K_DA_THUC"/>
+Tài liu XML có th gc là DA_THUC th này có kiu là kiu phc hp vi tên là K_DA_THUC ( có
+th dùng cùng tên là DA_THUC )
+
+   <xs:complexType name="K_DA_THUC">
+      <xs:sequence>
+         <xs:element name="DON_THUC"
+                        type="K_DON_THUC"
+                        minOccurs="1"/>
+      </xs:sequence>
+      <xs:attribute name="Ten" type="xs:string" />
+      <xs:attribute name="Bien_so" type="xs:string"/>
+
+   </xs:complexType>
+Kiu phc hp K_DA_THUC bao gm bên trong
+
+   - Th DON_THUC có kiu là kiu phc hp vi tên là K_DON_THUC và th DON_THUC phi
+xut hin ít nht 1 ln trong các th có kiu là K_DA_THUC
+
+   - 2 thuc tính :
+         Ten vi kiu là kiu c s dng chui
+         Bien_so vi kiu là kiu c s dng chui
+
+=== > Tóm tt : Th DA_THUC phi bao hàm bên trong ít nht mt th DON_THUC và có 2 thuc tính
+Ten,Bien_so
+
+<xs:complexType name="K_DON_THUC">
+      <xs:attribute name="He_so" type="xs:float"/>
+      <xs:attribute name="So_mu" type="SO_TU_NHIEN" /> </xs:complexType>
+
+Kiu phc hp K_DON_THUC ch bao gm bên trong cá thuc tính
+         He_so có kiu là kiu c s loi s thc
+         So_mu có kiu là kiu ñn gin vi tên SO_TU_NHIEN
+
+== > Tóm tt : Th DON_THUC là th không có ni dung và có 2 thuc tính " He_so,So_mu
+
+<xs:simpleType name="SO_TU_NHIEN">
+       <xs:restriction base="xs:int">
+            <xs:minInclusive value="0"/>
+       </xs:restriction>
+
+</xs:simpleType>
+         Kiu ñn gin SO_TU_NHIEN chính là kiu c s s nguyên vi hn ch : giá tr phi ln hn
+hay bng 0
+=== > Thuc tính So_mu ca th DON_THUC phi là mt s nguyên không âm
+
+1. ðc t kiu
+
+ðc t kiu
+
+XML Schema có 3 loi kiu chính :
+
+-            Loi 1 : Kiu ñnh ngha sn ( BultinType)
+
+-            Loi 2 : Kiu ñn gin (simpleType)
+
+-            Loi 3 : Kiu phc hp (complexType).
+
+Tùy thuc vào loi th cn mô t ( theo cách phân loi s trình bày sau ) loi kiu tng ng s ñc s
+dng.
+
+* Kiu ñnh ngha sn
+
+Kiu ñnh ngha sn ( th vin)
+Khái nim :
+
+         Là các kiu ñc xây dng, ñnh ngha sn trong XML Schema. Các kiu này tng t nh các
+kiu c s trong ngôn ng lp trình
+
+         Có tên trong danh sách các kiu c s ca XML Schema
+
+Danh sách các kiu c s :
+
+Mt s kiu c s thông dng
+
+   Ten_kieu_co_so        Ý ngha
+   string                Chui ký t
+   int, integer          S nguyên
+   float                 S thc chính xác ñn
+   double                S thc chính xác kép
+   boolean               Giá tr logic
+   date                  ngày
+   month                 Tháng
+   ID                    Chui ñnh danh
+   binary                D liu nh phân
+
+Ý ngha s dng :
+
+         ðc s dng ñ mô t trc tip kiu ca các thuc tính hay ca th tha 2 ñiu kin :
+         ðiu kin 1 : Không có thuc tính
+         ðiu kin 2 : Không cha th khác ( ni dung là chui vn bn) và có min giá tr ( tp hp giá tr
+có th có ) thích hp vi kiu
+
+         Vi các th có thuc tính hay có cha th khác, bt buc phi dùng kiu phc hp vì kiu c s và
+kiu ñn gin không cho phép mô t thông tin v thuc tính , th con bên trong
+Cú pháp :
+
+Khi dùng vi th
+   <xs:element name="Ten_the" type="Ten_kieu_co_so" ... />
+
+Khi dùng vi thuc tính
+  <xs:attribute name="Ten_thuoc_tinh" type="Ten_kieu_co_so" .. />
+
+Ví d :
+
+                  <xs:element name="Ho_ten" type="xs:string" />
+Th Ho_ten không có thuc tính, không cha th con và có ni dung là chui vn bn
+
+                  <xs:element name="Ngay_sinh" type="xs:date" />
+Th Ngay_sinh không có thuc tính, không cha th con và có ni dung tng ng mt ngày
+
+                  <xs:attribute name="He_so" type="xs:float"/>
+Thuc tính He_so phi là s thc
+
+                  <xs:attribute name="x" type="xs:int"/>
+Thuc tính x phi là s nguyên
+
+                  <xs:attribute name="f" type="xs:boolean"/>
+Thuc tính f phi là giá tr logic
+
+* Kiu ñn giãn
+
+Kiu ñn gin ( simpleType)
+Khái nim :
+
+         Là các kiu do ngi dùng ñnh ngha da trên các kiu c s có sn trong XML Schema.
+
+Ý ngha s dng :
+         ðc s dng ñ mô t trc tip kiu ca các thuc tính hay các th tha 2 ñiu kin :
+         ðiu kin 1 : Không có thuc tính
+         Diu kin 2 : Không cha th khác ( ni dung là chui vn bn) và có min giá tr ( tp hp giá tr
+
+có th có ) là tp con ca min giá tr mt kiu c s nào ñó
+
+         Tng t nh vi kiu c s, các th có thuc tính hay th có cha th con khác, nht thit phi
+dùng kiu phc hp vì kiu c s và kiu ñn gin không cho phép mô t thêm thông tin v thuc tính
+,th con bên trong
+
+Cú pháp : ( dng ñn gin và thông dng )
+<xs:simpleType name="Ten_kieu">
+
+                  <xs:restriction base="Ten_kieu_co_so">
+                           Gii hn ( ràng buc ) trên min giá tr
+
+                  </xs:restriction>
+</xs:simpleType>
+
+Ten_kieu : Tên ca kiu ñn gin
+Ten_kieu_co_so : Tên ca kiu c s tng ng
+Gii hn ( ràng buc ) trên min giá tr : Có nhiu dng gii hn ( ràng buc ) khác nhau cho phép mô t
+chi tit min giá tr ca kiu c s (ñây chính là mt trong các th mnh ca XML Shema so vi DTD ).
+
+         Giáo trình ch gii hn xem xét và trình bày tóm tt 2 loi ràng buc chính và thông dng : Ràng
+buc v cn trên các kiu c s loi s ( s nguyên, s thc ) , ràng buc loi lit kê trên kiu c s. ð
+bit thêm chi tit v các các ràng buc khác xin tham kho các tài liu khác chuyên bit v XML Shema.
+Gii hn ( ràng buc) v cn trên kiu c s loi s :
+
+         Có 4 th chính ñc s dng ñ cho phép xác ñnh các cn ( cn trên, cn dui ) ca kiu c s
+ñang xét .
+
+         Dng khai báo chung các ràng buc loi này nh sau
+
+<xs:simpleType name="Ten_kieu">
+                  <xs:restriction base="Ten_kieu_co_so_loai_so">
+                           Khai báo cn di
+                           Khai báo cn trên
+                  </xs:restriction>
+
+</xs:simpleType>
+
+Khai báo cn di : S dng t khoáminInclusive ( cn di cho phép s dng biên ), minExclusive ( cn
+di không cho phép s dng biên)
+
+Cú pháp
+
+         <xs:minInclusive value="Gia_tri_bien_duoi"/>             x thuc min giá tr ca kiu
+Kiu ñn gin ñang xét có min giá tr là tp hp các s x tha ñiu kin
+c s
+
+         x >= Gia_tri_bien_duoi
+
+         <xs:minExclusive value="Gia_tri_bien_duoi"/>             x thuc min giá tr ca kiu
+Kiu ñn gin ñang xét có min giá tr là tp hp các s x tha ñiu kin
+c s
+
+         x > Gia_tri_bien_duoi
+
+Ví d :
+
+<xs:simpleType name="SO_THUC_DUONG">
+       <xs:restriction base="xs:float">
+            <xs:minInclusive value="0" />
+       </xs:restriction>
+
+</xs:simpleType>
+
+<xs:simpleType name="SO_NGUYEN_DUONG">
+       <xs:restriction base="xs:int">
+            <xs:minInclusive value="0" />
+       </xs:restriction>
+
+</xs:simpleType>
+Khai báo cn trên : S dng t khoámaxInclusive ( cn trên cho phép s dng biên ), maxExclusive ( cn
+trên không cho phép s dng biên)
+
+Cú pháp
+         <xs:maxInclusive value="Gia_tri_bien_tren"/>             x thuc min giá tr ca kiu
+Kiu ñn gin ñang xét có min giá tr là tp hp các s x tha ñiu kin
+c s
+
+         x < Gia_tri_bien_tren
+
+         <xs:maxExclusive value="Gia_tri_bien_tren"/>             x thuc min giá tr ca kiu
+Kiu ñn gin ñang xét có min giá tr là tp hp các s x tha ñiu kin
+c s
+
+         x < Gia_tri_bien_tren
+
+Ví d :
+
+<xs:simpleType name="KY_SO">
+       <xs:restriction base="xs:int">
+            <xs:minInclusive value="0" />
+            <xs:maxInclusive value="9" />
+       </xs:restriction>
+
+</xs:simpleType>
+
+<xs:simpleType name="DIEM_SO">
+       <xs:restriction base="xs:float">
+            <xs:minInclusive value="0" />
+            <xs:maxInclusive value="10" />
+       </xs:restriction>
+
+</xs:simpleType>
+Gii hn ( ràng buc) loi lit kê trên kiu c s :
+
+         Cho phép xác ñnh min giá tr ca kiu ñn gin ñang xét bng cách lit kê các giá tr ca tp hp
+này ( tng t nh biu thc lit k ca DTD nhng cho phép s dng vi thuc tính, th thay vì ch dùng
+vi thuc tính )
+
+         Dng khai báo các ràng buc loi này nh sau
+
+<xs:simpleType name="Ten_kieu">
+                  <xs:restriction base="Ten_kieu_co_so_loai_so">
+                           <xs:enumeration value="Gia_tri_1" />
+                           <xs:enumeration value="Gia_tri_2" />
+                           ...
+                           <xs:enumeration value="Gia_tri_k" />
+                  </xs:restriction>
+
+</xs:simpleType>
+
+Ví d :
+
+<xs:simpleType name="LOAI_KIEM_TRA">
+     <xs:restriction >
+          <xs:enumeration value="Kim tra 15 phút " />
+          <xs:enumeration value="Kim tra 1 tit " />
+          <xs:enumeration value="Kim tra hc k " />
+     </xs:restriction>
+
+</xs:simpleType>
+<xs:simpleType name="LOAI_HOC_LUC" >
+    <xs:restriction base="xs:string">
+        <xs:enumeration value="Gii" />
+        <xs:enumeration value="Khá" />
+        <xs:enumeration value="Trung bình" />
+        <xs:enumeration value="Yu" />
+    </xs:restriction>
+
+</xs:simpleType>
+
+* Kiu phc hp
+
+Kiu phc hp ( complexType)
+Khái nim :
+
+         Là các kiu do ngi dùng t ñnh ngha cho phép mô t ni dung và các thuc tính ca các th
+ñc khai báo thuc v kiu ñang xét
+
+Ý ngha s dng :
+         ðc s dng ñ mô t kiu ca cáccác th tha mt trong 2 ñiu kin :
+         ðiu kin 1 : Có thuc tính
+         ðiu kin 2 : Có cha th khác
+
+         Các th có thuc tính không th khai báo vi kiu c s hay kiu ñn gin vì các kiu này không
+cho phép mô t thông tin v thuc tính
+
+         Các th có cha th khác cng không th khai báo vi kiu c s hay kiu ñn gin vì các kiu
+này không cho phép mô t thông tin v các thành phn bên trong
+
+Dng khai báo chung các kiu phc hp nh sau
+
+  <xs:complexType name="Ten_kieu">
+       Dac_ta_cau_truc_noi_dung
+       Dac_ta_thuoc_tinh
+
+  </xs:complexType>
+Dac_ta_cau_truc_noi_dung :
+
+         Mô t cách thc t chc, sp xp các th con bên trong th có kiu là kiu phc hp ñang xét.
+         Tng t nh DTD, XML Shema cng cho phép nhiu dng t chc sp xp ( tun t, chn, lp )
+các th con vi các cú pháp riêng. Mt trong các ñc tính mi ca XML Shema là cho phép khai báo chi
+tit hn v s ln lp ca mt thành phn
+
+Dac_ta_thuoc_tinh :
+         Mô t h thng các thuc tính ca th có kiu là kiu phc hp ñang xét.
+         Vic mô t các thuc tính trong XML Shema cng tng t nh mô t thuc tính trong DTD
+
+nhng vi m rng rt quan trng : Cho phép ñnh ngha và s dng các kiu ñn gin ñ mô t chi tit v
+min giá tr ca mt thuc tính
+
+- ðc t cu trúc ni dung
+
+Dac_ta_cau_truc_noi_dung :
+c s     XML Schema cho phép mô t cách thc t chc, sp xp các thành phn bên trong th qua 3 dng
+
+        Dng tun t ( tng t nh DTD ):
+                 Mô t th t xut hin tun t các thành phn
+
+        Dng tùy chn ( hoàn toàn tng t nh DTD ):
+                 : Mô t vic phi s dng mt thành phn nào ñó trong tp hp các thành phn cho trc
+
+        Dng lp ( bao hàm các dng tùy chn, chn , lp ít nht 0 ln, lp ít nht 1 ln trong DTD) :
+                 Mô t vic cho phép lp li ca các thành phn vi các bn s
+
++ Tun t
+
+Dng tun t : S dng th/t khóa sequence
+Cú pháp :
+<xs:complexType name="Ten_kieu">
+
+      <xs:sequence>
+         Thanh_phan_1
+         Thanh_phan_2
+         ....
+         Thanh_phan_k
+
+      </xs:sequence>
+          ....
+
+  </xs:complexType>
+
+Ý ngha :
+         Các thành phn Thanh_phan_1, Thanh_phan_2, ... Thanh_phan_k phi xut hin duy nht và ñúng
+
+theo th t trên trong th tng ng
+
+Ví d :
+
+<xs:complexType name="DIEM">
+   <xs:sequence>
+      <xs:element name="x" type="xs:float" />
+      <xs:element name="y" type="xs:float" />
+   </xs:sequence>
+
+</xs:complexType>
+
++ Tùy chn
+
+Dng tùy chn : S dng th/t khóa choice
+Cú pháp :
+
+<xs:complexType name="Ten_kieu">
+      <xs:choice>
+         Thanh_phan_1
+         Thanh_phan_2
+         ....
+         Thanh_phan_k
+      </xs:choice>
+          ....
+
+  </xs:complexType>
+Ý ngha :
+         Th có kiu Ten_kieu phi s dng mt thành phn trong s các thành phn Thanh_phan_1,
+
+Thanh_phan_2, ... Thanh_phan_k
+
+         Dng này ch s dng trong mt s trng hp ñc thù và không thông dng ( vì sao ???)
+
+Ví d :
+
+  <xs:complexType name="X">
+      <xs:choice>
+         <xs:element name="A" type="A" />
+         <xs:element name="B" type="xs:string" />
+      </xs:choice>
+
+  </xs:complexType>
+
+Các th có khai báo kiu X phi bao hàm bên trong mt trong 2 th con sau
+         Th có tên A và có kiu A ( cho phép tên kiu và tên th trùng nhau )
+         Th có tên B và có kiu là chui
+
++ Lp
+
+Dng lp : S dng thuc tính/t khóa minOccurs , maxOcuurs
+
+Cú pháp ( thông dng)
+
+<xs:complexType name="Ten_kieu">
+      <xs:sequence>
+         ...
+         <xs:element name="Ten_the_con"
+                        type="Kieu_the_con"
+                        minOccurs="So_lan_lap_toi_thieu"
+                        manOccurs="So_lan_lap_toi_da" />
+         ...
+
+      </xs:sequence>
+          ....
+
+  </xs:complexType>
+
+Ý ngha :
+         Th có kiu Ten_kieu có cha bên trong th con có tên Ten_the_con vi s ln lp ti thiu là
+
+So_lan_lap_toi_thieu và s ln lp ti ña là So_lan_lap_toi_da.
+
+         Mt s trng hp thông dng
+                  Tùy chn ( có th có hay không )
+                           minOccurs="0"
+                           maxOccurs="1"
+                  Lp li ít nht 0 ln ( nhiu hoc không có ln nào )
+                           minOccurs="0"
+                  Lp li ít nht 1 ln
+                           minOccurs="1"
+                  Lp li ít nht 1 ln và nhiu nht 5 ln
+
+                           minOccurs="1"
+                           maxOccurs="5"
+                  Lp li ñúng 3 ln
+                           minOccurs="3"
+                           maxOccurs="3"
+
+Ví d :
+
+  <xs:complexType name="DA_THUC">
+      <xs:sequence>
+         <xs:element name="DON_THUC" type="DON_THUC"
+                        minOccurs="1" />
+      </xs:sequence>
+      <-- Mô t các thuc tính -->
+      ...
+
+  </xs:complexType>
+
+<xs:complexType name="DA_GIAC">
+      <xs:sequence>
+         <xs:element name="DIEM" type="DIEM"
+                        minOccurs="3"
+                        maxOccurs="3" />
+      </xs:sequence>
+      <-- Mô t các thuc tính -->
+      ...
+
+  </xs:complexType>
+
+ <xs:complexType name="KHOI">
+      <xs:sequence>
+         <xs:element name="LOP" type="LOP"
+                        minOccurs="0"
+                        maxOccurs="12" />
+      </xs:sequence>
+      <-- Mô t các thuc tính -->
+      ...
+
+  </xs:complexType>
+
+  <xs:complexType name="HOA_DON">
+      <xs:sequence>
+         <xs:element name="CT_HOA_DON" type="CT_HOA_DON"
+                        minOccurs="1"
+                        maxOccurs="10" />
+      </xs:sequence>
+      <-- Mô t các thuc tính -->
+      ...
+
+  </xs:complexType>
+
+- ðc t thuc tính
+Dac_ta_thuoc_tinh
+         Cho phép mô t h thng các thuc tính ca mt th
+
+Cú pháp :
+
+         <xs:complexType name="Ten_kieu">
+      ðc t cu trúc ni dung
+      ....
+      <xs:attribute name="Ten_thuoc_tinh" type="Kieu_thuoc_tinh"
+
+                     Tinh_chat_thuoc_tinh />
+      ....
+  </xs:complexType>
+
+Ten_thuoc_tinh : tên ca thuc tính ca kiu ñang xét, không cho phép 2 thuc tính có cùng tên
+
+Kieu_thuoc_tinh : Tên ca kiu c s hay kiu ñn gin
+
+Tinh_chat_thuoc_tinh : Mô t mt s tính cht ca thuc tính. XML Shema cho phép mô t rt nhiu loi
+tính cht khác nhau, mi tính cht tng ng vi mt t khóa riêng
+
+<xs:attribute name="Ten_thuoc_tinh" type="Kieu_thuoc_tinh"
+                        Tu_khoa_1="Gia_tri_1"
+                        Tu_khoa_2="Gia_tri_2"
+                           ..
+                        Tu_khoa_k="Gia_tri_k" />
+
+Mt s tính cht thông dng nh sau
+         Giá tr ñnh sn : t khóa default
+         Giá tr c ñnh : t khóa fixed
+         Tùy chn ( có hay không có s dng : t khóa use
+
+Ví d :
+<xs:attribute name="Tu_so" type="SO_NGUYEN_DUONG"
+
+                        default="1" />
+
+<xs:attribute name="Bien_so" type="xs:string"
+                        fixed="x" />
+
+<xs:attribute name="Ten_don_thuc" type="xs:string"
+                        use="optional" />
+
+2. ðc t th
+
+Vi DTD, ñc t cu trúc tài liu XML tp trung vào vic ñc t các th vi rt nhiu dng b trí , sp xp
+các thành phn trong th.
+
+         Vi XML Schema, ñc t cu trúc tài liu XML tp trung vào vic ñc t các kiu, ñc t các th
+trong XML Schema rt ñn gin và ch nhm vào mc tiêu chính là xác ñnh kiu s ñc s dng ca
+th.
+
+         Các thông tin cn mô t khi ñc t mt th trong XML bao gm
+- Tên th
+- Kiu ca th
+- Mt s tính cht khác ca th
+
+         Dng khai báo chung nh sau
+
+<xs:element name="Ten_the" type="Ten_kieu"
+               Thuoc_tinh_khac />
+
+Ten_the :
+         Tên ca th ñang xét và tuân theo cách ñt tên ca ñnh chun XML
+
+Ten_kieu :
+         Tên ca kiu tng ng mô t thông tin v th. Thông thng tên kiu và tên th s ñc ñt trùng
+
+nhau
+
+Thuoc_tinh_khac :
+         Có nhiu loi thuc tính khác nhau cho phép mô t các tính cht ca th mà trong ñó thông dng
+
+nht là 2 thuc tính minOccurs, maxOccurs ( ñã trình bày ).
+
+         Khi ñc t các th vn ñ quan trong nht là xác ñnh loi kiu s dùng trong th. Tùy thuc vào
+loi th ( theo cách phân loi ca phn sau ) loi kiu tng ng s ñc dùng
+
+* Phân loi th
+
+H thng phân loi th :
+         Có rt nhiu cách phân loi các th, mi cách phc v cho mt mc tiêu khác nhau. Vi mc tiêu
+
+phân loi là nhm xác ñnh loi kiu tng ng ñc dùng, h thng các th trong tài liu XML có th
+ñc phân loi nh sau.
+
+   Th bao gm 2 nhóm chính
+
+-  Nhóm 1 : Nhóm các th có thuc tính
+
+-  Nhóm 2 : Nhóm các th không có thuc tính
+
+   Vi các th có thuc tính, nht thit phi s dng kiu phc hp.
+   == > Khai báo kiu phc hp Y (có th dùng tên th ñang xét )
+   == > S dng Y là kiu ca th ñang xét
+
+         Vi các th không có thuc tính vic s dng loi kiu nào ph thuc vào vic phân loi chi tit
+hn các th thuc nhóm này
+
+   Các th không có thuc tính bao gm 2 nhóm
+
+-  Nhóm 2.1 : Nhóm các th không có thuc tính và có cha các th con bên trong
+
+-  Nhóm 2.2 : Nhóm các th không có thuc tính và không cha các th con bên trong ( ni
+
+dung là chui vn bn)
+
+   Tng t nh nhóm 1, các th thuc nhóm 2.1 nht thit phi s dng kiu phc hp.
+   == > Khai báo kiu phc hp Y (có th dùng tên th ñang xét )
+   == > S dng Y là kiu ca th ñang xét
+
+         Các th thuc nhóm 2.2 có th chn s dng kiu c s hay kiu ñn gin ph thuc vào min giá
+tr MGT ca chui vn bn bên trong th
+Nu min giá tr MGT này tng ng vi min giá tr ca mt kiu c s X nào ñó
+== > kiu c s X s ñc dùng
+
+         Nu min giá tr MGT này ch tng ng vi mt tp con ca min giá tr mt kiu c s X nào
+ñó
+
+         == > Khai báo kiu ñn gin Y da trên kiu c s X
+         == > S dng Y là kiu ca th ñang xét
+
+* Mt thut gii ñc t th
+
+ðc t th gc X vi thông tin v kiu tng ng ( gi s là A)
+
+Xét loi kiu ca A
+
+A là kiu phc hp :
+
+ðc t kiu phc hp A bao gm
+
+           ðc t h thng các th con ca th gc X
+
+                   ðc t th X1 vi thông tin v kiu (gi s là A1)
+
+                   ðc t th X2 vi thông tin v kiu (gi s là A2)
+
+                   ...
+
+                   ðc t th XK vi thông tin v kiu (gi s là Ak)
+
+           ðc t h thng các thuc tính ca th gc X
+
+                   ðc t thuc tính T1 vi thông tin v kiu (gi s là B1)
+
+                   ðc t thuc tính T2 vi thông tin v kiu (gi s là B2)                  ...
+
+                   ðc t thuc tính Tk vi thông tin v kiu (gi s là Bk)
+
+A là kiu ñn gin :
+
+ðc t kiu ñn gin A bao gm
+
+           ðc t kiu c s ca A
+
+           ðc t các hn ch trên kiu c s ca A
+
+A là kiu c s :
+
+Không cn ñc t thêm
+
+Xét loi kiu ca A1
+Xét loi kiu ca A2
+
+...
+Xét loi kiu ca Ak
+
+Xét loi kiu ca B1
+Xét loi kiu ca B2
+
+...
+Xét loi kiu ca Bk
+Xét loi kiu ca T1
+Xét loi kiu ca T2
+
+...
+Xét loi kiu ca Tk
+
+.....
+Xét loi kiu ca các kiu phát sinh thêm khi ñc t các kiu phía trên
+
+.....
+
+V. Bài tp
+1. ðc t
+
+Yêu cu chung
+ðc t ni dung & cu cu trúc ( vi DTD hay Xml-schema ) ca tài liu XML tng ng các ñi tng
+trong thc t
+
+Hng dn chung :
+- S dng th gc biu din thông tin ca ñi tng trong thc t ñang xét
+- S dng các th con ca th gc biu din các "ñi tng con" ca ñi tng thc t ñang xét ( và tip
+tc nu "ñi tng con" ñang xét li bao gm bên trong các "ñi tng con" khác )
+
+* Dãy s nguyên
+
+Yêu cu
+ðc t ni dung & cu cu trúc ( vi DTD hay Xml-Schema ) ca tài liu XML tng ng dãy các s
+nguyên 1, 4, 5, -9, 10
+
+* Ma trn các s nguyên
+
+Yêu cu
+ðc t ni dung & cu cu trúc ( vi DTD hay Xml-schema ) ca tài liu XML tng ng ma trn các s
+nguyên
+
+      1 4 12
+     -9 10 20
+      0 4 44
+
+* ða giác
+
+Yêu cu
+ðc t ni dung & cu cu trúc ( vi DTD hay Xml-schema ) ca tài liu XML tng ng ña giác
+ABCDE vi
+
+  A(0,0) , B(1,6) , C(1,1) , D(7,7) , E(0,2)
+
+* Biu thc s nguyên
+
+Yêu cu
+ðc t ni dung & cu cu trúc ( vi DTD hay Xml-schema ) ca tài liu XML tng ng biu thc s
+hc ( ch bao gm các s nguyên dng và 2 phép toán +, * )
+
+   P = 4*5 +10*2*6 + 15
+* Biu thc phân s
+
+Yêu cu
+ðc t ni dung & cu cu trúc ( vi DTD hay Xml-schema ) ca tài liu XML tng ng biu thc phân
+s ( ch bao gm các phân s và 2 phép toán +, * )
+
+   P = 4/5 +10/11*2/7 + 1/6*1/2*1/3 + 15/17
+
+* Danh sách các khi lp
+Yêu cu
+ðc t ni dung & cu cu trúc ( vi DTD hay Xml-schema ) ca tài liu XML tng ng danh sách các
+khi lp ca trng cp X. Bit rng trng X có 3 khi lp 10,11,12.
+
+   Khi 10 có 8 lp: 10A1, 10A2,10A3, 10A4, 10A5,10A6,10A7,10A8
+   Khi 11 có 7 lp : 11A1,11A2,11A4,11A5,11A6,11A7,11A8
+   Khi 12 có 5 lp : 12A1, 12A2,12A4, 12A6,12A8
+
+* Bàn c gánh
+
+Yêu cu
+ðc t ni dung & cu cu trúc ( vi DTD hay Xml-schema ) ca tài liu XML tng ng trng thái ca
+mt bàn c gánh
+
+* Phiu ñim
+
+Yêu cu
+ðc t ni dung & cu cu trúc ( vi DTD hay Xml-schema ) ca tài liu XML tng ng phiu ñim ca
+mt hc sinh
+
+                         Phiu ñim
+H và tên : ....... Gii tính :....
+Ngày sinh :....
+ða ch
+Môn hc TBHK1 TBHK2 TBNK
+....
+.....
+* Hóa ñn bán hàng
+
+Yêu cu
+ðc t ni dung & cu cu trúc ( vi DTD hay Xml-schema ) ca tài liu XML tng ng hóa ñn bán
+hàng
+
+                         Hóa ñn bán hàng
+Khách hàng : .......
+Ngày lp :....
+Stt Mt hàng S lng ðn giá Thành tin
+....
+.....
+
+            Tng tr giá : ......
+
+* Bng chm công
+
+Yêu cu
+ðc t ni dung & cu cu trúc ( vi DTD hay Xml-schema ) ca tài liu XML tng ng bng chm
+công tháng ca mt dn v
+
+                         Bng chm công tháng .... ñn v .......
+Nhân viên S ngày công
+....
+.....
+
+2. Xây dng ng dng
+Yêu cu chung
+Thit k và lp trình ng dng vi các yêu cu chc nng cho trc
+
+Hng dn chung
+1. Thit k d liu
+
+   S dng tp tin Xml biu din thông tin các ñi tng trong thc t
+2. Thit k x lý
+
+   S dng (n+1) các ñn th vi n là s lng các loi th có trong tp tin Xml
+   ( ðn th x lý chính và n ñn th x lý trên n loi th khác nhau )
+   ðn th x lý chính Bao gm (m+1) hàm x lý m hàm x lý tng ng m chc nng
+
+      Hàm x lý chính Main và
+         Khai báo các bin
+         ðc d liu t tp tin Xml vào các bin liên quan
+         Xut thc ñn
+         Chi_so= Chc nng chn t ngi dùng
+         Gi thc hin hàm x lý chc nng tng ng vi Chi_so
+
+   ðn th x lý trên kiu d liu X ( th loi X) XL_X  - Ku cu trúc vi các thành phn tng
+ng thuc tính ca th
+
+      - Các hàm x lý liên quan kiu ñang xét
+
+* Tính tin thuê phòng
+
+H thng thc t
+
+Khách sng X có ña ch 123 ABC và ñin thoi 333111 có bng ñn giá thuê phòng nh sau
+
+Loi phòng ðn giá/Ngày
+
+Loi A         250.000
+
+Loi B         220.000
+
+Loi C 180.000
+
+ðc bit 340.000
+
+Ghi chú :
+
+Nu khách thuê quá 5 ngày ñc gim 10%
+
+Yêu cu
+Thit k và lp trình ng dng tính tin thuê phòng vi các yêu cu chc nng nh sau
+1. Cp nht thông tin v khách sn
+2. B sung loi phòng mi
+3. Cp nht thông tin v loi phòng
+4. Thanh lý loi phòng
+5. Tính tin thuê phòng
+
+Hng dn thit k
+1. Thit k d liu
+
+   S dng tp tin Khach_san.xml vi
+   Th gc : Biu din khách sn
+   Các th con ca th gc : Biu din các loi phòng
+2. Thit k x lý
+   S dng 3 ñn th các hàm x lý
+   ðon th x lý chính Tinh_tien_thue_phong
+  Bao gm hàm x lý chính Main và 5 hàm x lý tng ng 5 chc nng
+ðn th XL_KHACH_SAN
+
+  - Kiu cu trúc KHACH_SAN
+  - Các hàm x lý liên quan khách sn
+ðn th XL_LOAI_PHONG
+ - Kiu cu trúc LOAI_PHONG
+ - Các hàm x lý liên quan loi phòng
+
+- D liu
+
+ðc t cu trúc ( vi DTD)
+
+<!DOCTYPE KHACH_SAN [
+   <!ELEMENT KHACH_SAN (LOAI_PHONG+) >
+    <!ATTLIST KHACH_SAN Ten CDATA ,
+                                Dien_thoai CDATA ,
+                                    Dia_chi CDATA ,
+                                  Muc_giam CDATA ,
+                                  Ty_le_giam CDATA >
+   <!ELEMENT LOAI_PHONG EMPTY >
+   <!ATTLIST LOAI_PHONG Ten CDATA, Don_gia CDATA >
+
+]>
+
+ðc t cu trúc ( vi Xml-Schema )
+
+<xs:schema id="Khach_san"
+
+           xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+<xs:element name ="KHACH_SAN" type ="K_KHACH_SAN" />
+
+<xs:complexType name ="K_KHACH_SAN">
+
+<xs:sequence>
+
+<xs:element name ="LOAI_PHONG"        type="K_LOAI_PHONG" minOccurs="1" />
+
+</xs:sequence>
+
+   <xs:attribute name ="Ten" type ="xs:string" />
+   <xs:attribute name ="Dien_thoai" type ="xs:string" />
+   <xs:attribute name ="Dia_chi" type ="xs:string" />
+   <xs:attribute name ="Muc_giam" type ="xs:int" />
+   <xs:attribute name ="Ty_le_giam" type ="xs:double" />
+</xs:complexType>
+<xs:complexType name ="K_LOAI_PHONG">
+   <xs:attribute name ="Ten" type ="xs:string" />
+   <xs:attribute name ="Don_gia" type ="xs:int" />
+</xs:complexType>
+</xs:schema>
+
+Ni dung :
+
+<KHACH_SAN Ten="222" Dien_thoai="2222" Dia_chi="33333"
+                     Muc_giam="7" Ty_le_giam="10">
+
+<LOAI_PHONG Ten="Loi A" Don_gia="250000" />
+<LOAI_PHONG Ten="Loi B" Don_gia="220000" />
+<LOAI_PHONG Ten="Loi C" Don_gia="180000" />
+<LOAI_PHONG Ten="ðc bit" Don_gia="380000" />
+</KHACH_SAN>
+
+- ðn th x lý chính
+
+Module Tinh_tien_thue_phong
+   Dim Ks As KHACH_SAN
+   Dim Duong_dan As String = "..\\..\\Du_lieu\\Khach_san.xml"
+   Public Sub Main()
+      Ks = XL_KHACH_SAN.Doc(Duong_dan)
+      Dim Chuoi As String = "Chng trình tính tin thuê phòng khách sn" & vbCrLf
+      Chuoi &= XL_KHACH_SAN.Chuoi(Ks) & vbCrLf
+      Chuoi &= XL_KHACH_SAN.Chuoi_bang_don_gia(Ks) & vbCrLf
+      Console.Write(Chuoi)
+      Dim Thuc_don As String = ""
+      Thuc_don &= "1. Cp nht thông tin v khách sn" & vbCrLf
+      Thuc_don &= "2. B sung loi phòng mi" & vbCrLf
+      Thuc_don &= "3. Cp nht thông tin v loi phòng" & vbCrLf
+      Thuc_don &= "4. Thanh lý loi phòng" & vbCrLf
+      Thuc_don &= "5. Tính tin thuê phòng " & vbCrLf
+      Thuc_don &= "6. Kt thúc " & vbCrLf
+
+      Dim Chi_so As Integer
+      Do
+
+         Console.Write(Thuc_don)
+         Chi_so = XL_SO_NGUYEN.Nhap("Chn chc nng : ", 1, 6)
+         If Chi_so = 1 Then
+
+            Cap_nhat_thong_tin_khach_san()
+         ElseIf Chi_so = 2 Then
+
+            Bo_sung_loai_phong_moi()
+         ElseIf Chi_so = 3 Then
+
+            Cap_nhat_thong_tin_loai_phong()
+         ElseIf Chi_so = 4 Then
+
+            Thanh_ly_loai_phong()
+         ElseIf Chi_so = 5 Then
+
+            Tinh_tien_thue_phong()
+         ElseIf Chi_so = 6 Then
+
+            Ket_thuc()
+         End If
+      Loop While Chi_so <> 6
+   End Sub
+   Public Sub Cap_nhat_thong_tin_khach_san()
+      ' Xut thông tin hin nay ca khách sn
+      ' Nhp thông tin mi vào Ks
+      ' Ghi Ks vi Duong_dan
+   End Sub
+   Public Sub Bo_sung_loai_phong_moi()
+   Dim Lp As LOAI_PHONG
+   ' Nhp thông tin cho Lp
+   ' B sung Lp vào danh sách loi phòng ca Ks
+   ' Ghi Ks vi duong_dan
+
+End Sub
+
+Public Sub Cap_nhat_thong_tin_loai_phong()
+
+   Dim Lp As LOAI_PHONG
+   ' Xut thông tin bng ñn giá ( danh sách loi phòng)
+   ' Cho ngi dùng nhp Chi_so ca loi phòng cn cp nht
+   ' Nhp thông tin cho Lp
+   ' Cp nht loi phòng th Chi_so vi Lp
+   ' Ghi Ks vi Duong_dan
+
+End Sub
+
+Public Sub Thanh_ly_loai_phong()
+   ' Xut thông tin bng ñn giá ( danh sách loi phòng)
+   ' Cho ngi dùng nhp Chi_so ca loi phòng cn thanh lý
+   ' Xóa loi phòng th Chi_so trong damnh sách loi phòng
+   ' Ghi Ks vi Duong_dan
+
+End Sub
+
+Public Sub Tinh_tien_thue_phong()
+
+   Dim So_ngay As Integer
+
+   Dim Lp As LOAI_PHONG
+
+Dim Tien As Integer
+
+' Nhp So_ngay ' Nhp Chi_so ca loi phòng thuê
+
+' Lp = Loi phòng th Chi_so trong danh sách loi phòng ca Ks
+
+' Tính tin da trên qui tc gim giá
+
+' To và xut chui kt xut Chuoi                '
+
+End Sub
+
+Public Sub Ket_thuc()
+
+Console.WriteLine("Chào tm bit")
+
+Console.ReadLine()
+
+End Sub
+
+End Module
+
+- ðn th XL_KHACH_SAN
+
+Imports System.Xml
+Structure KHACH_SAN
+
+   Public Ten As String
+   Public Dien_thoai As String
+   Public Dia_chi As String
+   Public Muc_giam As Integer
+   Public Ty_le_giam As Double
+   Public Danh_sach_loai_phong As ArrayList
+End Structure
+Module XL_KHACH_SAN
+
+Public Function Doc(ByVal Duong_dan As String) As KHACH_SAN
+   Dim Kq As KHACH_SAN
+   Dim Tai_lieu As New XmlDocument
+   Tai_lieu.Load(Duong_dan) ' Cha x lý li
+   Dim Goc As XmlElement = Tai_lieu.DocumentElement
+   Kq.Ten = Goc.GetAttribute("Ten")
+   Kq.Dien_thoai = Goc.GetAttribute("Dien_thoai")
+   Kq.Dia_chi = Goc.GetAttribute("Dia_chi")
+   Kq.Muc_giam = Goc.GetAttribute("Muc_giam")
+   Kq.Ty_le_giam = Goc.GetAttribute("Ty_le_giam")
+   Kq.Danh_sach_loai_phong = New ArrayList
+   For Each Nut_loai_phong As XmlElement In Goc.ChildNodes
+
+      Dim Loai_phong As LOAI_PHONG = XL_LOAI_PHONG.Khoi_tao(Nut_loai_phong)
+      Kq.Danh_sach_loai_phong.Add(Loai_phong)
+   Next
+   Return Kq
+End Function
+
+Public Function Ghi(ByVal Ks As KHACH_SAN, ByVal Duong_dan As String) As Boolean
+   Dim Kq As Boolean = True
+   Dim Tai_lieu As New XmlDocument
+   Dim Goc As XmlElement = Tai_lieu.CreateElement("KHACH_SAN")
+   Goc.SetAttribute("Ten", Ks.Ten)
+   Goc.SetAttribute("Dien_thoai", Ks.Dien_thoai)
+   Goc.SetAttribute("Dia_chi", Ks.Dia_chi)
+   Goc.SetAttribute("Muc_giam", Ks.Muc_giam)
+   Goc.SetAttribute("Ty_le_giam", Ks.Ty_le_giam)
+   Tai_lieu.AppendChild(Goc)
+   For Each Lp As LOAI_PHONG In Ks.Danh_sach_loai_phong
+      Dim Nut_Lp As XmlElement = XL_LOAI_PHONG.Nut(Lp, Tai_lieu)
+      Goc.AppendChild(Nut_Lp)
+   Next
+   Tai_lieu.Save(Duong_dan)
+   Return Kq
+
+End Function
+
+Public Function Chuoi(ByVal Ks As KHACH_SAN) As String
+   Dim Kq As String = ""
+   Kq &= "Khách sn:" & Ks.Ten & vbCrLf
+   Kq &= "ðin thoi " & Ks.Dien_thoai & vbCrLf
+   Kq &= "ða ch " & Ks.Dia_chi & vbCrLf
+   Kq &= "Mc gim " & Ks.Muc_giam & vbCrLf
+   Kq &= "T l gim " & Ks.Ty_le_giam
+   Return Kq
+
+End Function
+
+Public Function Chuoi_bang_don_gia(ByVal Ks As KHACH_SAN) As String
+   Dim Kq As String = ""
+   Kq &= "Stt" & vbTab & "Loi phòng" & vbTab & "ðn giá " & vbCrLf
+   For i As Integer = 0 To Ks.Danh_sach_loai_phong.Count - 1
+      Kq &= i & vbTab
+         Kq &= XL_LOAI_PHONG.Chuoi(Ks.Danh_sach_loai_phong(i)) & vbCrLf
+      Next
+      Return Kq
+   End Function
+
+End Module
+
+- ðn th XL_LOAI_PHONG
+
+Imports System.Xml
+Public Structure LOAI_PHONG
+
+   Public Ten As String
+   Public Don_gia As Integer
+End Structure
+Module XL_LOAI_PHONG
+
+   Public Function Khoi_tao(ByVal Nut As XmlElement) As LOAI_PHONG
+      Dim Kq As LOAI_PHONG
+      Kq.Ten = Nut.GetAttribute("Ten")
+      Kq.Don_gia = Nut.GetAttribute("Don_gia")
+      Return Kq
+
+   End Function
+
+   Public Function Nut(ByVal Lp As LOAI_PHONG, ByVal Tai_lieu As XmlDocument) As
+XmlElement
+
+      Dim Kq As XmlElement = Tai_lieu.CreateElement("LOAI_PHONG")
+      Kq.SetAttribute("Ten", Lp.Ten)
+      Kq.SetAttribute("Don_gia", Lp.Don_gia)
+      Return Kq
+   End Function
+
+   Public Function Chuoi(ByVal Lp As LOAI_PHONG) As String
+      Dim Kq As String = ""
+      Kq &= Lp.Ten & vbTab
+      Kq &= Lp.Don_gia
+      Return Kq
+
+   End Function
+
+End Module
+
+* ði ngoi t
+
+H thng thc t
+Ca hàng ñi tin X có ña ch 124 ABC và ñin thoi 333112 có bng t giá nh sau
+
+    Ngoi t T giá
+     ....
+     ....
+
+Yêu cu
+Thit k và lp trình ng dng ñi ngoi t vi các yêu cu chc nng nh sau
+1. Cp nht thông tin v ca hàng ñi tin
+2. B sung ngoi t mi
+3. Câp nht t giá ca ngoi t
+4. Thanh lý ngoi t
+5. Tính tin khi ñi ngoi t
+
+Hng dn thit k
+1. Thit k d liu
+
+   S dng tp tin Cua_hang.xml vi
+   Th gc : Biu din thông tin v ca hàng
+   Các th con ca th gc : Biu din các ngoi t
+2. Thit k x lý
+   S dng 3 ñn th các hàm x lý
+   ðon th x lý chính Doi_ngoai_te
+
+      Bao gm hàm x lý chính Main và 5 hàm x lý tng ng 5 chc nng
+   ðn th XL_CUA_HANG
+
+     - Kiu cu trúc CUA_HANG
+     - Các hàm x lý liên quan ca hàng ñi tin
+   ðn th XL_NGOAI_TE
+    - Kiu cu trúc NGOAI_TE
+    - Các hàm x lý liên quan ngoi t
+
+* Trc nghim
+
+Yêu cu
+Thit k và lp trình ng dng trc nghim vi các yêu cu sau
+1. Biên son câu hi mi
+2. Cp nht câu hi ñã son
+3. Xóa câu hi ñã son
+4. T rèn luyn vi các câu hi ñã son
+
+Ghi chú :
+ - Câu hi trc nghim ch bao gm vn bn, có nhiu chn la khác nhau và ch có duy nht
+
+mt ñáp án ñúng
+ - Vi chc nng t rèn luyn, ng dng phát sinh ngu nhiên 1 câu hi
+
+Hng dn thit k
+1. Thit k d liu
+
+   S dng tp tin Trac_nghiem.xml vi
+   Th gc (DE_BAI) : Biu din thông tin chung ca các câu hi ( nu cn thit )
+   Các th con ca th gc (CAU_HOI) : Biu din các câu hi
+   Các th con ca th CAU_HOI : Biu din các chn la
+
+2. Thit k x lý
+   S dng 4 ñn th các hàm x lý
+   ðon th x lý chính Trac_nghiem
+    Bao gm hàm x lý chính Main và 4 hàm x lý tng ng 4 chc nng
+   ðn th XL_DE_BAI
+     - Kiu cu trúc DE_BAI
+     - Các hàm x lý liên quan danh sách các câu hi trong ñ bài
+   ðn th XL_CAU_HOI
+    - Kiu cu trúc CAU_HOI
+    - Các hàm x lý liên quan câu hi
+
+   ðn th XL_CHON_LUA
+    - Kiu cu trúc CHON_LUA
+    - Các hàm x lý liên quan chn la
+
+* Xp hng bóng ñá
+
+Yêu cu :
+Thit k và lp trình ng dng xp hng bóng ñá ca gii vô ñch bóng ñá VN vi các yêu cu sau
+1. Ghi nhn kt qu các trn ñu
+2. Lp bng xp hng
+
+Ghi chú :
+ðây là bài tp dành cho các sinh viên t xp mình vào loi khá/gii
+=== > Không có hng dn thêm
+Chng 3 : Truy xut tài liu XML vi DOM
+
+I. Mô hình ñi tng DOM
+
+1. Mô hình ñi tng
+
+Mc tiêu :
+  Ôn tp, h thng hóa các kin thc v mô hình ñi tng
+
+=== > Giúp sinh viên t tìm hiu và ng dng nhanh mt công ngh c th
+=== > M ñu cho vic trình bày công ngh DOM
+
+* ði tng
+
+Bin :
+  Vùng nh trong b nh chính cho phép biu din các thông tin thc t bên trong phn mm
+
+Cu trúc d liu :
+Mt loi bin ñc bit vi các ñc ñim sau
+
+    - Vùng nh ñc cu trúc bi ( bao gm bên trong ) các "vùng nh con"
+    - Cho phép biu din trn vn/tích hp các thông tin ca mt ñi tng trong thc t
+ði tng :
+   Mt loi cu trúc d liu ñc bit vi các ñc ñim sau
+    - Ch cho phép mt s hàm ( Hàm thành phn ) truy xut ñn cu trúc ca các "vùng nh con " ( Bin
+thành phn )
+   - Vic gi thc hin các hàm thành phn theo cú pháp ñc bit
+   - Cho phép ñnh ngha các ñi tng mi da trên ñnh ngha ca các ñi tng ñã có
+   - Cho phép biu din di dng t nhiên nht thông tin và các x lý liên quan mt ñi tng trong
+thc t
+Phân loi ñi tng
+   Có rt nhiu cách phân loi ñi tng da trên các tiêu chí khác nhau.
+   Nu da trên tiêu chí v "Ngun gc to lp" có th chia các ñi tng thành 2 loi
+   - ði tng th vin :
+
+        Các ñi tng "có sn" trong các môi trng lp trình
+   - ði tng t ñnh ngha
+
+        Các ñi tng do ngi phát trin phn mm t ñnh ngha (thit k ) và thc hin ( lp trình)
+
+* ði tng & Xây dng phn mm
+
+Mô hình ñi tng
+      H thng các ñi tng cho phép biu din các ñi tng trong thc t
+
+Mô hình ñi tng th vin :
+      H thng các ñi tng th vin cho phép biu din các ñi tng trong thc t
+
+Mô hình ñi tng t ñnh ngha :
+      H thng các ñi tng t ñnh ngha cho phép biu din các ñi tng trong thc t
+
+==== > Nghiên cu và ng dng công ngh X :
+        Tìm hiu v mô hình ñi tng th vin ca công ngh X
+
+Xây dng ng dng phn mm theo công ngh X
+     S dng các ñi tng th vin ca công ngh X trc tip bên trong phn mm
+    hay
+         Xây dng mô hình ñi tng t ñnh ngha da vào mô hình ñi tng th vin ca công ngh X
+
+* Mô hình ñi tng d liu
+
+ði tng d liu
+   Môt loi ñi tng ñc bit cho phép biu din các thông tin ñã lu tr theo mt công ngh lu tr nào
+
+ñó
+Mô hình ñi tng d liu
+
+   H thng ñi tng cho phép biu din toàn b các thông tin ñã lu tr theo mt công ngh lu tr nào
+ñó
+Mô hình ñi tng d liu th vin
+
+H thng ñi tng th vin cho phép biu din toàn b các thông tin ñã lu tr theo mt công ngh lu
+tr nào ñó
+Ví d :
+
+   Các mô hình ñi tng d liu th vin liên quan công ngh lu tr dùng CSDL quan h
+       ADO ( Visual Studio 6.0)
+      ADO.NET (Visual Stuio.NET )
+      JDO (JDK )
+
+   Mô hình ñi tng d liu th vin liên quan công ngh lu tr dùng XML
+      DOM XML
+    Mô hình ñi tng d liu th vin liên quan công ngh lu tr dùng Microsof Office
+      Word
+      Excel
+
+* Mô hình ñi tng th hin
+
+ði tng th hin
+    Môt loi ñi tng ñc bit cho phép biu din các thông tin di dng xem ñc theo mt công ngh
+
+giao din ngi dùng
+Mô hình ñi tng th hin
+
+   H thng ñi tng ñc bit cho phép biu din toàn b các thông tin di dng xem ñc theo mt
+công ngh giao din ngi dùng nào ñó
+Mô hình ñi tng th hin th vin
+
+   H thng ñi tng th vin cho phép biu din các thông tin di dng xem ñc theo mt công ngh
+giao din ngi dùng
+Ví d :
+
+   Các mô hình ñi tng th th vin liên quan công ngh giao din ngi dùng trên Windows
+       Form, TreeView, DataGrid, ... ( Visual Studio 6.0 )
+       Form,DataGridView , ... ( Visual Studio.NET )
+       JFrame, JTree, JTextBox , ... (JBuilder 10.0 )
+
+   Mô hình ñi tng th hin th vin trên Web
+      DOM HTML
+
+2. Khái nim v DOM
+
+Mc tiêu :
+  Gii thiu khái nim c bn v DOM ( Document Object Model )
+
+DOM di góc nhìn ngi xây dng ng dng trên môi trng c th
+DOM là mt mô hình ñi tng d liu th vin cho phép biu din thông tin và các x lý liên quan mt
+tài liu XML trong b nh chính
+Ví d :
+
+   Vi các lp trình viên trên môi trng Visual Studio.NET
+       DOM là th vin các ñi tng XmlDocument, XmlElement , ....các ñi tng này khi cn s dng
+
+cn phi khai báo theo cú pháp và tên ñt c th ca ngôn ng ñang dùng
+           using System.Xml ; vi C#
+           Imports System.Xml vi VB.NET
+
+   Vi các lp trình viên trên môi trng JBuilder 10.0
+      DOM là th vin các ñi tng XmlDocument, XmlElement , ....các ñi tng này khi cn s dng
+
+cn phi khai báo theo cú pháp c th
+      import javax.xml.parser.*;
+      import org.w3c.dom.* ;
+      import org.w3c.dom.Node.* ;
+
+DOM di góc nhìn ngi phát trin th vin ca môi trng phát trin phn mm
+DOM là ñnh chun ràng buc trên kin trúc ca các mô hình ñi tng th vin d liu ñc s dng
+trong các môi trng phát trin phn mm
+=== > Tt c các mô hình ñi tng th vin DOM trong các môi trng phát trin phn mm khác nhau
+- Thng nht v cách s dng ( Tên , cách gi hàm, tham s, ....)
+- Ch khác bit nhau v thut gii x lý bên trong
+
+Vi góc nhìn này DOM chính là h thng giao din lp trình (Interface ) mà các ñi tng th vin phi
+chp nhn
+
+3. H thng các ñi tng ca DOM
+
+Mc tiêu :
+  Trình bày khái nim v ñi tng ca DOM
+
+Ni dung : Bao gm 2 phn
+Phn 1 :
+
+  Ôn tp v mô hình ñi tng d liu quan h
+== > Giúp sinh viên có th tìm hiu và s dng nhanh các ñi tng th vin liên quan công ngh lu tr
+CSDL
+== > M ñu cho phn trình bày v mô hình DOM
+Phn 2 : Trình bày các ñi tng chính ca DOM
+1. Các ñi tng d liu quan h
+* T chc lu tr ca công ngh CSDL
+
+   CSDL :
+       Bao gm nhiu bng d liu
+
+  Bng d liu :
+    - Bao gm nhiu dòng d liu
+    - Tt c các dòng ñu có chung câu trúc theo các ct ca bng
+    - Ct khóa chính là ct cho phép xác ñnh duy nht dòng trrong bng và ñc s dng liên kt các
+
+dòng ca các bng khác nhau
+   Dòng d liu :
+      Lu tr các thông tin trong thc t
+
+* Các ñi tng chính ca mô hình ñi tng d liu quan h
+  ði tng CSDL Bao gm nhiu ñi tng bng d liu
+  ði tng bng d liu
+
+    - Bao gm nhiu ñi tng dòng d liu
+    - Tt c các ñi tng dòng ñu có chung câu trúc theo các ñi tng ct ca ñi tng bng
+    - ði tng ct khóa chính là ñi tng ct cho phép xác ñnh duy nht ñi tng dòng trrong ñi
+tng bng và ñc s dng liên kt các ñi tng dòng ca các ñi tng bng khác nhau
+   ði tng dòng d liu :
+
+      Lu tr các thông tin trong thc t
+
+* Các ñi tng chính ca mô hình ñi tng th vin ADO.NET
+  ði tng CSDL DataSet
+     Bao gm nhiu ñi tng bng d liu DataTable
+  ði tng bng d liu DataTable
+     - Bao gm nhiu ñi tng dòng d liu DataRow
+    - Tt c các DataRow ñu có chung câu trúc theo các ñi tng ct DataColumn ca DataTable
+    - ði tng ct khóa chính là ñi tng ct cho phép xác ñnh duy nht ñi tng dòng trrong ñi
+
+tng bng và ñc s dng liên kt các ñi tng dòng ca các ñi tng bng khác nhau
+   ði tng dòng d liu : DataRow
+      Lu tr các thông tin trong thc t
+
+1. Các ñi tng d liu XML
+* T chc lu tr ca công ngh lu tr XML
+
+  Tài liu XML :
+       Bao gm nhiu th d liu
+       Bt buc phi cha duy nht mt th gc
+
+  Th d liu :
+    - Có th bao gm nhiu thuc tính
+    - Có th bao gm nhiu th d liu
+    - Có th lu tr hay không lu tr thông tin trong thc t
+   Thuc tính
+       Lu tr các thông tin trong thc t
+
+* Các ñi tng chính ca mô hình ñi tng d liu XML
+  ði tng tài liu XML XmlDocumen
+      Bao gm nhiu ñi tng th d liu XmlElement
+      Cho phép s dng th gc qua ñi tng DocumentElement
+  ði tng th d liu XmlElement
+    - Bao gm nhiu ñi tng thuc tính XmlAttribute
+   - Bao gm nhiu ñi tng th con XmlElement
+   - Có th có hay không có ñi tng giá tr XmlValue
+   ði tng thuc tính XmlAttribute
+      Lu tr thông tin trong thc t
+
+ Ghi chú :
+ - Ngoài các ñi tng chính và thông dng trên, DOM bao hàm các loi ñi tng khác ( ít thông dng
+hn ) tng ng vi các loi th khác nhau ca tài liu XML nh XmlCDataSection, XmlEntity, ...Các
+ñi tng này cho phép truy xut thông tin tng ng vi các loi th khác nhau ca tài liu XML
+- Tt c các ñi tng ca DOM ñu chp nhn giao din chung XmlNode tng ng vi h thng các
+hàm x lý c bn trên mi th ca tài liu XML
+* XmlNode
+Giao din XmlNode
+
+Hàm               Ý ngha                           Ghi chú
+nodeType          Tr v loi nút                     S dng ch yu vi loi
+nodeName          Tr v tên nút                     thuc tính hay ni dung
+nodeValue         Tr v giá tr tng ng               th không có th con
+
+selectSingleNode  Tr v mt nút (Node) theo da       S dng tham s ñ quyt
+selectNodes       trên chui truy vn Xpath          ñnh to "bn sau cn"
+childNodes        Tr v mt tp hp nút (NodeList)     (không xét các nút con )
+parentNode        theo da trên chui truy vn Xpath  hay "bn sau sâu" ( ngc
+ownerDocument     Tr v tp hp các nút con           li )
+appendChild       (NodeList) ca nút ñang xét
+removeChild       Tr v nút cha (Node) ca nút
+reaplaceChild     ñang xét)
+cloneNode         Tr v tài liu (Document) cha
+                  nút ñang xét
+                  B sung nút con (Node) vào nút
+                  ñang xét
+                  Xóa nút con ca nút ñang xét
+                  Thay th mt nút con này bng nút
+                  con khác ca nút ñang xét
+                  Tão bn sao ca nút ñang xét
+
+* XmlDocument
+ði tngXmlDocument
+
+Hàm                   Ý ngha                          Ghi chú
+createElement         Tr v nút (Element) vi tên
+creatAttribute        nút                             S dng cho mi loi
+getElementsByTagName  Tr v thuc tính                  tài liu có cu trúc
+                      (Attribute) vi tên thuc tính    S dng cho mi loi
+Load                  Tr v tp hp các nút con          tài liu có cu trúc
+                      (NodeList) theo tên trong tham
+LoadXML               s
+                      Tip nhn d liu t ngun nào
+                      ñó ( tp tin là thông dng nht
+                      )
+                      Tip nhn d liu t chui có
+                      cu trúc tài liu XML
+Save                  Kt xut d liu ñn ngun S dng cho mi loi
+
+                      nào ñó ( tp tin là thông dng tài liu có cu trúc
+
+                      nht )
+
+* XmlElement
+ði tngXmlElement
+
+Hàm                   Ý ngha                       Ghi chú
+getAttribute          Tr v giá tr ca thuc tính có
+getAttributeNode      tên trong tham s             To thuc tính mi
+setAttribute          Tr v ñi tng thuc tính        nu cha có
+removeAttribute       (Attr) vi tên trong tham s
+removeAttributeNode   Gán giá tr cho thuc tính có
+getElementsByTagName  tên trong tham s
+                      Xóa thuc tính có tên trong
+                      tham s
+                      Xóa ñi tng thuc tính
+                      (Attr) có trong tham s
+                      Tr v tp hp các nút con
+                      (NodeList) theo tên trong
+                      tham s
+
+2. Mt s k thut lp trình vi DOM
+
+* ðc tài liu XML
+
+Vn ñ :
+  Cn ñc tài liu XML trên b nh ph vào to ñi tng XmlDocument tng ng
+
+Hng gii quyt :
+  Xây dng hàm ñc tài liu vi
+  Tham s : ðng dn ca tp tin Xml tng ng
+  Kt qu : ði tng XmlDocument
+  Thut gii
+    Khai báo ñi tng XmlDocument Kq
+    Kq = D liu ñc t tp tin Xml vi Duong_dan
+    ( X lý thông báo li nu ñng dn sai hay tp tin tng ng không có cu trúc tp tin XML)
+   Tr Kq
+
+Ghi chú :
+  ð có th tái s dng hàm trên có th to hàm ñc tài liu
+   - Bên trong mt ñn th ( ví d LT_XML )
+   - Bên trong mt lp ñi tng ( vi khai báo là hàm mc lp )
+
+ Lp trình vi VB.NET
+Public Function Doc_tai_lieu(ByVal Duong_dan As String) As XmlDocument
+
+     Dim Kq As New XmlDocument
+      Try
+         Kq.Load(Duong_dan)
+
+      Catch Loi As Exception
+         Dim Thong_bao As String = "Li khi ñc tp tin " & Duong_dan & vbCrLf
+         Thong_bao &= Loi.Message
+         Console.WriteLine(Thong_bao)
+         ' Hay MessageBox.Show(Thong_bao)
+
+      End Try
+      Return Kq
+   End Function
+
+- Bài tp 1
+
+Mc tiêu :
+
+ - To lp và s dng hàm ñc tài liu === > Tái s dng cho các ng dng khác
+ - Tìm hiu v các li có th có khi ñc
+
+Yêu cu :
+Vit chng trình nhp vào ñng dn ca mt tp tin Xml và sau ñó ñc, xut ni dung di dng chui
+ca các th bên trong tp tin Xml
+
+Ghi chú :
+ Cn th nghim vi các trng hp li khác nhau
+  - ðng dn sai
+  - Tp tin không có cu trúc theo ñnh chun XML
+
+- Bài tp 2
+
+Mc tiêu :
+- Tìm hiu và s dng mt s hàm ca DOM
+- M ñu cho vic trình bày ngôn ng truy vn XPath
+Yêu cu :
+Vit chng trình nhp vào ñng dn ca mt tp tin Xml và sau ñó ln lt thc hin các công vic
+sau
+a) Xut thông tin thng kê
+
+   Tng s các th ca tp tin XML
+   Tng s thuc tính ca tp tin XML
+
+b) Nhp vào chui Ten và cho bit có bao nhiêu th trong tp tin có Ten tng ng
+
+* Ghi tài liu XML
+
+Vn ñ :
+  Cn ghi ñi tng XmlDocument vào tp tin trên b nh ph
+
+Hng gii quyt :
+  Xây dng hàm ghi tài liu vi
+  Tham s : ði tng XmlDocument , ðng dn ca tp tin Xml tng ng
+  Kt qu : Giá tr logic
+  Thut gii
+
+    Khai báo bin logic Kq
+    Kq = Kt qu khi ghi
+    ( X lý thông báo li khi ghi )
+   Tr Kq
+
+Ghi chú :
+   ð có th tái s dng hàm trên có th to hàm ñc tài liu
+    - Bên trong mt ñn th ( ví d LT_XML )
+    - Bên trong mt lp ñi tng ( vi khai báo là hàm mc lp )
+
+ Lp trình vi Vb.NET
+Public Function Ghi_tai_lieu(ByVal Tai_lieu As XmlDocument, ByVal Duong_dan As String) As
+Boolean
+
+      Dim Kq As Boolean = True
+      Try
+
+         Tai_lieu.Save(Duong_dan)
+      Catch Loi As Exception
+
+         Kq = False
+         Dim Thong_bao As String = "Li khi ghi tp tin " & Duong_dan & vbCrLf
+         Thong_bao &= Loi.Message
+         Console.WriteLine(Thong_bao)
+         ' Hay MessageBox.Show(Thong_bao)
+      End Try
+
+      Return Kq
+   End Function
+
+- Bài tp 1
+
+Mc tiêu :
+
+ - To lp và s dng hàm ghi tài liu === > Tái s dng cho các ng dng khác
+ - Tìm hiu v các li có th có khi ghi
+ - Tìm hiu và s dng mt s hàm ca DOM
+
+Yêu cu :
+Vit chng trình nhp vào 2 ñng dn tng ng 2 tp tin Xml. ðc 2 tp tin trên vào 2 ñi tng
+XmlDocument Tai_lieu_1,Tai_lieu_2 và sau ñó to ñi tng Tai_lieu bao gm tt c các ñi tng ca
+Tai_lieu_1,Tai_lieu_2. Ghi Tai_lieu vào tp tin Kq.xml
+
+- Bài tp 2
+
+Mc tiêu :
+ - Tìm hiu và s dng mt s hàm ca DOM
+ - M ñu cho vic trình bày v Xpath
+Yêu cu :
+Vit chng trình nhp vào ñng dn tng ng tp tin Xml và sau ñó to tp tin ( ghi ) có tên
+Nut_la.xml bao gm tt c các th không cha th con ca tp tin ñang xét
+
+* ðc ñi tng t tp tin XML
+
+Vn ñ :
+  Cn ñc d liu ca ñi tng x thuc loi X tng ng vi th X trong tp tin XML
+
+- ðc d liu ca ñi tng phân s Ps trong tp tin Phan_so.xml
+- ðc d liu ca ñi tng ñim Tam trong tp tin Duong_tron.xml
+- ðc d liu ca ñi tng loi phòng trong tp tin Bang_don_gia.xml
+- ðc d liu ca ñi tng ngoi t trong tp tin Bang_ty_gia.xml
+
+Nhn xét :
+ Cách ñc và to ñi tng x tng ng th X ph thuc vào X có phi là th gc hay không
+ Nu X là th gc === > ðc trc tip
+ Nu X là th con ca th gc == > Phi ñc th gc và sau ñó khi to x t ñi tng XmlElement
+tng ng
+
+Hng gii quyt vi X là th gc
+
+Xây dng hàm ñc ( hàm mc lp ) ca lp ñi tng XL_X
+  Tham s : ðng dn ca tp tin Xml tng ng
+  Kt qu : ði tng x thuc lp XL_X
+  Thut gii
+    Khai báo ñi tng Kq
+    Tai_lieu = ði tng XmlDocument ñc t tp tin vi Duong_dan
+    Goc = ði tng XmlElement tng ng gc ca Tai_lieu
+    Gán các bin thành phn ca Kq tng ng các thuc tính ca Goc
+    Tr Kq
+
+Hng gii quyt vi X là th con Xây dng hàm khi to ( hàm mc lp ) ca lp ñi tng XL_X
+  Tham s : ði tng XmlElement Nut
+  Kt qu : ði tng x thuc lp XL_X
+  Thut gii
+    Khai báo ñi tng Kq
+    Gán các bin thành phn ca Kq tng ng các thuc tính ca Nut
+    Tr Kq
+
+* Ghi ñi tng vào tp tin XML
+
+Vn ñ :
+  Cn ghi d liu ca ñi tng x thuc loi X vào vi th X trong tp tin XML
+
+- Ghi d liu ca ñi tng phân s Ps trong tp tin Phan_so.xml
+- Ghi d liu ca ñi tng ñim Tam trong tp tin Duong_tron.xml
+- Ghi d liu ca ñi tng loi phòng trong tp tin Bang_don_gia.xml
+- Ghi d liu ca ñi tng ngoi t trong tp tin Bang_ty_gia.xml
+Nhn xét :
+ Cách ghi ñi tng x tng ng th X ph thuc vào X có phi là th gc hay không
+ Nu X là th gc === >To th X và Ghi trc tip
+ Nu X là th con ca th gc == > Ch to th XmlElement tng ng và sau ñó b sung vào th gc
+
+trc khi ghi
+
+Hng gii quyt vi X là th gc
+
+Xây dng hàm ghi ca lp ñi tng XL_X
+  Tham s : ðng dn ca tp tin Xml tng ng
+  Kt qu : Giá tr logic
+  Thut gii
+     Khai báo bin logic Kq
+    Tai_lieu = ði tng XmlDocument
+    Goc = ði tng XmlElement ñc to t Tai_lieu
+    Gán giá tr các thuc tính ca Goc tng ng bin thành phn ca ñi tng
+    B sung Goc vào Tai_lieu
+    Kq = Kt qu khi ghi Tai_lieu vi Duong_dan
+    Tr Kq
+
+Hng gii quyt vi X là th con
+
+Xây dng hàm to nút ca lp ñi tng XL_X
+  Tham s : ði tng XmlDocument Tai_lieu
+  Kt qu : ði tng XmlElement
+  Thut gii
+    Khai báo ñi tng XmlElement Kq
+   Kq = ði tng XmlElement to ra t Tai_l;eu
+   Gán các thuc tính ca Kq tng ng các bin thành phn ca ñi tng
+   Tr Kq
+
+* Th hin cây ñi tng
+
+Vn ñ :
+  Cn th hin các thông tin ca tp tin Xml di dng cây tng ng cu trúc t chc các th
+
+Ví d :
+  Th hin cây Công ty - ðn v
+   Th hin cây Trng - Khi - Lp
+   Th hin cây các s nguyên
+
+Hng gii quyt chung :
+  S dng ñi tng th hin cây trong th vin ñi tng giao din ngi dùng
+
+Hng gii quyt c th vi Visual Studio.NET
+  S dng ñi tng th hin TreeView
+
+3. Ngôn ng XPath
+Mc tiêu :
+ - M ñu v ngôn ng XPath trong ng cnh kt hp vi DOM
+===> S tip tc trình bày chi tit v h thng các hàm khi kt hp vi XSLT ( Chng 4 )
+ - Cung cp kin thc, khái nim tng quát v ngôn ng truy vn thông tin
+=== > Giúp sinh viên t tìm hiu và s dng tt các ngôn ng truy vn khác
+
+Ni dung :
+   Truy vn thông tin : Ý nim chung v x lý truy vn thông tin
+   Ngôn ng truy vn thông tin : Ý nim chung v các ngôn ng truy vn thông tin
+   Ngôn ng truy vn XPath : Gii thiu v Xpath, mt loi ngôn ng truy vn thông tin vi tài liu XML
+      Chui ñnh v : Trình bày chi tit cách ñnh v các nút trong Xpath ( ni dung chính )
+      Chui lc : Gii thiu s lc v cách lc d liu
+
+* Truy vn thông tin
+
+Truy vn thông tin
+   - Mt trong các loi x lý quan trng và rt thông dng
+  - Loi x lý cho phép trích rút thông tin v tp hp con thông tin ca mt tp hp thông tin nào ñó
+
+Tp hp thông tin
+         Khái nim chung mô t các thông tin ñuc biu din theo mt dng nào ñó. ðc ñim ca tp hp
+
+thông tin ñang xét là các thông tin trong tp hp này phi bao gm bên trong các thành phn con Tp1,Tp2,
+... theo mt cu trúc nào ñó.
+
+Ví d :
+- Mng 1 chiu các s nguyên là tp hp các thông tin vi các thành phn con là các s nguyên
+- Mng 2 chiu các phân s là tp hp các thông tin vi các thành phn con trc tip là các phân s.
+Thành phn con này li ñuc cu trúc t 2 thành phn con khác là t s, mu s
+- H thng các tp tin trong mt ña là tp hp các thông tin vi các thành phn con là các tp tin,
+th mc. Các thành phn này ñuc cu trúc theo dng cây
+- C s d liu ca phân mm qun lý nhân s là tp hp thông tin vi các thành phn con là các
+bng d liu ( quan h ) : NHAN_VIEN, TRINH_DO, DON_VI , v... . Các bng này có cu trúc và liên
+kt vi nhau theo các ý nim trong mô hình quan h
+- Tài liu XML (vi mô hình DOM ) là mt tp hp thông tin vi các thành phn con là các nút. Các
+nút này ñuc sp xp theo dng cây
+
+Tp hp con thông tin
+         Khái nim cho phép mô t kt qu ca vic truy vn thông tin trên tp hp thông tin gc. Tp hp
+
+con này cng bao gm các thành phn con , các thành phn con cng có cách biu din và cu trúc riêng.
+         Cu trúc ca thành phn con thông thng là trùng vi cu trúc trong tp hp gc nhng không
+
+nht thit.
+
+Ví d :
+- Tp hp các s nguyên dng trong mng 1 chiu a các s nguyên
+- Tp hp các phân s có giá tr ln hn 1 trong mng 2 chiu các phân s
+- Tp hp các tp tin có tên bt ñu vi chui ký t A
+- Tp hp các nhân viên có tui t 15 ñn 20 trong danh sách nhân viên
+- Tp hp các nút không có nút con ( nút lá ) trong tp tin Xml
+
+* Ngôn ng truy vn thông tin
+        - Mt trong các loi ngôn ng ñc t
+- Cho phép ñc t tp hp con các thông tin cn truy vn di dng mt chui : Chui truy vn
+Tùy theo dng thông tin cn truy vn, có rt nhiu ngôn ng truy vn ñã ñc ñ xut.
+Vi các cu trúc d liu mng, ngôn ng truy vn rt ñn giãn vi chui truy vn ch bao gm mt ch s
+( mng 1 chiu ) hay biu thc gm 2 thành phn : ch s dòng, ch s ct ( mng 2 chiu )
+Ví d :
+
+         Truy xut phn t th 3 trong mng 1 chiu a
+                  a[3]
+
+         Truy vn phn t thuc dòng 2, ct 4 trong mng 2 chiu b
+                  b[2][4]
+
+         Vi h thng tp tin, chui truy vn có dng ñung dn bao hàm bên trong tên  ña , tên các th
+mc và tên tp tin
+Ví d :
+
+         Truy xut tp tin THONG_BAO.Txt trong th mc gc ña C
+                  C:\THONG_BAO.Txt
+
+         Truy xut các tp tin trong th mc A là con th mc gc ña C
+                  C:\A\*.*
+
+         Vi c s d liu quan h, ngôn ng truy vn ñuc s dng thông dng là ngôn ng SQL. Chui
+truy vn trong ngôn ng này có cu trúc phc tp hn rt nhiu so vi các ví d trên ( và nh th khà nng
+truy vn cng tng lên rt nhiu )
+Ví d :
+
+         Truy xut h s các nhân viên có ñn v là ñn v X vi mã s là 5
+                  Select * From NHAN_VIEN Where MDV=5
+
+         Vi tp tin XML, mô hình DOM cho phép truy vn thông tin vi ngôn ng truy vn Xpath. Chui
+truy vn trong Xpath có cu trúc tng t nh ñung dn ( ca h thng tp tin ) nhng phc tp hn rt
+nhiu vi khái nim v các trc ñnh v và b lc ( s trình bày chi tit sau )
+Ví d :
+
+         Truy xut các nút có giá tr là s nguyên dng trong cây các s nguyên
+                  //Nut[@Gia_tri>0]
+
+Các thành phn chính trong ngôn ng truy vn
+Mi ngôn ng truy vn s có dng khác nhau v cu trúc ca chui truy vn. Tuy nhiên do cùng mc tiêu
+là truy vn thông tin, các chui truy vn bao hàm bên trong 2 thành phn chính sau
+1. Thành phn ñnh v
+2. Thành phn lc
+
+Thành phn ñnh v :
+         Cho phép ñc t "v trí" ca thông tin cn truy vn. Kt qu ca vic ñnh v là mt tp hp con
+
+các thông tin thuc "v trí" ñang xét.
+         Thành phn ñnh v ch là bc ñu tiên trong quá trình truy vn, sau bc này thông thng cn
+
+s dng thành phân lc ñ mô t chi tit hn thông tin cn truy vn
+         Mi ngôn ng truy vn s dùng mt s các t khóa riêng cho phép ñc t thành phn này
+
+Ví d :
+- Ngôn ng truy vn tp tin dùng t khóa chính là các ký hiu \ (con trc tip) ñ ñnh v các tp tin,
+thc mc cn truy vn trong chui ñung dn
+- Ngôn ng SQL dùng 2 t khóa chính là From , Select ñ ñnh v các mu tin cn truy vn
+- Ngôn ng Xpath cho phép ñnh theo ñung dn vi ký hiu / và m rng vi các khái nim v trc
+ñnh v (t khóa descendant ñnh v thành phn con theo mi cp, t khóa following-sibling ñnh thành
+phn con là "anh/ em" ca thành phn ñang xét , v.v...)
+
+Thành phn lc :
+         Cho phép lc kt qu ca bc ñnh v vi vic mô t các tính cht ca thông tin cn truy vn
+
+thông qua biu thc lc
+         Biu thc lc thông dng có dng biu thc logic (tng t trong ngôn ng lp trình nhng vi
+
+mt s gii hn )
+Ví d :
+- Ngôn ng truy vn tp tin không có ý nim rõ nét v biu thc lc mà ch cho phép s dng mt s
+ký t ñc bit ( ký t ? , ký t * ) ñ mô t chi tit v tên ( tp tin , th mc ) cn truy vn
+- Ngôn ng SQL dùng t khoá Where kt hp biu thc logic ñ cho phép lc các mu tin cn truy
+vn
+- Ngôn ng Xpath s dng biu thc lc có dng [ Biu thc ñiu kin ] ñ chó phép lc các nút cn
+truy vn
+
+* Ngôn ng truy vn XPath
+
+Mt trong các ngôn ng truy vn vi
+   - Tp hp thông tin bao gm các ñi tng ca mô hình DOM
+   - Tp hp con thông tin : Danh sách các ñi tng ca mô hình DOM
+
+    Chuoi_dinh_ví_1 Chuoi_loc_1 Chuoi_dinh_vi_2 Chuoi_loc_2 ..... Chuoi_dinh_vi_n Chuoi_loc_n
+Chuoi_dinh_vi :
+
+         Cho phép xác ñnh tp hp các nút có quan h ( thông dng là con ) so vi mt tp hp các nút X
+cho trc
+
+Ví d :
+        /AAA/BBB/CCC --- > Tp hp tt c các nút tng ng th CCC
+                                          Là con ca BBB vi BBB là con ca AAA , vi AAA là con ca gc
+        //CCC ---- > Tp hp tt c các nút tng ng th CCC
+
+          BBB/CCC --- > Tp hp tt c các nút tng ng th CCC
+                                          Là con ca BBB vi BBB là con ca nút ng cnh
+
+Chuoi_loc :
+         Có dng sau
+                  [ Bieu_thuc_loc ]
+
+         Bieu_thuc_loc là biu thc logic cho phép xác ñnh mt tp hp con các nút ca tp hp các nút
+X cho trc. Tp hp con này là chính là tp hp các nút ca X tha ñiu kin trong Bieu_thuc_loc.
+
+Ví d :
+       /AAA/BBB/CCC[@x > 5 ] --- > Tp hp tt c nút tng ng th CCC
+             - Có thuc tính x ln hn 5
+             - Là con ca th BBB, th BBB là con ca th AAA, th AAA là con ca gc
+    /AAA/BBB[@y='bbb]/CCC[@x>5] ---- > Tp hp tt c nút tng ng th CCC
+          - Có thuc tính x ln hn 5
+          - Là con ca th BBB vi th BBB
+               - Có giá tr thuc tính y là 'bbb'
+               - Là con ca th AAA, th AAA là con ca gc
+
+- Ví d minh ha
+
+Ví d 1 :
+ Xét Tài liu Xml vi ñc t DTD nh sau
+<?xmlversion="1.0"encoding="utf-8"?>
+<!DOCTYPE TRUONG [
+
+<!ELEMENT TRUONG (KHOI )+ >
+
+<ATTLIST TRUONG
+
+    Ten          CDATA #REQUIRED
+
+>
+
+<!ELEMENT KHOI (LOP )+ >
+
+<ATTLIST KHOI
+
+    Ten          CDATA #REQUIRED
+
+>
+
+<!ELEMENT LOP (HOC_SINH)+ >
+
+<ATTLIST LOP
+
+    Ten          CDATA #REQUIRED
+
+    Si_so        CDATA #REQUIRED
+
+            <!-- Si_so : A_int -->
+
+>
+
+<!ELEMENT HOC_SINH EMPTY >
+
+<ATTLIST HOC_SINH
+
+    Ho_ten       CDATA #REQUIRED
+
+    Gioi_tinh CDATA #REQUIRED
+
+            <!-- Si_so : A_int -->
+
+>
+
+]>
+
+Vi nút ng cnh là nút gc (nút có tên là TRUONG).
+
+Chui truy vn Xpath ñc t tp hp các lp có s s trên 40, có dng nh sau
+
+         child::KHOI/child::LOP[@Si_so>40]
+Ví d 2:
+
+         Chui truy vn Xpath cho phép ñc t tp hp con các s nguyên dng trong tài liu XML biu
+din thông tin v cây các s nguyên có dng sau ( vi nút ng cnh là nút gc )
+
+         descendant::SO_NGUYEN[@Gia_tri >0]
+
+- Chui ñnh v
+Chui ñnh v
+
+Xpath cho phép ñnh v theo 2 cách
+         Cách 1 : Dùng trc ñnh v vi tên c th
+         Cách 2 : Dùng dng tc ký vi các t khóa thay th tên trc ñnh v
+
+         Cách 1 là dng c s, dng x lý trc tip ca các thành phn x lý chui Xpath (b x lý phân
+tích , b x lý ñnh v, x lý b lc). Tuy nhiên cách này không cho phép mô t mt cách ngn gn so vi
+cách 2
+
+         Cách 2 là cách rt thông dng vì cho phép mô t mt cách ngn gn, súc tích. Tuy nhiên không
+phi tt c các trc ñu có t khóa thay th nên trong mt s trng hp nht ñnh cách 1 là cách duy nht
+có th s dng
+
+Ví d 1 : Vi tài liu XML biu din thông tin các hc sinh ( DTD phía trên )
+         Thay vì s dng chui ñnh v theo cách 1
+                  child::KHOI/child::LOP[@Si_so>40]
+         Có th s dng dng tc ký trong chui ñnh v nh sau
+                  KHOI/LOP[@Si_so>40]
+         Hay
+                  /TRUONG/KHOI/LOP[@Si_so>40]
+         Các dng s dng này s cho kt qu hoàn toàn trùng khp vi kt qu ca dng phía trên
+
+Ví d 2 : Vi tài liu XML biu din thông tin v biu thc s hc
+         Thay vì s dng chui ñnh v theo cách 1
+                  descendant::SO_NGUYEN[@Gia_tri >0]
+         Có th dùng dng tc ký
+                  //SO_NGUYEN[@Gia_tri >0]
+
+(T khóa // là dng vit tt cho trc descendant:: )
+
+         Dng s dng này s cho kt qu hoàn toàn trùng khp vi kt qu ca dng phía trên
+
+ðnh v theo tên trc
+
+Cú pháp ( dng thông dng)
+         Chui ñnh vi theo tên trc có dng chung sau
+                  Ten_truc:: Ten_nut
+
+Ý ngha :
+         ðc t các tp hp con các nút có tên là Ten_nut và có v trí tng ñi so vi tp hp nút ñang xét
+
+( kt qu trung gian) theo ý ngha ca Ten_truc
+
+Tên trc  Ý ngha              Ghi chú
+self     Chính nút ñang xét  Ít s dng
+child               Con trc tip                     Rt thông dng
+parent              Cha trc tip                     Rt thông dng
+descendant          Tt c con theo mi cp (
+descendant-or-self  không bao gm nút ñang xét)      Ít s dng
+ancestor                                            Ít s dng
+ancestor-or-self    Tt c con theo mi cp ( bao       Ít s dng
+following-sibling   gm nút ñang xét)                Ít s dng
+preceding-sibling   Tt c cha theo mi cp (
+following           không bao gm nút ñang xét)
+                    Tt c cha theo mi cp ( bao
+peceding            gm nút ñang xét)
+
+                    Tt c anh em cùng cha( phía
+                    sau nút ñang xét)
+                    Tt c anh em cùng cha( phía
+                    trc nút ñang xét)
+                    Tt c anh em cùng cha ( phía
+                    sau nút ñang xét ) cùng vi các
+                    con theo mi cp
+                    Tt c anh em cùng cha ( phía
+                    trc nút ñang xét ) cùng vi
+                    các con theo mi cp
+
+Ghi chú :
+         Cho phép dùng ký t * ñ mô t mt nút bt k
+
+ðnh v theo tc ký
+
+Cú pháp ( dng thông dng)
+         Chui ñnh vi theo tên trc có dng chung sau
+                  Tu_khoa Ten_nut
+
+Ý ngha :
+         ðc t các tp hp con các nút có tên là Ten_nut và có v trí tng ñi so vi tp hp nút ñang xét
+
+( kt qu trung gian) theo ý ngha ca Ten_truc
+tng ng vi Tu_khoa
+
+Tên trc             T khóa                          Ghi chú
+self                ,                               Ít s dng
+child               /                               Rt thông dng, có th
+                                                    dùng xác ñnh nút ng
+parent              ..                              cnh chính là Document
+descendant          //
+                                                    Rt thông dng
+
+Chui lc
+Chui lc XXX[ Bieu_thuc_loc]
+
+  Cho phép ñc t ñiu kin lc trên các thuc tính ca nút XXX ñang xét
+
+Bieu_thuc_loc có cú pháp hoàn toàn tng t cú pháp ca biu thc ñiu kin trong ngôn ng lp trình
+    if ( Biu thc ñiu kin )
+      { // Các lnh
+      }
+
+vi mt s khác bit mà trong ñó quan trng nht là
+   Biu thc ñiu kin ca ngôn ng lp trình bao gm các bin
+   Biu thc ñiu kin ca XPath bao gm các thuc tính ( cú pháp @Ten_thuoc_tinh )
+
+* Minh ha trc quan XPath
+
+ðan videoClip minh ha trc quan vic s dng Xpath
+
+IV. Bài tp
+
+1. Rèn luyn k nng
+
+* ðc tp tin Xml
+
+Mc tiêu :
+
+ - To lp và s dng hàm ñc tài liu === > Tái s dng cho các ng dng khác
+ - Tìm hiu v các li có th có khi ñc
+
+Yêu cu :
+Vit chng trình nhp vào ñng dn ca mt tp tin Xml và sau ñó ñc, xut ni dung di dng chui
+ca các th bên trong tp tin Xml
+
+Ghi chú :
+ Cn th nghim vi các trng hp li khác nhau
+  - ðng dn sai
+  - Tp tin không có cu trúc theo ñnh chun XML
+
+* ðc tp tin Xml và truy vn
+
+Mc tiêu :
+- Tìm hiu và s dng mt s hàm ca DOM
+- S dng ngôn ng truy vn XPath
+Yêu cu :
+Vit chng trình nhp vào ñng dn ca mt tp tin Xml và sau ñó ln lt thc hin các công vic
+sau
+a) Xut thông tin thng kê
+
+   Tng s các th ca tp tin XML
+   Tng s thuc tính ca tp tin XML
+
+b) Nhp vào chui Ten và cho bit có bao nhiêu th trong tp tin có Ten tng ng
+* Ghi tp tin Xml
+
+Mc tiêu :
+
+ - To lp và s dng hàm ghi tài liu === > Tái s dng cho các ng dng khác
+ - Tìm hiu v các li có th có khi ghi
+ - Tìm hiu và s dng mt s hàm ca DOM
+
+Yêu cu :
+Vit chng trình nhp vào 2 ñng dn tng ng 2 tp tin Xml. ðc 2 tp tin trên vào 2 ñi tng
+XmlDocument Tai_lieu_1,Tai_lieu_2 và sau ñó to ñi tng Tai_lieu bao gm tt c các ñi tng ca
+Tai_lieu_1,Tai_lieu_2. Ghi Tai_lieu vào tp tin Kq.xml
+
+* Truy vn và Ghi tp tin Xml
+
+Mc tiêu :
+ - Tìm hiu và s dng mt s hàm ca DOM
+ - S dng Xpath
+
+Yêu cu :
+Vit chng trình nhp vào ñng dn tng ng tp tin Xml và sau ñó to tp tin ( ghi ) có tên
+Nut_la.xml bao gm tt c các th không cha th con ca tp tin ñang xét
+
+* Th hin cây t chc trng
+
+Mc tiêu :
+  Rèn luyn k nng trình bày ni dung tài liu Xml vi Windows Form
+
+Yêu cu :
+  To tp tin Xml biu din thông tin v t chc ca mt trng ( thông tin v trng, các khi, các lp ,
+
+các hc sinh )
+   Vit chng trình ñc và xut các thông tin trên di dng cây
+
+* Th hin cây các s nguyên
+
+Mc tiêu :
+  Rèn luyn k nng trình bày ni dung tài liu Xml vi Windows Form
+
+Yêu cu :
+  To tp tin Xml biu din thông tin v cây các s nguyên
+   Vit chng trình ñc và xut các thông tin trên di dng cây
+
+2. Xây dng ng dng
+
+* Tính tin thuê phòng
+
+H thng thc t
+Khách sng X có ña ch 123 ABC và ñin thoi 333111 có bng ñn giá thuê phòng nh sau
+Loi phòng ðn giá/Ngày
+
+Loi A      250.000
+
+Loi B      220.000
+
+Loi C 180.000
+
+ðc bit 340.000
+
+Ghi chú :
+
+Nu khách thuê quá 5 ngày ñc gim 10%
+
+Yêu cu
+Thit k và lp trình ng dng tính tin thuê phòng vi các yêu cu chc nng nh sau
+1. Cp nht thông tin v khách sn
+2. B sung loi phòng mi
+3. Cp nht thông tin v loi phòng
+4. Thanh lý loi phòng
+5. Tính tin thuê phòng
+
+* ði ngoi t
+
+H thng thc t
+Ca hàng ñi tin X có ña ch 124 ABC và ñin thoi 333112 có bng t giá nh sau
+
+    Ngoi t T giá
+     ....
+     ....
+
+Yêu cu
+Thit k và lp trình ng dng ñi ngoi t vi các yêu cu chc nng nh sau
+1. Cp nht thông tin v ca hàng ñi tin
+2. B sung ngoi t mi
+3. Câp nht t giá ca ngoi t
+4. Thanh lý ngoi t
+5. Tính tin khi ñi ngoi t
+
+* Trc nghim
+
+Yêu cu
+Thit k và lp trình ng dng trc nghim vi các yêu cu sau
+1. Xem ñ bài
+2. Biên son câu hi mi
+3. Cp nht câu hi ñã son
+4. Xóa câu hi ñã son
+5. T rèn luyn vi các câu hi ñã son
+
+Ghi chú :
+ - Câu hi trc nghim ch bao gm vn bn, có nhiu chn la khác nhau và ch có duy nht
+
+mt ñáp án ñúng
+ - Vi chc nng t rèn luyn, ng dng phát sinh ngu nhiên 1 câu hi
+
+* Xp hng bóng ñá
+Yêu cu :Thit k và lp trình ng dng xp hng bóng ñá ca gii vô ñch bóng ñá VN vi các yêu cu
+sau
+1. Ghi nhn kt qu các trn ñu
+2. Lp bng xp hng
+
+Ghi chú :
+ðây là bài tp dành cho các sinh viên t xp mình vào loi khá/gii
+Chng 4 : Bin ñi tài liu XML vi XSLT
+
+I. M ñu v XSLT
+
+Chng trình XSLT :
+Khái nim :
+
+- Mt loi tài liu XML ñc bit bao gm các th x lý cho phép bin ñi mt tài liu XML thành mt tài
+liu vn bn bt ký
+- Mt loi chng trình thông dch ñc bit vi
+
+   + D liu ngun : Tài liu XML
+   + Kt xut : Tài liu dng vn bn
+
+Tài liu XML ---- > Chng trình XSLT ---- > Tài liu vn bn
+
+Các ng dng chính :
+
+XSLT có 2 ng dng chính hin nay
+ 1. Thc hin bin ñi t tp tin XMl vào trang Web vi ngôn ng HTML
+ 2. Thc hin bin ñi t tp tin XML vào tp tin XML khác
+
+Xml --- > Html
+  Chp phép th hin ni dung tp tin Xml trên trang Web
+
+Ví d :
+   Tp tin Xml Don_thuc.xml
+   <DON_THUC He_so="4" So_mu="6" />
+
+thông qua x lý ca chng trình Xuat_don_thuc.Xslt s ñc th hin trên trang Web
+   4x6
+
+Xml -- > Xml
+  Cho phép to tp tin Xml mi t tp tin Xml hin có ñ có th trích rút thông tin, tái cu trúc các th,
+
+v.v...
+Ví d :
+
+     Tp tin Xml Don_thuc.xml
+      <DON_THUC He_so="4" So_mu="6" />
+thông qua x lý ca mt chng trình Xslt s to ra tp tin Don_thuc_1.xml nh sau
+     <DON_THUC>
+
+           <He_so> 4 </He_so>
+           <So_mu> 6 </So_mu>
+    </DON_THUC>
+
+1. Cu trúc chng trình XSLT
+
+Cu trúc chng trình XSLT
+Cu trúc chng trình XSLT ñn giãn
+<?xml version="1.0" encoding="UTF-8" ?>
+<xsl:stylesheet version="1.0" xmlns:xsl=http://www.w3.org/1999/XSL/Transform>
+   <xsl:template match="/" >
+         Các lnh ( th ) x lý cho phép trích rút thông tin t Tp tin Xml ngun và kt xut vào tp tin
+
+kt qu
+   </xsl:template>
+
+</xsl:stylesheet>
+
+Ví d 1 :
+
+Chng trình sau cho phép bin ñi tp tin Nguoi_dung.xml
+<NGUOI_DUNG Ho_ten="Trn vn Long" />
+ñ to tp tin vn bn vi ni dung
+Xin chào Trn vn Long. ðây là chng trình XSLT ñu tiên ca tôi
+<?xml version="1.0" encoding="UTF-8" ?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+<xsl:output method="text"/>
+
+  <xsl:template match="/" >
+   Xin chào <xsl:value-of select="/NGUOI_DUNG/@Ho_ten"/>
+   .ðây là chng trình XSLT ñu tiên ca tôi
+  </xsl:template>
+
+</xsl:stylesheet>
+Ví d 2 : Chng trình sau cho phép bin ñi tp tin xml
+<GOC>
+
+   <SO Gia_tri="5" />
+   <SO Gia_tri="7" />
+</GOC>
+ñ to tp tin vn bn vi ni dung
+5+7 =12
+<?xmlversion="1.0"encoding="UTF-8" ?>
+<xsl:stylesheetversion="1.0"xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+<xsl:outputmethod ="text"/>
+<xsl:template match="/" >
+   <xsl:value-of select="/GOC/SO[1]/@Gia_tri"/> +
+   <xsl:value-of select="/GOC/SO[2]/@Gia_tri"/> =
+   <xsl:value-of select="/GOC/SO[1]/@Gia_tri + /GOC/SO[2]/@Gia_tri" />
+</xsl:template>
+</xsl:stylesheet>
+
+2. Cho thc hin chng trình XSLT
+
+Cho thc hin chng trình XSLT
+
+Quá trình thc hin
+ Bao gm 3 bc
+ Bc 1 : Chun b d liu ngun là tp tin XML
+ Bc 2 : Son tho chng trình XSLT
+ Bc 3 : Cho thc hin chng trình
+
+Bc 1 : D liu ngun có th ñc chun b thông qua mt trong các cách sau
+ - Cách 1 : S dng trình son tho vn bn bt k ( vì tài liu XML ch là mt vn bn)
+ - Cách 2 : S dng trình son tho XML Editor
+
+Bc 2 : Chng trình XSLT có th ñc chun b thông qua mt trong các cách sau
+ - Cách 1 : S dng trình son tho vn bn bt k ( vì tài liu XML ch là mt vn bn)
+ - Cách 2 : S dng trình son tho XML Editor
+ - Cách 3 : S dng trình son tho chng trình XSLT ( XSLT Editor)
+
+Bc 3 :
+ Tùy theo mc tiêu ca vic thc hin có th tin hành mt trong 3 cách sau
+Cách 1 : S dng môi trng lp trình
+  Cho thc hin trc tip bên trong môi trng lp trình
+  Cách này thích hp cho vic hc tp và th nghim chng trình XSLT
+Cách 2 : S dng trình duyt Web
+  Cho thc hin trc tip vi s h tr ca trình duyt Web
+  Cách này cho phép ng dng trc tip XSLT trong vic th hin hto6ng tin trên Web
+
+Cách 3 : T vit chng trình
+  Cho thc hin thông qu vic vit mt ng dng trong ngôn ng lp trình khác ( ví d C#). ng dng
+
+này s
+  - Np/ðc chng trình XSLT vào b nh
+  - Chun b d liu ngun ( nu cn thit )
+  - Cho thc hin
+  - X lý kt xut ñc to ra ( nu cn thit )
+
+Cách này thích hp khi cn "nhúng" chng trình XSLT vào mt ng dng ñ có th thc hin nhanh, d
+bo trì, chun mt s x lý bin ñi nào ñó liên quan tài liu XML
+
+* S dng môi trng lp trình
+
+Vi môi trng lp trình Visual Studio.NET
+Bc 1 : To tp tin Xml ngun
+
+  Chn Project - Add New Item vi loi tp tin là Xml
+=== > Ca s cho phép son tho tp tin Xml
+
+Bc 2 : To chng trính XSLT
+ Chn Project - Add New Item vi loi tp tin Xslt
+=== > Ca s cho phép son tho chng trình XSLT
+
+Bc 3 : Cho thc hin
+ 3.1 Bc 3.1 :
+      Chn ca s Properties ñ xác ñnh tp tin Xml ngun và tp tin kt xut
+ 3.2 Bc 3.2 :
+      Quay v ca s son tho chng trình XSLT ( Click và ca s ) và sau ñó chn chc nng Xml --->
+Debug XSLT
+
+Lu ý :
+ Bc 3.1 Ch cn thc hin mt ln nu không thay ñi tp tin ngun
+ Có th ñánh du ñim ngt bên trong chng trình XSLT tng t khi Debug ng dng vi ngôn ng
+lp trình khác
+* S dng trình duyt Web
+
+Bc 1 : To tp tin Xml ngun
+vi ch th yêu cu thc hin chng trình XSL
+<?xml-stylesheet type="text/xsl" href=Chui ñng dn ñn tp tin chng trình XSLT ?>
+
+Ví d :
+<?xmlversion="1.0"encoding="utf-8" ?>
+<?xml-stylesheettype="text/xsl" href="Xuat_loi_chao.xslt" ?>
+<NGUOI_DUNGHo_ten="Trn vn Long" />
+
+Bc 2 : To chng trính XSLT
+ Chn Project - Add New Item vi loi tp tin Xslt
+=== > Ca s cho phép son tho chng trình XSLT
+
+Bc 3 : Cho thc hin
+   M trình duyt Web và sau ñó chn URL là ñng dn ñn tp tin Xml
+
+* T vit chng trình
+
+Bc 1 : To tp tin Xml ngun Bc 2 : To chng trính XSLT
+ Chn Project - Add New Item vi loi tp tin Xslt
+
+=== > Ca s cho phép son tho chng trình XSLT
+
+Bc 3 : Cho thc hin
+   ....
+   Khai báo ñi tng Bo_thuc_hien
+   ðc tp tin chng trình XSL vào Bo_thuc_hien
+   Yêu cu Bo_thuc_hien thc hin chng trình XSLT vi d liu ngun và kt xut
+   ....
+
+Ví d : vi Visual Studio.NET 2005 VB.NET
+ðon chng trình sau s cho thc hin chng trình Xuat_loi_chao.Xslt
+- D liu ngun là tp tin Nguoi_dung.xml
+- Kt xut là tp tin vn bn Loi_chao.txt
+( Tt c các tp tin ñu ñt trong th mc ca Project )
+
+Imports System.Xml
+Imports System.Xml.Xsl
+Module Thuc_hien_XSLT
+
+   Public Sub Main()
+      Dim Duong_dan_Xml As String = "..\..\Nguoi_dung.xml"
+      Dim Duong_dan_Xslt As String = "..\..\Xuat_loi_chao.xslt"
+      Dim Duong_dan_Kq As String = "..\..\Loi_chao.txt"
+
+      Dim Thuc_hien As New XslCompiledTransform(True)
+      Thuc_hien.Load(Duong_dan_Xslt)
+      Thuc_hien.Transform(Duong_dan_Xml, Duong_dan_Kq)
+
+   End Sub
+End Module
+
+3. Các ví d minh ha
+
+Các ví d minh ha
+Mc tiêu :
+Minh ha trc quan mt s chng trình XSLT.
+Các chng trình này s ñc din gii chi tit v sau trong các mc khác
+=== > Cha yêu cu hiu ý ngha các lnh
+=== > S dng ñ rèn luyn cách cho thc hin chng trình XSLT
+
+* Xut cây trng - khi - lp
+
+Vi tp tin Truong.xml có ni dung nh sau
+<?xmlversion="1.0"encoding="utf-8" ?>
+
+<TRUONGTen="Trng cp 3 XXX">
+<KHOITen="Khi 10" >
+
+   <LOPTen="Lp 10A" />
+   <LOPTen="Lp 10B" />
+   <LOPTen="Lp 10C" />
+   <LOPTen="Lp 10D" />
+</KHOI>
+<KHOITen="Khi 11" >
+   <LOPTen="Lp 11A" />
+   <LOPTen="Lp 11B" />
+   <LOPTen="Lp 11C" />
+</KHOI>
+<KHOITen="Khi 12" >
+   <LOPTen="Lp 12A" />
+   <LOPTen="Lp 12B" />
+   <LOPTen="Lp 12C" />
+</KHOI>
+</TRUONG>
+
+  Chng trình Xuat_truong.xslt sau s kt xut ( dng Html ) các thông tin v trng ( bao gm thông tin
+khi, lp )
+<?xmlversion="1.0"encoding="UTF-8" ?>
+<xsl:stylesheetversion="1.0"xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+<xsl:outputmethod ="html" />
+
+<xsl:template match="/" >
+   <xsl:apply-templates select="TRUONG" />
+
+</xsl:template>
+
+<xsl:template match="TRUONG">
+   <xsl:value-of select="@Ten"/>
+   <br />
+   Danh sách các khi lp <br />
+   <xsl:apply-templates select="KHOI" />
+</xsl:template>
+<xsl:template match="KHOI">
+   <xsl:value-of select="@Ten"/>
+   <br />
+   <xsl:apply-templates select="LOP" />
+</xsl:template>
+  <xsl:template match="LOP">
+   <xsl:value-of select="@Ten"/>
+   <br />
+</xsl:template>
+
+</xsl:stylesheet>
+
+Ghi chú :
+
+Thuc tính select trong th xsl:apply-templates có th ñc b qua và khi ñó s ñc hiu là select="*"
+( cho lng giá là các nút con ca nút ng cnh )
+=== > Mt trong các cách ñn giãn t chc chng trình Xslt là t chc chng trình theo các loi th
+có trong tp tin Xml và gi thc hin (so khp ) không cn tham s
+
+  Gi thc hin : <xsl:apply-templates />
+  Khai báo hàm/mu so khp :
+
+     <xsl:template match="tên loi th" >
+        Các th x lý
+
+     </xsl:template>
+<xsl:stylesheetversion="1.0"xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+<xsl:outputmethod ="html" />
+
+<xsl:templatematch="/" >
+   <xsl:apply-templates />
+
+</xsl:template>
+
+<xsl:templatematch="TRUONG">
+   <xsl:value-ofselect="@Ten"/>
+   <br />
+   Danh sách các khi lp <br />
+   <xsl:apply-templates />
+
+</xsl:template>
+<xsl:templatematch="KHOI">
+
+   <xsl:value-ofselect="@Ten"/>
+   <br />
+   <xsl:apply-templates />
+</xsl:template>
+
+<xsl:templatematch="LOP">
+   <xsl:value-ofselect="@Ten"/>
+   <br />
+</xsl:template>
+
+</xsl:stylesheet>
+
+* Xut danh sách chn
+
+Chng trình Xslt sau s xut danh sách chn các ñn v t tp tin Cong_ty.xml
+<?xmlversion="1.0"encoding="UTF-8" ?>
+<xsl:stylesheetversion="1.0"xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+<xsl:outputmethod ="html" />
+<xsl:templatematch="/" >
+
+   <html>
+    <body>
+      <xsl:apply-templates />
+    </body>
+   </html>
+</xsl:template>
+<xsl:templatematch="CONG_TY" >
+   Danh sách ñn v :
+   <select>
+    <xsl:apply-templates />
+   </select>
+</xsl:template>
+<xsl:templatematch="DON_VI" >
+   <option>
+    <xsl:value-ofselect ="@Ten"/>
+   </option>
+</xsl:template>
+</xsl:stylesheet>
+
+* Sp xp kt qu thi ñu Olympic
+
+Vi tp tin Xml Ket_qua_Olympic.xml
+<?xmlversion="1.0"encoding="utf-8" ?>
+<KET_QUA>
+<QUOC_GIATen="AAA"So_vang="10"So_bac="7"So_dong="2" />
+<QUOC_GIATen="XXX"So_vang="6"So_bac="0"So_dong="12" />
+<QUOC_GIATen="BBB"So_vang="10"So_bac="8"So_dong="13" />
+<QUOC_GIATen="DDD"So_vang="4"So_bac="17"So_dong="0" />
+<QUOC_GIATen="MMM"So_vang="6"So_bac="1"So_dong="0" />
+<QUOC_GIATen="KKK"So_vang="6"So_bac="0"So_dong="2" />
+<QUOC_GIATen="LLL"So_vang="10"So_bac="4"So_dong="23" />
+<QUOC_GIATen="PPP"So_vang="3"So_bac="27"So_dong="100" />
+</KET_QUA>
+
+ðon chng trình XSL sau sp xp các quc gia gim dn theo th t u tiên
+- u tiên 1 : S huy chng vàng
+- u tiên 2 : S huy chng bc
+- u tiên 3 : S huy chng ñng
+
+<?xmlversion="1.0"encoding="UTF-8" ?>
+<xsl:stylesheetversion="1.0"xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+<xsl:outputmethod ="xml"indent="yes" />
+<xsl:templatematch="/" >
+
+   <xsl:apply-templates />
+</xsl:template>
+<xsl:templatematch="KET_QUA" >
+
+   <xsl:copy >
+    <xsl:apply-templates select ="QUOC_GIA">
+      <xsl:sort order="descending"data-type="number"select="@So_vang" />
+      <xsl:sort order="descending"data-type="number"select="@So_bac" />
+      <xsl:sort order="descending"data-type="number"select="@So_dong" />
+
+    </xsl:apply-templates>
+   </xsl:copy>
+</xsl:template>
+<xsl:templatematch="QUOC_GIA" >
+   <!--<xsl:copy-of select="."/>-->
+   <xsl:copy >
+    <xsl:copy-ofselect ="@*"/>
+   </xsl:copy>
+
+</xsl:template>
+
+</xsl:stylesheet>
+
+II. Các thao tác c bn
+
+Các thao tác c bn
+Mc tiêu :
+Trình bày các k thut x lý c bn khi xây dng chng trình XSLT
+
+Ni dung :
+1. Trích rút thông tin và kt xut vi th x lý xsl:value-of , xsl:variable
+2. X lý r nhánh vi xsl:if , xsl:choose
+3. X lý lp vi xsl:for-each. X lý so khp vi xsl:apply-templates , xsl:template
+
+1. Trích rút và kt xut thông tin
+
+Vn ñ :
+   Cn trích mt s thông tin trong tp tin Xml ngun và ña vào tp tin kt xut
+
+Hng gii quyt :
+
+Cách 1 : Trích rút thông tin t tp tin Xml và sau ñó kt xut trc tip vi th x lý
+xsl:value -of
+Cách 2 : Trích rút thông tin vào bin vi th x lý xsl:variable và sau ñó s dng bin này trong th x lý
+xsl:value-of
+
+Th xsl:value-of
+
+ Ý ngha :
+    Cho phép trích rút thông tin t tp tin Xml hay t giá tr ca bin và sau ñó ña vào tp tin kt qu
+
+ Cú pháp :
+   Nu trích rút thông tin t tp tin Xml ngun
+   <xsl:value-of select="Biu thc Xpath" />
+   Nu trích rút thông tin t bin
+   <xsl:value-of select="$Ten_bien" />
+
+Th xsl:variable
+
+ Ý ngha :
+    Cho phép trích rút thông tin t tp tin Xml và ña vào mt bin ( ñúng ra là hng ví ni dung bin
+
+này không th thay ñi ñc )
+ Cú pháp :
+   <xsl:variable name="Ten_bien" select="Biu thc Xpath" />
+
+Ví d : Chng trình tính tng 2 s nguyên có th thc hin theo 2 cách
+
+Cách 1 : Trích rút thông tin trc tip
+<?xmlversion="1.0"encoding="UTF-8" ?>
+<xsl:stylesheetversion="1.0"xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+<xsl:outputmethod ="text"/>
+<xsl:template match="/" >
+
+   <xsl:value-of select="/GOC/SO[1]/@Gia_tri"/> +
+   <xsl:value-of select="/GOC/SO[2]/@Gia_tri"/> =
+   <xsl:value-of select="/GOC/SO[1]/@Gia_tri + /GOC/SO[2]/@Gia_tri" />
+</xsl:template>
+</xsl:template>
+</xsl:stylesheet>
+Cách 2 : Thông qua các bin
+<?xmlversion="1.0"encoding="UTF-8" ?>
+<xsl:stylesheetversion="1.0"xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+<xsl:outputmethod ="text"/>
+
+<xsl:templatematch="/" >
+   <xsl:variablename="So_1"select="/GOC/SO[1]/@Gia_tri" />
+   <xsl:variablename="So_2"select="/GOC/SO[2]/@Gia_tri" />
+
+   <xsl:value-ofselect="$So_1" /> +
+   <xsl:value-ofselect="$So_2" /> =
+   <xsl:value-ofselect="$So_1 + $So_2"/>
+
+</xsl:template>
+</xsl:stylesheet>
+Lu ý :
+
+ - Ch s các th ca tp tin Xml bt ñu t 1
+
+ - Biu thc bên trong thuc tính select có th
+   + Mt biu thc Xpath duy nht
+   + Mt bin duy nht
+   + Biu thc s hc vi thành phn là biu thc Xpath hay bin
+
+ðiu này cho phép thc hin mt s x lý trên thông tin ngun trc khi kt xut, tuy nhiên các x lý này
+khá gii hn ví Xslt ñc thit k và s dng vào mc tiu chính là bin ñi
+
+2. R nhánh
+
+Vn ñ :
+   Cn rè nhánh x lý kt xut tùy vào ñiu kin ca tp tin Xml ngun
+
+Hng gii quyt :
+
+Cách 1 : S dng th x lý xsl:if . Cách này cho phép ch kt xut trong trng hp mt ñiu kin
+nào ñó ñc tha ( và nu không tha thì không kt xut gì c )
+Cách 2 : S dng th x lý xsl:choose . Cách này cho phép kt xut tùy theo nhiu ñiu kin vi các
+trng hp khác nhau
+
+Th xsl:if
+
+ Ý ngha :
+     Cho phép ch thc hin mt s th x lý khi ñiu kin ñc tha
+
+ Cú pháp :
+   <xsl:if test="Biu thc logic " >
+      Các th x lý
+   </xsl:if>
+
+Ghi chú : Biu thc logic bao gm các biu thc tính toán ( trên chui Xpath hay giá tr bin ) cùng vi
+các phép toán quan h >, >= , <,<= , = , != và các phép toán logic not , and , or
+
+Th xsl:choose
+
+ Ý ngha :
+     Tng t nh th xsl:if nhng cho phép s dng nhiu ñiu kin khác nhau
+
+ Cú pháp :
+    <xsl:choose>
+      <xsl:when test="Biu thc logic 1 " >
+          Các th x lý khi biu thc logic 1 tha
+      </xsl:when>
+      <xsl:when test="Biu thc logic 2 " >
+          Các th x lý khi biu thc logic 2 tha
+      </xsl:when>
+      <xsl:otherwise >
+          Các th x lý khi tt c các biu thc logic trên ñu không tha
+
+      </xsl:when>
+    </xsl:choose>
+
+Ghi chú :
+ Th x lý trên có tác dng tng t cu trúc
+  if ( Diu kin 1 )
+    { ....
+    }
+  else if ( ðiu kin 2 )
+   { ... }
+   .....
+   else
+    { ....
+    }
+
+Ví d :
+ Chng trình xác ñnh s nguyên ln nht có th thc hin theo 2 cách
+Cách 1 : S dng xsl:if
+<?xmlversion="1.0"encoding="UTF-8" ?>
+<xsl:stylesheetversion="1.0"xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+<xsl:outputmethod ="text" />
+<xsl:template match="/" >
+
+   <xsl:variable name="So_1" select="/GOC/SO[1]/@Gia_tri" />
+   <xsl:variable name="So_2" select="/GOC/SO[2]/@Gia_tri" />
+   S ln nht trong 2 s
+   <xsl:value-of select="$So_1"/> và
+   <xsl:value-of select="$So_2"/> là
+   <xsl:if test="$So_1> $So_2" >
+
+     <xsl:value-of select ="$So_1"/>
+   </xsl:if>
+   <xsl:if test="$So_1 &lt;=$So_2" >
+
+      <xsl:value-of select ="$So_2"/>
+   </xsl:if>
+
+</xsl:stylesheet>
+
+Cách 2 : S dng xsl:choose
+
+<?xmlversion="1.0"encoding="UTF-8" ?>
+<xsl:stylesheetversion="1.0"xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+<xsl:outputmethod ="text" />
+
+<xsl:templatematch="/" >
+   <xsl:variablename="So_1"select="/GOC/SO[1]/@Gia_tri" />
+   <xsl:variablename="So_2"select="/GOC/SO[2]/@Gia_tri" />
+   S ln nht trong 2 s
+   <xsl:value-of select="$So_1"/> và
+   <xsl:value-of select="$So_2"/> là
+   <xsl:choose>
+    <xsl:whentest="$So_1 > $So_2">
+
+      <xsl:value-ofselect ="$So_1"/>
+    </xsl:when>
+    <xsl:otherwise>
+      <xsl:value-ofselect ="$So_2"/>
+    </xsl:otherwise>
+   </xsl:choose>
+
+</xsl:template>
+</xsl:stylesheet>
+
+3. Vòng lp
+
+Vn ñ :
+   Cn lp li các x lý kt xut trên mt tp hp các nút ca tãi liu Xml ngun
+
+Hng gii quyt :
+
+S dng th xsl:for-each vi biu thc Xpath tng ng tp hp nút cn lp
+
+Th xsl:for-each
+
+ Ý ngha :
+     Cho phép lp li vic thc hin các th x lý trên tp hp các nút là kt qu ca mt chui truy vn
+
+Xpath
+ Cú pháp :
+   <xsl:for-each select="Biu thc Xpath " >
+      Các th x lý
+   </xsl:for-each>
+
+Ghi chú : Các th x lý bên trong vòng lp có th s dng biu thc Xpath theo cách ñnh v tng ñi t
+nút ng cnh ( nút hin hành ) thay cho s dng ñnh v tuyt ñi
+
+Ví d :
+   Vi tp tin ngun Cong_ty.xml :
+
+<?xml version="1.0" encoding="utf-8" ?>
+
+<CONG_TY Ten="Công ty X">
+<DON_VI Ten="ðn v A" />
+<DON_VI Ten="ðn v B" />
+<DON_VI Ten="ðn v C" />
+<DON_VI Ten="ðn v D" />
+</CONG_TY>
+
+Chng trình Xuat_cong_ty.xslt sau s kt xut thông tin v công ty cùng vi các ñn v ( theo dng kt
+xut Html )
+Công ty X
+Danh sách các ñn v
+ðn v A
+ðn v B
+ðn v C
+ðn v D
+<?xmlversion="1.0"encoding="UTF-8" ?>
+<xsl:stylesheetversion="1.0"xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+<xsl:outputmethod ="html" />
+<xsl:template match="/" >
+
+   <xsl:value-of select="/CONG_TY/@Ten"/>
+   <br/>
+   Danh sách các ñn v <br />
+   <xsl:for-each select="/CONG_TY/DON_VI" >
+    <xsl:value-of select="@Ten"/>
+    <br />
+   </xsl:for-each>
+</xsl:template>
+
+</xsl:stylesheet>
+
+4. Hàm
+
+Vn ñ :
+   Vi tp tin Xml có cu trúc phc tp hay x lý kt xut phc tp. Vic t chc chng trình Xslt ch
+
+vi mt th xsl:template duy nht ( tng t hàm Main duy nht trong C#)
+=== > Chng trình khó vit
+=== > Chng trình khó ñc
+====> Chng trình khó bo trì
+====> Các ñon lnh không tái s dng ñc
+
+Hng gii quyt :
+
+ T chc chng trình thành các phn nh vi th x lý xsl:template ( tng t các hàm t ñnh ngha.
+Mi phn nh th có tên gi là tp mu và ñóng vai trò tng t nh hàm trong ngôn ng lp trình khác
+
+Th xsl:template
+
+ Ý ngha :
+     Cho phép t chc chng trình Xslt vi các thành phn nh
+
+== > D vit
+==> D ñc
+== > D bo trì
+===> Tái s dng
+
+ Cú pháp khai báo
+
+   <xsl:template match="Biu thc Xpath">
+      Các th x lý
+   </xsl:template>
+  Cú pháp "gi thc hin"
+
+    <xsl:apply-templates select="Biu thc Xpath" />
+
+  C ch "gi thc hin" ( c ch so khp )
+Quá trình "gi thc hin" ( so khp ) ca th x lý xsl:apply-templates nh sau
+Bc 1 : Lng giá biu thc Xpath ca th x lý xsl:apply-templates
+Bc 2 : Tìm khai báo xsl:template có thuc tính match so khp ñúng
+Bc 3 : "Gi thc hin " nhiu ln các th x lý bên trong, mi ln vi mt nút ng cnh thuc danh
+sách c lng ca bc 1
+Ví d 1 : Chng trình xut thông tin v công ty có th vit li nh sau
+<?xmlversion="1.0"encoding="UTF-8" ?>
+<xsl:stylesheetversion="1.0"xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+<xsl:outputmethod ="html" />
+
+<xsl:templatematch="/" >
+   <xsl:value-ofselect="/CONG_TY/@Ten"/>
+   <br/>
+   Danh sách các ñn v <br />
+   <xsl:apply-templatesselect="/CONG_TY/DON_VI" />
+
+</xsl:template>
+
+<xsl:templatematch="DON_VI" >
+   <xsl:value-ofselect="@Ten"/>
+   <br />
+
+</xsl:template>
+</xsl:stylesheet>
+
+Ví d 2 :
+  Vi tp tin Truong.xml có ni dung nh sau
+
+<?xmlversion="1.0"encoding="utf-8" ?>
+
+<TRUONGTen="Trng cp 3 XXX">
+<KHOITen="Khi 10" >
+
+   <LOPTen="Lp 10A" />
+   <LOPTen="Lp 10B" />
+   <LOPTen="Lp 10C" />
+   <LOPTen="Lp 10D" />
+</KHOI>
+<KHOITen="Khi 11" >
+   <LOPTen="Lp 11A" />
+   <LOPTen="Lp 11B" />
+   <LOPTen="Lp 11C" />
+</KHOI>
+<KHOITen="Khi 12" >
+   <LOPTen="Lp 12A" />
+   <LOPTen="Lp 12B" />
+   <LOPTen="Lp 12C" />
+</KHOI>
+</TRUONG>
+
+  Chng trình Xuat_truong.xslt sau s kt xut ( dng Html ) các thông tin v trng ( bao gm thông tin
+khi, lp )
+<?xmlversion="1.0"encoding="UTF-8" ?>
+<xsl:stylesheetversion="1.0"xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+<xsl:outputmethod ="html" />
+
+<xsl:template match="/" >
+   <xsl:apply-templates select="TRUONG" />
+
+</xsl:template>
+
+<xsl:template match="TRUONG">
+   <xsl:value-of select="@Ten"/>
+   <br />
+   Danh sách các khi lp <br />
+   <xsl:apply-templates select="KHOI" />
+
+</xsl:template>
+<xsl:template match="KHOI">
+
+   <xsl:value-of select="@Ten"/>
+   <br />
+   <xsl:apply-templates select="LOP" />
+</xsl:template>
+  <xsl:template match="LOP">
+   <xsl:value-of select="@Ten"/>
+   <br />
+</xsl:template>
+
+</xsl:stylesheet>
+
+Ghi chú :
+
+Thuc tính select trong th xsl:apply-templates có th ñc b qua và khi ñó s ñc hiu là select="*"
+( cho lng giá là các nút con ca nút ng cnh )
+=== > Mt trong các cách ñn giãn t chc chng trình Xslt là t chc chng trình theo các loi th
+có trong tp tin Xml và gi thc hin (so khp ) không cn tham s
+
+  Gi thc hin : <xsl:apply-templates />
+  Khai báo hàm/mu so khp :
+
+     <xsl:template match="tên loi th" >
+        Các th x lý
+
+     </xsl:template>
+<xsl:stylesheetversion="1.0"xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+<xsl:outputmethod ="html" />
+
+<xsl:templatematch="/" >
+   <xsl:apply-templates />
+
+</xsl:template>
+<xsl:templatematch="TRUONG">
+   <xsl:value-ofselect="@Ten"/>
+   <br />
+   Danh sách các khi lp <br />
+   <xsl:apply-templates />
+
+</xsl:template>
+<xsl:templatematch="KHOI">
+
+   <xsl:value-ofselect="@Ten"/>
+   <br />
+   <xsl:apply-templates />
+</xsl:template>
+
+<xsl:templatematch="LOP">
+   <xsl:value-ofselect="@Ten"/>
+   <br />
+
+</xsl:template>
+
+</xsl:stylesheet>
+
+III. Mt s k thut x lý
+
+Mt s k thut x lý
+Mc tiêu :
+Trình bày 2 k thut c bn tng ng 2 ng dng chính ca XML
+- Bin ñi XML ---- > HTML
+- Bin ñi XML ---- > XML
+
+1. XML -- > HTML
+
+Mc tiêu :
+Trình bày mt s k thut c bn cho phép th hin ni dung tp tin Xml trên trang Web
+Ví d :
+vi tp tin Xml Don_thuc.xml
+
+  <DON_THUC He_so="4" So_mu="6" />
+chng trình Xslt sau s cho phép th hin ñn thc di dng trình bày trên Web
+
+  4x6
+
+Chng trình Xuat_don_thuc.xslt
+<?xmlversion="1.0"encoding="UTF-8" ?>
+<xsl:stylesheetversion="1.0"xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+<xsl:outputmethod ="html" />
+<xsl:templatematch="/" >
+
+   <html>
+    <body>
+      <xsl:apply-templates />
+    </body>
+   </html>
+</xsl:template>
+<xsl:templatematch="DON_THUC" >
+
+   P(x)=
+   <xsl:value-ofselect ="@He_so" /> x
+   <sup>
+    <xsl:value-ofselect ="@So_mu"/>
+   </sup>
+</xsl:template>
+</xsl:stylesheet>
+
+* XML -- > Th select
+
+Vn ñ :
+
+Cn xut danh sách chn trên trang Web t mt danh sách các nút ca tp tin Xml trong mt ng dng
+Web
+Ví d :
+
+  Xut danh sách các mt hàng
+  Xut danh sách các ñn v
+  Xut danh sách các khi
+ ....
+Hng gii quyt :
+  S dng th select , option ca ngôn ng Html
+  ....
+  <select>
+
+    <xsl:apply-templates select="Biu thc Xpath tng ng danh sách" />
+  </select>
+   ....
+
+   <xsl:template match="Biu thc Xpath tng ng mt phn t trong danh sách" >
+     <option>
+        Th x lý kt xut giá tr
+      </option>
+
+   </xsl:template>
+
+Ví d :
+ Chng trình Xslt sau s xut danh sách chn các ñn v t tp tin Cong_ty.xml
+
+<?xmlversion="1.0"encoding="UTF-8" ?>
+<xsl:stylesheetversion="1.0"xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+<xsl:outputmethod ="html" />
+<xsl:templatematch="/" >
+
+   <html>
+    <body>
+      <xsl:apply-templates />
+    </body>
+   </html>
+</xsl:template>
+<xsl:templatematch="CONG_TY" >
+   Danh sách ñn v :
+   <select>
+    <xsl:apply-templates />
+   </select>
+</xsl:template>
+<xsl:templatematch="DON_VI" >
+   <option>
+    <xsl:value-ofselect ="@Ten"/>
+   </option>
+</xsl:template>
+</xsl:stylesheet>
+
+* XML --- > th ul,ol
+
+Vn ñ :
+
+Cn xut danh sách trình bày ni dung và các mc trên trên trang Web t mt nút vi nhiu nút con ca
+tp tin Xml trong mt ng dng Web theo dng
+Ni dung 1
+
+  Mc con 11
+  Mc con 12
+ ....
+
+Ví d :
+  Xut ni dung câu hi trc nghim
+  Xut t chc trng -khi - lp theo dng cây
+    ....
+
+Hng gii quyt :
+  S dng th ul kt hp li vi các mc không có th t
+  Hay s dng th ol kt hp li vi các mc có th t
+  ....
+  <ul>
+    <xsl:apply-templates select="Biu thc Xpath tng ng danh sách" />
+  </ul>
+   ....
+
+hay
+  ....
+  <ol>
+    <xsl:apply-templates select="Biu thc Xpath tng ng danh sách" />
+  </ol>
+   ....
+
+và
+   <xsl:template match="Biu thc Xpath tng ng mt phn t trong danh sách" >
+     <li>
+        Th x lý kt xut giá tr
+      </li>
+   </xsl:template>
+
+Ví d 1:
+   Gi s ñã có tp tin Cau_hoi.xml vi ni dung nh sau
+
+<?xmlversion="1.0"encoding="utf-8" ?>
+<CAU_HOINoi_dung="Nc Vit Nam hình ch gì ?">
+<CHON_LUANoi_dung="Ch M" />
+<CHON_LUANoi_dung="Ch S" />
+<CHON_LUANoi_dung="Ch K" />
+<CHON_LUANoi_dung="Ch R" />
+</CAU_HOI>
+
+Chng trình Xslt sau s trình bày câu hi trên Web
+Câu hi trc nghim
+Nc Vit Nam hình ch gì ?
+Ch M
+Ch S
+Ch K
+Ch R
+<?xmlversion="1.0"encoding="UTF-8" ?>
+<xsl:stylesheetversion="1.0"xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+<xsl:outputmethod ="html" />
+<xsl:templatematch="/" >
+
+   <html>
+    <body>
+      Câu hi trc nghim <br />
+      <xsl:apply-templates />
+    </body>
+   </html>
+</xsl:template>
+<xsl:templatematch="CAU_HOI" >
+   <ol >
+    <xsl:value-ofselect ="@Noi_dung" />
+    <xsl:apply-templates />
+   </ol>
+</xsl:template>
+<xsl:templatematch="CHON_LUA" >
+   <li>
+    <xsl:value-ofselect ="@Noi_dung" />
+   </li>
+</xsl:template>
+</xsl:stylesheet>
+
+Ví d 2 :
+   Chng trình Xslt sau s trình bày t chc các khi lp ca mt trng theo dng cây phân cp
+
+<?xmlversion="1.0"encoding="UTF-8" ?>
+<xsl:stylesheetversion="1.0"xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+<xsl:outputmethod ="html" />
+<xsl:templatematch="/" >
+
+   <html>
+    <body>
+      <xsl:apply-templates />
+    </body>
+   </html>
+</xsl:template>
+<xsl:templatematch="TRUONG" >
+   <ul >
+    <xsl:value-ofselect ="@Ten" />
+    <xsl:apply-templates />
+   </ul>
+</xsl:template>
+<xsl:templatematch="KHOI" >
+   <ul >
+    <xsl:value-ofselect ="@Ten" />
+    <xsl:apply-templates />
+   </ul>
+</xsl:template>
+<xsl:templatematch="LOP" >
+   <ul >
+    <xsl:value-ofselect ="@Ten" />
+    <xsl:apply-templates />
+   </ul>
+</xsl:template>
+</xsl:stylesheet>
+
+* XML -- > Th Table
+
+Vn ñ :
+
+Cn xut danh sách dng li trên trang Web t mt danh sách các nút ca tp tin Xml trong mt ng
+dng Web
+Ví d :
+
+  Xut danh sách các mt hàng : tên , ðn giá
+  Xut danh sách các nhân viên : H tên , Ngày sinh , Gii tính
+  Xut danh sách các môn hc : tên môn , S tit LT, S tit thc hành
+ ....
+Hng gii quyt :
+  S dng th table , tr, td ca ngôn ng Html
+  ....
+  <table>
+
+    <xsl:apply-templates select="Biu thc Xpath tng ng danh sách" />
+  </table>
+   ....
+
+   <xsl:template match="Biu thc Xpath tng ng mt phn t trong danh sách" >
+     <tr>
+         <td>
+             Th x lý kt xut giá tr ti ct th 1
+         </td>
+         <td>
+             Th x lý kt xut giá tr ti ct th 12
+         </td>
+         .....
+
+      </tr>
+   </xsl:template>
+
+Ví d :
+ Chng trình Xslt sau s xut bng ñn giá thuê phòng t tp tin Bang_don_gia.xml
+<?xmlversion="1.0"encoding="UTF-8" ?>
+<xsl:stylesheetversion="1.0"xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+<xsl:outputmethod ="html" />
+<xsl:templatematch="/" >
+   <html>
+
+    <body>
+      <divalign="center">
+       Bng ñn giá thuê phòng <br />
+
+       <xsl:apply-templates />
+      </div>
+    </body>
+   </html>
+</xsl:template>
+<xsl:templatematch="BANG_DON_GIA" >
+   <tableborder="2">
+    <tr>
+      <td>
+
+        Loi phòng
+      </td>
+      <td>
+
+        ðn giá
+      </td>
+    </tr>
+    <xsl:apply-templates />
+   </table>
+</xsl:template>
+<xsl:templatematch="LOAI_PHONG" >
+   <tr>
+    <td>
+      <xsl:value-ofselect ="@Ten"/>
+    </td>
+    <td>
+      <xsl:value-ofselect ="@Don_gia"/>
+    </td>
+   </tr>
+</xsl:template>
+</xsl:stylesheet>
+
+2. XML --- > XML
+
+Mc tiêu :
+Trình bày mt s k thut c bn cho phép to tài liu Xml mi da trên mt tài liu Xml ñã có
+- Trích rút thông tin
+- Tái cu trúc
+
+* To nút và thuc tính
+
+Vn ñ :
+   Cn to th mi X cùng vi các thuc tính trong tp tin xml kt xut
+
+Hng gii quyt :
+
+Cách 1 : To lp trc tip th mi X trong chng trình Xslt ( tng t nh sao5n tho tp tin XML
+Cách 2 : S dng các th x lý xsl:element , xsl:attribute
+
+Th xsl:element
+
+ Ý ngha :
+    Cho phép to th mi trong tp tin Xml kt xut
+
+ Cú pháp :
+    <xsl:element name="Ten_the" >
+          Các th x lý to thuc tính ( nu có )
+          Các th khác
+    </xsl:element>
+
+Th xsl:attribute
+
+ Ý ngha :
+    Cho phép to thuc tính ca mt th trong tp tin Xml kt xut
+
+ Cú pháp :
+    <xsl:element name="Ten_the" >
+          <xsl:attribute name="ten_thuoc_tinh" >
+                Th x lý kt xut giá tr ca thuc tính
+           </xsl:attribute>
+          Các th khác
+    </xsl:element>
+
+Vi d :
+Chng trình Xslt sau ñây bin ñi tp tin Phieu_thu.xml vi tp tin Xml kt xut có các nút con tng
+ng các thuc tính
+<?xmlversion="1.0"encoding="utf-8" ?>
+<PHIEU_THUKhach_hang="Trn vn Long"
+
+        Ngay_thu="11/2/2007"
+        So_tien="40000" >
+
+</PHIEU_THU>
+
+Chng trình Xslt
+<?xmlversion="1.0"encoding="UTF-8" ?>
+<xsl:stylesheetversion="1.0"xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+<xsl:outputmethod ="xml"indent="yes" />
+<xsl:templatematch="/" >
+   <xsl:apply-templates />
+</xsl:template>
+
+<xsl:templatematch="PHIEU_THU" >
+   <xsl:variablename="Ngay_thu"select ="@Ngay_thu" />
+   <xsl:variablename="So_tien"select ="@So_tien" />
+   <xsl:variablename ="Ten"select ="@Khach_hang" />
+   <PHIEU_THUNgay_thu="{$Ngay_thu}"
+           So_tien="{$So_tien}">
+    <KHACH_HANGTen="{$Ten}" />
+   </PHIEU_THU>
+
+</xsl:template>
+
+</xsl:stylesheet>
+
+* Sao chép nút
+
+Vn ñ :
+   Cn to th kt xut trong tp tin xml kt xut có cùng tên và các thuc tính vi th trong tp tin ngun
+
+Hng gii quyt :
+Cách 1 : S dng các th x lý xsl:element , xsl:attribute
+Cách 2 : S dng các th x lý xsl:copy , xsl:attribute
+
+Th xsl:copy
+
+ Ý ngha :
+    Cho phép sao chép th t tp tin xml ngun ( vi nút ng cnh tng ng th ) sang tp tin xml kt
+
+xut
+ Cú pháp :
+    <xsl:copy >
+          Các th x lý to thuc tính ( nu có )
+          Các th khác
+    </xsl:copy>
+
+Kt hp vi xsl:attribute ñ sao chép th - thuc tính
+    <xsl:copy >
+         <xsl:for-each select="@*" >
+            <xsl:attribute name="{name()}" >
+                <xsl:value-of select="." />
+            </xsl:attribute>
+         </xsl:for-each>
+      </xsl:copy>
+
+Ví d 1:
+
+Chng trình sau trích danh sách các khi ca tp tin truong.xml
+<?xmlversion="1.0"encoding="UTF-8" ?>
+<xsl:stylesheetversion="1.0"xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+<xsl:outputmethod ="xml"indent="yes" />
+<xsl:templatematch="/" >
+      <xsl:apply-templates />
+
+</xsl:template>
+<xsl:templatematch="TRUONG" >
+
+   <xsl:copy >
+    <xsl:attributename="Ten" >
+      <xsl:value-ofselect="@Ten"/>
+    </xsl:attribute>
+    <xsl:apply-templates />
+   </xsl:copy>
+</xsl:template>
+<xsl:templatematch="KHOI" >
+   <xsl:copy >
+    <xsl:attributename="Ten" >
+      <xsl:value-ofselect="@Ten"/>
+    </xsl:attribute>
+   </xsl:copy>
+
+</xsl:template>
+
+</xsl:stylesheet>
+
+Vi d 2 :
+Chng trình Xslt sau cho phép bin ñi tp tin Xml bt k theo qui tc : Tt c thuc tính s bin thành
+th con
+<?xmlversion="1.0"encoding="UTF-8" ?>
+<xsl:stylesheetversion="1.0"xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+<xsl:outputmethod ="xml"indent="yes" />
+<xsl:templatematch="/" >
+
+   <xsl:apply-templates />
+</xsl:template>
+<xsl:templatematch="*" >
+
+   <xsl:copy >
+    <xsl:for-eachselect="@*" >
+      <xsl:elementname="{name()}" >
+
+       <xsl:value-ofselect="."/>
+      </xsl:element>
+    </xsl:for-each>
+    <xsl:apply-templates />
+   </xsl:copy>
+</xsl:template>
+</xsl:stylesheet>
+
+* Sao chép nút - thuc tính - nút con
+
+Vn ñ :
+   Cn sao chép toàn b th X , tt c thuc tính ca X, tt các th con mi cp ca X trong tp tin
+
+xml ngun vào tp tin Xml kt xut
+Hng gii quyt :
+Cách 1 : S dng các th x lý xsl:copy , xsl:attribute
+Cách 2 : S dng th x lý xsl:copy-of
+
+Th xsl:copy-of
+
+ Ý ngha :
+    Cho phép sao chép toàn b th X , tt c thuc tính ca X, tt các th con mi cp ca X trong tp tin
+
+xml ngun vào tp tin Xml kt xut
+ Cú pháp :
+
+    <xsl:copy-of select="Biu thc Xpath" />
+
+Vi d :
+Cho tp tin xml Bang_phan_cong.xml
+<?xmlversion="1.0"encoding="utf-8" ?>
+<TRUONGTen="Trng X" >
+<MONTen="Toán">
+
+   <GIAO_VIENTen="Trn vn Minh" >
+    <LOPTen="10A1" />
+    <LOPTen="11A1" />
+    <LOPTen="12A1" />
+   </GIAO_VIEN>
+   <GIAO_VIENTen="Trn vn Lc" >
+    <LOPTen="10B1" />
+    <LOPTen="11B1" />
+    <LOPTen="12B1" />
+
+   </GIAO_VIEN>
+   <GIAO_VIENTen="Trn vn Hùng" >
+
+    <LOPTen="10B2" />
+    <LOPTen="11A3" />
+    <LOPTen="12B2" />
+   </GIAO_VIEN>
+</MON>
+<MONTen="Lý">
+   <GIAO_VIENTen="Lê vn Sn" >
+    <LOPTen="10A1" />
+    <LOPTen="11B1" />
+    <LOPTen="12C1" />
+   </GIAO_VIEN>
+   <GIAO_VIENTen="Nguyn th bé Nh" >
+    <LOPTen="10B1" />
+    <LOPTen="11B2" />
+    <LOPTen="12B1" />
+   </GIAO_VIEN>
+</MON>
+<MONTen="Hóa">
+   <GIAO_VIENTen="Ngô th Bích" >
+    <LOPTen="10B1" />
+    <LOPTen="11B1" />
+    <LOPTen="12C1" />
+   </GIAO_VIEN>
+   <GIAO_VIENTen="Lê vn Ln" >
+    <LOPTen="10A1" />
+    <LOPTen="12B1" />
+   </GIAO_VIEN>
+   <GIAO_VIENTen="ð th Tuyt" >
+    <LOPTen="10B2" />
+    <LOPTen="11A3" />
+    <LOPTen="12B2" />
+   </GIAO_VIEN>
+</MON>
+<MONTen="Sinh">
+   <GIAO_VIENTen="Nguyn hùng Cng">
+    <LOPTen="10A1" />
+    <LOPTen="11A1" />
+    <LOPTen="12A1" />
+   </GIAO_VIEN>
+   <GIAO_VIENTen="Lê vn Tùng" >
+    <LOPTen="11A2" />
+    <LOPTen="12B1" />
+   </GIAO_VIEN>
+   <GIAO_VIENTen="Nguyn th ðp" >
+    <LOPTen="11B2" />
+    <LOPTen="11A3" />
+    <LOPTen="11B3" />
+   </GIAO_VIEN>
+</MON>
+</TRUONG>
+
+ðon chng trình sau cho phép tái cu trúc tp tin Bang_phan_cong.xml vi th MON chuyn thành
+thuc tính Bo_mon ca th GIAO_VIEN
+<?xmlversion="1.0"encoding="UTF-8" ?>
+<xsl:stylesheetversion="1.0"xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+<xsl:outputmethod ="xml"indent="yes" />
+<xsl:templatematch="/" >
+
+   <xsl:apply-templates />
+</xsl:template>
+<xsl:templatematch="TRUONG" >
+
+   <xsl:copy >
+    <xsl:attributename="Ten" >
+      <xsl:value-ofselect="@Ten"/>
+    </xsl:attribute>
+    <xsl:apply-templates />
+   </xsl:copy>
+</xsl:template>
+<xsl:templatematch="GIAO_VIEN" >
+   <xsl:copy >
+    <xsl:attributename="Ten" >
+      <xsl:value-ofselect="@Ten"/>
+    </xsl:attribute>
+    <xsl:attributename="Bo_mon" >
+      <xsl:value-ofselect="../@Ten"/>
+    </xsl:attribute>
+    <xsl:copy-ofselect="LOP"/>
+   </xsl:copy>
+</xsl:template>
+
+</xsl:stylesheet>
+
+* Sp th t các nút
+
+Vn ñ :
+   Cn sp th t danh sách các th X ca tp tin xml kt xut
+
+Hng gii quyt :
+ S dng th x lý xsl:sort kt hp vi xsl:apply-templates
+
+Th xsl:sort
+
+ Ý ngha :
+     Cho phép sp th t danh sách các th X ca tp tin xml kt xut
+
+ Cú pháp :
+    Sp tng
+         <xsl:sort order="accending" select="Thuc tính" />
+    Sp gim
+         <xsl:sort order="descending" select="Thuc tính" />
+
+Kt hp vi xsl:apply-templates ñ tin hành sp th t các kt qu sau khi thc hin so khp các
+hàm/mu
+
+<xsl:apply-templates select="Biu thc Xpath" >
+   <xsl:sort order="...." select="...." />
+   <xslsort order="...." select="...." />
+   ......
+
+</xsl:aplly-templates>
+
+Ví d : Vi tp tin Xml Ket_qua_Olympic.xml
+<?xmlversion="1.0"encoding="utf-8" ?>
+<KET_QUA>
+<QUOC_GIATen="AAA"So_vang="10"So_bac="7"So_dong="2" />
+<QUOC_GIATen="XXX"So_vang="6"So_bac="0"So_dong="12" />
+<QUOC_GIATen="BBB"So_vang="10"So_bac="8"So_dong="13" />
+<QUOC_GIATen="DDD"So_vang="4"So_bac="17"So_dong="0" />
+<QUOC_GIATen="MMM"So_vang="6"So_bac="1"So_dong="0" />
+<QUOC_GIATen="KKK"So_vang="6"So_bac="0"So_dong="2" />
+<QUOC_GIATen="LLL"So_vang="10"So_bac="4"So_dong="23" />
+<QUOC_GIATen="PPP"So_vang="3"So_bac="27"So_dong="100" />
+</KET_QUA>
+ðon chng trình XSL sau sp xp các quc gia gim dn theo th t u tiên
+- u tiên 1 : S huy chng vàng
+- u tiên 2 : S huy chng bc
+- u tiên 3 : S huy chng ñng
+
+<?xmlversion="1.0"encoding="UTF-8" ?>
+<xsl:stylesheetversion="1.0"xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+<xsl:outputmethod ="xml"indent="yes" />
+<xsl:templatematch="/" >
+
+   <xsl:apply-templates />
+</xsl:template>
+<xsl:templatematch="KET_QUA" >
+
+   <xsl:copy >
+    <xsl:apply-templates select ="QUOC_GIA">
+      <xsl:sort order="descending"data-type="number"select="@So_vang" />
+      <xsl:sort order="descending"data-type="number"select="@So_bac" />
+      <xsl:sort order="descending"data-type="number"select="@So_dong" />
+
+    </xsl:apply-templates>
+   </xsl:copy>
+</xsl:template>
+<xsl:templatematch="QUOC_GIA" >
+   <!--<xsl:copy-of select="."/>-->
+   <xsl:copy >
+    <xsl:copy-ofselect ="@*"/>
+   </xsl:copy>
+
+</xsl:template>
+
+</xsl:stylesheet>
+
+IV. Bài tp
+
+1. XML --- > HTML
+
+* Tích 2 phân s
+
+Yêu cu :
+
+Vit chng trình XSLT cho phép to kt xut t d liu ngun
+- D liu ngun : Tp tin xml biu din thông tin v 2 phân s
+- Kt xut : Trang Web th hin kt qu nhân 2 phân s
+
+Ví d : vi phân s 4/7, 5/11
+Kt xut s là
+Kt qu tính tích 2 phân s 1/7 và 5/11
+4/7*5/11=20/77
+* Phng trình ñng thng
+
+Yêu cu :
+
+Vit chng trình XSLT cho phép to kt xut t d liu ngun
+- D liu ngun : Tp tin xml biu din thông tin v các h s ca phng trình ñng thng trong mt
+phng
+- Kt xut : Trang Web th hin kt qu là phng trình ñng thng
+
+Ví d :
+Vi giá tr các h s 2,3,4
+Kt xut s là : Phng trình ñng thng 2x + 3y + 4=0
+
+Vi giá tr các h s 7,-3
+Kt xut s là : Phng trình ñng thng 7x - 3y =0
+
+* Phng trình ñng tròn
+
+Yêu cu :
+
+Vit chng trình XSLT cho phép to kt xut t d liu ngun
+- D liu ngun : Tp tin xml biu din thông tin v ta ñ tâm và bán kính ca mt ñng tròn
+- Kt xut : Trang Web th hin kt qu là phng trình ñng tròn
+
+Ví d :
+Vi giá tr các ta ñ tâm 4,5 và bán kính 3
+Kt xut s là : Phng trình ñng tròn (x-4)2 + (y-5) 2 = 9
+
+Vi giá tr các ta ñ tâm -2,3 và bán kính 7
+Kt xut s là : Phng trình ñng tròn (x + 2 )2 + (y-3) 2 = 49
+
+* ð trc nghim
+
+Yêu cu :
+
+Vit chng trình XSLT cho phép to kt xut t d liu ngun
+- D liu ngun : Tp tin xml biu din thông tin v ñ trc nghim
+- Kt xut : Trang Web th hin ñ trc nghim
+
+* H s hc sinh
+
+Yêu cu :
+
+Vit chng trình XSLT cho phép to kt xut t d liu ngun
+- D liu ngun : Tp tin xml biu din thông tin v h s hc sinh bao gm : H và tên , gii tính, ngày
+sinh , ña ch
+- Kt xut :
+a) Trang Web th hin h s hc sinh dng xem
+b) Trang Web th hin h s hc sinh dng nhp liu ( cp nht)
+* Bng xp hng Olympic
+
+Yêu cu :
+
+Vit chng trình XSLT cho phép to kt xut t d liu ngun
+- D liu ngun : Tp tin xml biu din thông tin kt qu thi ñu Olympic các quc gia
+- Kt xut :
+a) Trang Web th hin bng kt qu thi ñu
+b) Trang Web cho phép cp nht s huy chng vàng, bc, ñng
+
+2. XML - XML
+
+* H s nhân viên
+
+Yêu cu :
+
+Vit chng trình XSLT cho phép to kt xut t d liu ngun
+- D liu ngun : Tp tin xml biu din thông tin v h s nhân viên vi
+
+  + Thông tin bao gm : H và tên, Gii tính , Ngày sinh, ða ch , ðn v
+  + Tt c các thông tin ñu biu din di dng th con
+- Kt xut : Tp tin Xml
+a) Tt c các thông tin ñu biu din dng thuc tính
+b) Tt c các thông ngoi tr ñn v ñu biu din dng thuc tính
+
+* Trng - khi - lp
+
+Yêu cu :
+
+Vit chng trình XSLT cho phép to kt xut t d liu ngun
+- D liu ngun : Tp tin xml biu din thông tin t chc trng , các khi ca trng, các lp ca khi
+- Kt xut :
+a) Tp tin Xml ch bao gm các lp có s s trên 30
+b) Tp tin Xml ch bao gm các khi có hn 5 lp
+
+* Bng phân công giáo viên
+
+Yêu cu :
+
+Vit chng trình XSLT cho phép to kt xut t d liu ngun
+- D liu ngun : Tp tin xml biu din thông tin bng phân công các giáo viên ca mt trng
+- Kt xut :
+a) Tp tin Xml ch bao gm danh sách các b môn cùng vi s lng các giáo viên
+b) Tp tin Xml ch bao gm danh sách các giáo viên ñc phân công dy trên 2 lp
+
+* Cây s nguyên
+Yêu cu :
+
+Vit chng trình XSLT cho phép to kt xut t d liu ngun
+- D liu ngun : Tp tin xml biu din thông tin cây các s nguyên
+- Kt xut :
+a) Tp tin Xml ch bao gm danh sách các nút lá
+b) Tp tin Xml ch bao gm danh sách các nút có giá tr t 1 ñn 10
+c) Tp tin Xml là tp tin ngun sau khi b ñi các nút lá
+d) Tp tin Xml là tp tin ngun sau khi b ñi tt c các nút con cp 1 ( con ca gc )
+e) Tp tin Xml là tp tin ngun sau khi sp th t tng các nút cùng cha
+ð án
+
+Mc tiêu :
+ Giúp sinh viên
+- Có c hi ôn tp, rèn luyn các k thut liên quan XML
+- Có c hi tìm hiu và s dng tt ngôn ng lp trình
+- Rút các kinh nghim khi xây dng ng dng thc t
+
+ðim s :
+   ð án là tùy chn, sinh viên không bt buc phi ñng ký.
+   Vi các sinh viên ñã ñng ký ñim s ca ñ án s ñc cng vào ñim thi cui môn
+
+=== > ðim thi cui môn s là 10 + n
+vi -2<=n <=2
+ðng ký và không np bài n =-2
+=== > Cn suy nh trc khi ñng ký
+
+Yêu cu chung :
+  Vit mt chng trình ng dng vi các chc nng ñc yêu cu
+
+Kt qu np :
+  1. Báo cáo vit v h s thit k ( tp tin Word )
+  2. Chng trình ngun
+  3 . Chng trình ñã biên dch cùng vi các d liu th nghim
+
+Thi hn :
+- Hn chót ñng ký : Ngày 1/10/2007. Sinh viên ñng ký ñ án nào s chn mc tho lun và cho ý kin
+v vic ñng ký
+- Hn chót np kt qu : S ñc thông báo sau ( d kin trong tun l thi )
+
+Lu ý :
+- 1 sinh viên trên 1 ñ án
+- Có th s có vn ñáp trc tip vi giáo viên khi np ñ án nhm xác ñnh chính xác ngi thc hin
+1. Dò mìn
+
+Các yêu cu chc nng :
+1. ðánh c ( chc nng chính tng ng vic x lý vic chn v trí ca ngi dùng )
+2. Ghi bàn c vào tp tin
+3. ðc bàn c ñã ghi
+
+2. Bán vé tàu ha
+
+Các yêu cu chc nng :
+1. Tính tin bán vé
+2. Qun lý ( thêm,xóa,sa ) các ga
+3. Cp nht bng ñn giá
+
+3. ðánh c caro
+
+Các yêu cu chc nng :
+1. ðánh c ( chc nng chính tng ng vic x lý vic ñi c ca ngi dùng )
+2. Ghi bàn c vào tp tin
+3. ðc bàn c ñã ghi
+
+4. ðánh c tng
+
+Các yêu cu chc nng :
+1. ðánh c ( chc nng chính tng ng vic x lý vic ñi c ca ngi dùng )
+2. Ghi bàn c vào tp tin
+3. ðc bàn c ñã ghi
+
+5. Trò chi ô ch
+
+Các yêu cu chc nng :
+1. ðc và ñoán ô ch ñ ñc lu tr trên 1 tp tin
+2. Son tho và ghi ô ch vào tp tin
+
+6. Trò chi Sudoku
+
+Các yêu cu chc nng :
+1. ðc và gii ma trn Sudoku ñ ñc lu tr trên 1 tp tin
+2. Son tho ma trn Sudoku và ghi vào tp tin
+
+7. Rng vàng
+
+Các yêu cu chc nng :
+1. Sp xp các t ( vòng 1 ca trò chi )
+2. Tr li các câu ñ ( vòng 2 )
+2. Son tho câu ñ ( vòng 1 , 2 )
+
+The End
+

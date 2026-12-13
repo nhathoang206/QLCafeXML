@@ -1,0 +1,548 @@
+Chng 5. NH DNG TÀI LIU XML VI
+                     CSS VÀ XSL
+   Ni dung
+
+    Khái quát li nh kiu CSS
+          S dng c các i tng nh dng XSL
+         Xây dng c tài liu XSLT, XSL
+
+   ng dng XSLT và XSL vào XML
+
+2                                       SE-PRO
+   5.1. nh dng tài liu bng CSS
+
+CSS (Cascading Style Sheet) ch quy nh kiu (màu
+sc, font ch, màu nn,...) mà không bao gm d liu vn
+bn ca trang HTML. Trang HTML s tham chiu n các
+nh ngha CSS trong mt tp tin riêng bit và áp dng
+chúng vào nh dng cui cùng ca tài liu. Nu cn thay
+i mt kiu ch, màu nn nào ó ta ch cn thay i nh
+ngha trong CSS. Tt c các trang tài liu khác s ng
+lot thay i, làm cho các tài liu ng nht và d qun lý.
+
+3  SE-PRO
+5.2. Mt s quy c v cách vit CSS
+
+5.2.1. Cú pháp ca CSS
+
+Ví d: nh dng màu nn cho mt trang web.
+ Trong HTML <body bgcolor ="#00BFF3"> /* Nn
+có màu xanh nht*/
+
+ Trong CSS: body{ background-color:#00BFF3;} /*
+Nn có màu xanh nht*/
+ Cú pháp ca CSS c chia làm 3 phn. phn th
+chn (selector), phn thuc tính (property), phn
+nhãn (value).
+
+         selector { property: value; }
+
+a. Selector: Các i tng ta s áp dng các thuc
+tính trình bày. Nó là các tag trong HTML, class, id
+Ví d: body, h2, p, img, #title, .username.....
+- Ngoài vic vit tên selector c th, ta có th dùng
+selector i din nh *  tác ng lên tt c các
+thành phn có trên trang web.
+b. Property: Chính là các thuc tính quy nh trình
+bày
+Ví d: background-color, font-family, color, padding,
+margin,...
+ Mi thuc tính phi c gán mt giá tr.
+ Mt Seclector có nhiu thuc tính thì phi dùng
+
+   du ; (chm phy)  phân cách các thuc tính
+
+         Ví d:
+
+         body{background-color:#3300CC;
+
+         color:#33FF33;
+
+         font: Arial, Helvetica, sans-serif;}
+
+ Ta có th gom nhiu thành phn có cùng mt
+   s thuc tính ging nhau
+Ví d:
+    h1{color:#99FF00;
+         text-transform:uppercase;}
+    h2{color:#99FF00;
+         text-transform:uppercase;}
+    h3{color:#99FF00;
+         text-transform:uppercase;}
+
+     h1, h2, h3 {
+         color:#99FF00;
+         text-transform:uppercase;
+
+    }
+c. Value: Giá tr các thuc tính.
+
+         Ví d: #FFF, uppercase, red,...
+Nu giá tr có nhiu t ta nên t giá tr vào trong du
+
+"" (nháy kép)
+
+                  Ví d: p {font-family: "sans serif"}
+ i vi các giá tr là n v o, không nên t
+   khong cách gia s o vi n v ca nó.
+         Ví d: width:100 px; /* Sai */
+         Width:100px; /* úng */
+
+d. Chú thích trong CSS
+Chú thích c vit nh sau: /* Ni dung chú thích*/
+
+         Ví d:
+         /* Màu ch trang web*/
+         body {
+         color:red
+         }
+5.2.2. V trí t CSS vào trang Web
+
+Có 3 cách cho phép chúng ta chèn nh dng CSS vào
+trong Website.
+
+a. CSS c khai báo trong file riêng (Bên ngoài).
+
+Toàn b mã CSS c cha trong file riêng có phn
+m rng .css và c áp dng cho nhiu trang khác
+nhau. Ta có th thay i cách hin th ca toàn b site
+mà ch cn thay i mt file CSS
+Trong cách này thì file CSS s c chèn vào vn bn
+HTML thông qua th <link>.. vi thuc tính href.
+
+Cú pháp:
+    <head>
+    <link rel="stylesheet" type="text/css"
+    href="/mystyle.css" />
+     </head>
+b. Chèn CSS trong tài liu HTML(Bên trong)
+· Ch dành riêng cho tài liu HTML ó
+· Khi bn chèn trc tip thì on mã CSS c t
+trong th <style> và t trong phn <head>
+
+Ví d  <head>
+      <style type="text/css">
+      h1 {color: sienna}
+      p {margin-left: 20px}
+      body {background-image: url("images/back40.gif")}
+      </style>
+      </head>
+
+c. Chèn trc tip vào th ca HTML(Ni tuyn)
+
+Ni tuyn c s dng nhiu trong trng hp mt
+th HTML nào ó cn có style riêng cho nó.
+Ví d:  <p style="color: sienna;  margin-left:
+       20px">
+       This is a paragraph
+       </p>
+
+5.2.3. S u tiên
+
+CSS ni tuyn > CSS bên trong > CSS bên ngoài >
+CSS mc nh ca trình duyt
+              5.3. CSS và XML
+
+D liu XML không có kh nng hin th, chính vì vy
+CSS s h tr quy nh màu sc và d liu c th mà các
+phn t XML có th dùng  hin th trong trình duyt. Khai
+báo và s dng CSS trong XML tng t nh trong HTML.
+Ví d: Ta to tp tin style.css nh bên di:
+
+11  SE-PRO
+              5.3. CSS và XML
+
+Ví d
+TITLE {display: block; font-size: 24pt; font-weight:bold; text-
+align: center; text-decoration:underline}
+AUTHOR {display: block; font-size:18pt; font-weight:bold;
+text-align: center}
+SECTION {display: block; font-size: 16pt; font-weight:bold;
+text-align: center; font-style:italic}
+P {display: block; margin-top: 10}
+.RED_ITALIC {color: red; font-style:italic}
+
+12  SE-PRO
+              5.3. CSS và XML
+
+Tp tin style.xml c ch nh  trên, nh ngha nh
+sau:
+<?xml version="1.0" standalone= "yes"?>
+<?xml-stylesheet type="text/css" href="style.css"?>
+<DOCUMENT>
+<TITLE> XML Programming </TITLE>
+<AUTHOR> By MK </AUTHOR>
+<SECTION> Introduction </SECTION>
+<P class = "RED_ITALIC"> This Introduction to XML
+Programming. </P>
+<P> XML is markup language for documents.</P>
+</DOCUMENT>
+
+13  SE-PRO
+              5.3. CSS và XML
+
+Ví d: Ta to tp tin style.xml nh bên di:
+
+14                                       SE-PRO
+                5.4. XSL là gì?
+
+XSL (Extension Style Language) là mt ngôn ng chun
+giúp chúng ta chuyn i tài liu XML thành mt nh dng
+khác nh HTML, WML (Wireless Markup Language),... và
+ngay c nh dng XML khác. Ban u XSL c thit k
+ sinh ra HTML nhng dng khác nhau tùy theo style
+sheet. Nhng bây gi XSL rt hu ích cho vic chuyn i
+nh dng ca tài liu XML.
+Hin ti có mt phiên bn mi ca XSL là XSLT
+(eXtensible Style Sheet Transformations).
+
+15  SE-PRO
+                5.4. XSL là gì?
+
+Bn thân XSL cng là mt XML well-formed nhng nó cha nhng
+lnh ca chính nó và d liu HTML dùng y nguyên cho d liu ra. Vì
+vy chúng ta phi tuân th mi quy tc ca mt XML well-formed. 
+trình phân tích XML nhn din c các lnh ca XSL thì chúng ta cn
+phi khai báo mt namespace trong phn t gc. Mt style sheet
+thng cha mt trong hai namespace:
+Namespace nguyên thy: http://www.w3.org/TR/WD-xsl
+Namespace ca XSLT: http://www.w3.org/1999/XSL/Transform
+
+16  SE-PRO
+                5.4. XSL là gì?
+
+<xsl:stylesheet version="1.0">
+<xsl:stylesheet
+xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+version="1.0">
+Phn t gc trong tài liu XSL thng là mt phn t xsl:stylesheet,
+nó cha mt hay nhiu phn t xsl:template Ví d: Chúng ta có tp
+tin test.xsl sau:
+
+17  SE-PRO
+                5.4. XSL là gì?
+
+<xsl:stylesheet
+xmlns:xsl = "http://www.w3.org/1999/XSL/Transform" version =
+"1.0" >
+<xsl:output method = "html"/>
+<xsl:template match = "/">
+<HTML>
+<HEAD> <TITLE>value-of</TITLE> </HEAD>
+<BODY> <xsl:value-of select = "//BBB[1]" />
+<BR/> <xsl:value-of select = "//BBB[2]" />
+<BR/> <xsl:value-of select = "//BBB[3]"/>
+</BODY>
+</HTML>
+</xsl:template>
+</xsl:stylesheet>
+
+18  SE-PRO
+                5.4. XSL là gì?
+
+Ví d: Mun tham chiu n tp tin test.xsl ta thc hin dòng khai báo
+nh sau: <?xml stylesheet type="text/xsl" href="test.xsl"?>
+
+19  SE-PRO
+            Mt s phn t thng dùng ca XSL
+
+Phn t value-of
+Phn t value-of có chc nng chn giá tr ca mt phn t hay mt
+thuc tính nào ó trong tài liu XML  hòa nó vào tài liu xut. Value-
+of s dng mt thuc tính select có giá tr là mt biu thc XPath 
+trích ra mt phn t. Kt qu là kt qu ca vic thc hin biu thc
+XPath.
+
+20  SE-PRO
+    Mt s phn t thng dùng ca XSL
+
+21                               SE-PRO
+            Mt s phn t thng dùng ca XSL
+
+Phn t value-of
+Gii thích ví d: Dòng 1: Phn t stylesheet dùng  khai báo
+namespace, báo cho trình phân tích bit ây là phiên bn XSLT.
+Dòng 2: Khai báo kiu d liu ra, kiu d liu ra là di dng HTML.
+Dòng 3: Khai báo phn t template chính và cho bit v trí khi u là
+phn t gc.
+Dòng 4: Các th m HTML.
+Dòng 6,7,8: Chn ni dung ca phn t BBB th 1, 2, 3.
+Dòng10: Các th óng HTML.
+Dòng 11: Th óng phn t template chính.
+Dòng 12: Th óng ca phn t stylesheet.
+
+22  SE-PRO
+            Mt s phn t thng dùng ca XSL
+
+Phn t attribute
+Phn t này giúp chúng ta a thêm mt thuc tính vào mt phn t
+nào ó trong h s kt qu vi mt tr s ly t tài liu XML.
+
+23  SE-PRO
+            Mt s phn t thng dùng ca XSL
+
+Phn t attribute-set
+Phn t này dùng  to ra mt tp các thuc tính. Phn t này có hai
+thuc tính: - name: Tên ca tp thuc tính. - use-attribute-sets: Nu
+thuc tính này c s dng thì giá tr ca nó s là mt tên ca mt
+tp thuc tính khác  b sung vào cho tp thuc tính này. Các phn
+t con ca phn t này là các phn t attribute.
+Phn t element
+Phn t này cho phép chúng ta thêm mt phn t vào tài liu kt qu.
+Phn t này có 3 thuc tính: - name: Giá tr là mt tên ca phn t cn
+nh ngha.
+- namespace: Giá tr là mt không gian tên.
+- use-attribute-set: Giá tr ca nó là mt hoc nhiu tên ca các phn t
+attribute hay attribute-set khác (có ngha là chúng ta mun dùng các
+thuc tính ã c nh ngha trong các phn t attribute).
+
+24  SE-PRO
+      Mt s phn t thng dùng ca XSL
+
+Ví d
+
+25                                 SE-PRO
+            Mt s phn t thng dùng ca XSL
+
+Gii thích ví d:
+Dòng 3: Thit lp tp thuc tính, tp có tên là xxx.
+Dòng 4, 5: Thit lp hai thuc tính a và b cho tp thuc tính xxx.
+Dòng 6: Thit lp tp thuc tính, tp có tên là yyy, ngoài các thuc tính
+c thit lp  dòng 8, 9 còn s dng thêm tp thuc tính xxx.
+Dòng 8, 9: Thit lp 2 thuc tính cc và dd cho tp thuc tính yyy.
+Dòng 11: Ch nh phn t gc.
+Dòng 12: Thit lp phn t QQQ có các thuc tính ngoài thuc tính
+c thit lp trong dòng 13 còn s dng thêm tp thuc tính yyy. Kt
+qu là to ra môt tài liu XML, tài liu này có mt phn t là QQQ và
+có các thuc tính là a="1" b="2" cc="33" dd="44" xxx="444".
+
+26  SE-PRO
+            Mt s phn t thng dùng ca XSL
+
+Phn t apply-templates
+Khi mt style sheet cha nhiu phn t template, chúng ta có th áp
+dng chúng vào mt khung trình bày nào ó bng cách s dng phn
+t apply-templates. Chúng ta cn to ra mt phn t template  cha
+phn t apply-templates, nó s ly kt qu ca các template nm bên
+ngoài template cha nó  a vào khung trình bày ca nó. Nu
+trng hp không có template ngoài nào c áp dng thì nó s t
+ly kt qu ca chính bn thân nó.  d hiu hn chúng ta xem các ví
+d sau:
+
+27  SE-PRO
+            Mt s phn t thng dùng ca XSL
+
+Phn t apply-templates
+Khi mt style sheet cha nhiu phn t template, chúng ta có th áp
+dng chúng vào mt khung trình bày nào ó bng cách s dng phn
+t apply-templates. Chúng ta cn to ra mt phn t template  cha
+phn t apply-templates, nó s ly kt qu ca các template nm bên
+ngoài template cha nó  a vào khung trình bày ca nó. Nu
+trng hp không có template ngoài nào c áp dng thì nó s t
+ly kt qu ca chính bn thân nó.  d hiu hn chúng ta xem các ví
+d sau:
+
+28  SE-PRO
+            Mt s phn t thng dùng ca XSL
+
+Phn t call-template
+Phn t này c dùng  triu gi mt xsl:template bi tên ca
+xsl:template này.
+
+29                                                   SE-PRO
+            Mt s phn t thng dùng ca XSL
+
+Phn t for-each dùng  i qua tt c các phn t c ch nh
+
+ra trong thuc tính select (for-each làm vic cng ging nh lnh for
+ca các ngôn ng lp trình).
+
+30  SE-PRO
+            Mt s phn t thng dùng ca XSL
+
+Phn t if là mt phn t dùng  kim tra iu kin ca
+mt biu thc logic, nu biu thc logic có giá tr true thì
+các phn t bên trong phn t if s c thc hin và
+ngc li thì không (cách làm vic ca nó cng ging nh
+câu lnh if trong các ngôn ng lp trình khác). Phn t này
+có thuc tính tên là test thuc tính này cha biu thc iu
+kin. Biu thc này có th là mt biu thc so sánh hoc
+mt biu thc XPath, kt qu là true khi kt qu ca biu
+thc nhn mt trong các giá tr sau: - Mt nút có ít nht mt
+nút con - Mt con s khác không - Mt mnh cây - Mt
+chui không phi là rng
+
+31  SE-PRO
+      Mt s phn t thng dùng ca XSL
+
+Ví d
+
+32                                 SE-PRO
+            Mt s phn t thng dùng ca XSL
+
+Phn t iu khin choose
+ây là phn t iu khin chn la, nó làm vic ging nh
+câu lnh switch trong ca mt s ngôn ng lp trình. Các
+chn la trong phn t iu khin choose là các phn t
+xsl:when (ging nh case trong trong câu lnh switch ca
+ngôn ng C) và phn t xsl:otherwise (Ging nh default
+trong câu lnh switch ca ngôn ng C). Phn t choose
+không có thuc tính, phn t xsl:when có mt thuc tính
+test, giá tr ca nó là mt biu thc, phn t xsl:otherwise
+không có thuc tính.  d hiu hn chúng ta xem ví d
+sau:
+
+33  SE-PRO
+            Mt s phn t thng dùng ca XSL
+Phn t iu khin choose
+
+34                                       SE-PRO
+            Mt s phn t thng dùng ca XSL
+
+Phn t iu khin choose
+Gii thích ví d:
+Dòng 2: Ch nh node bt u
+Dòng 3: Phn t la chn
+Dòng 4: Kim tra xem giá tr ca node hin ti có bng 7
+hay không nu bng thì cho ra câu test=7
+Dòng 4: Thc hin công vic ging dòng 4 nhng kim tra
+xem giá tr ca node hin ti có bng 4 hay không, nu
+bng thì cho ra câu test=4
+
+35  SE-PRO
+            Mt s phn t thng dùng ca XSL
+
+Phn t iu khin choose
+Gii thích ví d:
+Dòng 6: Nu hai iu kin trên không tha thì cho ra câu
+ortherwise Kt qu: Ln lt i qua 2 node BBB, u tiên
+là node có giá tr là 10 nên cho ra câu ortherwise tip n
+i qua node BBB th hai có giá tr là 4 nên cho ra câu
+test=4, cui cùng là i qua node BBB cui cùng có giá tr là
+7 nên cho ra câu test=7
+
+36  SE-PRO
+            Mt s phn t thng dùng ca XSL
+
+Phn t variable
+Phn t này dùng  khai báo mt bin.  khai báo mt
+bin chúng ta vit theo mt trong hai cách sau:
+- <xsl:variable name= "tên bin" select= "giá tr gán cho
+
+   bin"/>
+- <xsl:variable name= "tên bin"> Giá tr gián cho
+
+   bin</xsl:variable>
+         Mt bin có th c khai báo mà không có giá tr
+
+khi to
+
+37  SE-PRO
+            Mt s phn t thng dùng ca XSL
+
+Phn t param
+Phn t này cng tng t nh phn t variable là  khai
+báo mt bin nhng hai phn t này có mt s im khác
+nhau.
+Phn t param khi chúng ta khai báo giá tr khi gán cho
+nó ch là mt giá tr default, giá tr ca bin có th c
+thay i bi phn t with-param (phn t with-param dùng
+ gán giá tr cho bin c khai báo bi phn t param).
+
+38  SE-PRO
+            Mt s phn t thng dùng ca XSL
+
+Phn t param
+Phn t này cng tng t nh phn t variable là  khai
+báo mt bin nhng hai phn t này có mt s im khác
+nhau.
+Phn t param khi chúng ta khai báo giá tr khi gán cho
+nó ch là mt giá tr default, giá tr ca bin có th c
+thay i bi phn t with-param (phn t with-param dùng
+ gán giá tr cho bin c khai báo bi phn t param).
+
+39  SE-PRO
+            Mt s phn t thng dùng ca XSL
+Phn t param
+
+40                                       SE-PRO
+            Mt s phn t thng dùng ca XSL
+
+Phn t param
+
+Gii thích ví d:
+Dòng 2: To phn t xsl:template, phn t này có hai phn t con là
+xsl:call- template.
+Dòng 3: To phn t xsl:call-template  triu gi phn t template có
+tên là print, phn t call-template có hai phn t con xsl:param.
+Dòng 4: Gán giá tr cho bin A =11 và bin B=33.
+Dòng 7: Tng t nh dòng 3, phn t này có mt phn t con
+xsl:param dùng  gán giá tr cho bin A=44.
+
+41  SE-PRO
+            Mt s phn t thng dùng ca XSL
+
+Phn t param
+
+Gii thích ví d:
+Dòng 10: To phn t xsl:template có tên là print. Phn t này có các
+phn t con thc hin các chc nng sau:
+- Khai báo bin A (không có giá tr khi to)
+- Khai báo bin B (vi giá tr khi to là 111)
+- Cho ra giá tr ca bin A - Cho ra du ,,+
+- Cho ra giá tr ca bin B - Cho ra du ,,=
+- Cho ra tng ca 2 bin A và B Các bc thc hin:
+- Gi n phn t template có tên là print, gán giá tr cho bin A=11,
+
+    B=33 và thc hin cng hai bin A và B.
+- Gi n phn t template có tên là print, gán giá tr cho bin A=44
+
+    thc hin cng hai bin A và B.
+
+42  SE-PRO
+            Mt s phn t thng dùng ca XSL
+
+Phn t include
+Phn t này làm vic ging nh câu lnh include trong mt
+s ngôn ng lp trình (C, PHP...), tc là phn t này có
+chc nng chèn mt on ca tp tin XSL c ch ra
+trong thuc tình href ca phn t include vào ngay phn t
+include, có ngha là nó thc hin phép th.
+Phn t import
+Phn t này làm vic cng ging nh phn t include,
+nhng chúng ta cn lu ý là phn t import phi là phn t
+con u tiên ca phn t stylesheet.
+
+43  SE-PRO
+            Mt s phn t thng dùng ca XSL
+
+Phn t include
+Phn t này làm vic ging nh câu lnh include trong mt
+s ngôn ng lp trình (C, PHP...), tc là phn t này có
+chc nng chèn mt on ca tp tin XSL c ch ra
+trong thuc tình href ca phn t include vào ngay phn t
+include, có ngha là nó thc hin phép th.
+Phn t import
+Phn t này làm vic cng ging nh phn t include,
+nhng chúng ta cn lu ý là phn t import phi là phn t
+con u tiên ca phn t stylesheet.
+
+44  SE-PRO
+    Mt s phn t thng dùng ca XSL
+
+45                               SE-PRO
+            Mt s phn t thng dùng ca XSL
+
+Phn t include
+Phn t này làm vic ging nh câu lnh include trong mt
+s ngôn ng lp trình (C, PHP...), tc là phn t này có
+chc nng chèn mt on ca tp tin XSL c ch ra
+trong thuc tình href ca phn t include vào ngay phn t
+include, có ngha là nó thc hin phép th.
+Phn t import
+Phn t này làm vic cng ging nh phn t include,
+nhng chúng ta cn lu ý là phn t import phi là phn t
+con u tiên ca phn t stylesheet.
+
+46  SE-PRO
+

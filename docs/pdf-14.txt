@@ -1,0 +1,367 @@
+               Chng 3:
+CHUYN I D LIU QUAN H
+
+        SANG D LIU XML
+3.1 Tng quan v ADO.NET
+
+ .NET Framework cung cp mt tp các i tng cho
+  phép truy cp vào CSDL, tp các i tng này c
+  gi chung là ADO.NET.
+
+ ADO.NET tng t vi ADO, im khác bit chính 
+  ch ADO.NET là mt kin trúc d liu ri rc, không
+  kt ni (Disconnected Data Architecture). Vi kin
+  trúc này, d liu c nhn v t CSDL và c lu
+  trên vùng nh cache ca máy ngi dùng.
+
+ Ngi dùng có th thao tác trên d liu h nhn v và
+  ch kt ni n CSDL khi h cn thay i các dòng d
+  liu hay yêu cu d liu mi.
+3.1 Tng quan v ADO.NET
+
+ Vic kt ni không liên tc n CSDL ã em li nhiu
+  thun li, trong ó im li nht là vic gim i mt
+  lu lng ln (hàng trm ngàn kt ni ) truy cp vào
+  CSDL cùng mt lúc, tit kim áng k tài nguyên b
+  nh.
+
+ ADO.NET kt ni vào CSDL  ly d liu và kt ni
+  tr li  cp nht d liu khi ngi dùng thay i
+  chúng.
+
+ Hu ht mi ng dng u s dng nhiu thi gian cho
+  vic c và hin th d liu, vì th ADO.NET ã cung
+  cp mt tp hp con các i tng d liu không kt
+  ni cho các ng dng  ngi dùng có th c và
+  hin th chúng mà không cn kt ni vào CSDL.
+3.1 Tng quan v ADO.NET
+
+ Kin trúc ADO.NET
+ADO.NET c chia ra làm hai phn chính rõ rt.
+3.1 Tng quan v ADO.NET
+
+ Kin trúc ADO.NET
+
+    DataSet là thành phn chính cho c trng kt ni không
+     liên tc ca kin trúc ADO.NET.
+
+    DataSet c thit k  có th thích ng vi bt k
+     ngun d liu nào.
+
+    DataSet cha mt hay nhiu i tng DataTable mà nó
+     c to t tp các dòng và ct d liu, cùng vi khoá
+     chính, khóa ngoi, ràng buc và các thông tin liên quan
+     n i tng DataTable này. Bn thân DataSet c
+     nhdng nh mt tp tin XML.
+   3.1 Tng quan v ADO.NET
+
+ Thành phn chính th hai ca ADO.NET chính là NET
+  Provider Data, nó cha các i tng phc v cho vic
+  thao tác trên c s d liu c hiu qu và nhanh chóng,
+  nó bao gm mt tp các i tng: Connection, Command,
+  DataReader và DataAdapter. Trong ó
+
+    i tng Connection cung cp mt kt ni n c s d liu
+    Command cung cp mt thao tác n c s d liu
+    DataReader cho phép ch c d liu
+
+    DataAdapter là cu ni trung gian gia DataSet và ngun d
+     liu
+3.2 Mô hình i tng ADO.NET
+
+ Mô hình i tng ca ADO.NET khá uyn chuyn,
+  các i tng ca nó c to ra da trên quan im
+  n gin và d dùng.
+
+ i tng quan trng nht trong mô hình ADO.NET
+  chính là Dataset. Dataset có th c xem nh là th
+  hin ca c mt c s d liu con, lu tr trên vùng
+  nh cache ca máy ngi dùng mà không kt ni n
+  c s d liu.
+3.2.1 Tìm hiu v DataSet
+
+ Data Set là mt th hin ca d liu trong b nh.
+  Chúng cha nhiu các Data Table, ging nh các table
+  trong Database thông thng thì có column và row.
+
+ Data Set giúp chúng ta qun lý d liu trong b nh và
+  h tr các thao tác d liu  ch  phi kt ni
+  (Disconnect ­ s c  cp  phn di)  hn ch
+  truy xut vi Database.
+3.2.1 Tìm hiu v DataSet
+    3.2.1 Tìm hiu v DataSet
+
+ Khi to DataSet:
+                   DataSet dataSet = new DataSet();
+
+ Khi to mt i tng SqlDataAdapter:
+
+SqlDataAdapter dataAdapter = new SqlDataAdapter("SELECT *
+  FROM SINHVIEN", connect);
+
+SqlCommandBuilder commandBuilder = new
+  SqlCommandBuilder(dataAdapter);
+3.2.1 Tìm hiu v DataSet
+
+ i tng DataAdapter cha tt c các câu lnh cn
+  thit  thao tác vi d liu, nhng nh ví d trên ch
+  thy lnh SELECT. Thc ra, cng có th s dng c
+  các câu lnh nh UPDATE, DELETE, INSERT hay
+  Store Procedure theo hai cách:
+
+    S dng SqlCommandBuilder.
+    S dng thông qua các thuc tính ca SqlDataAdapter
+
+ on code trên là s dng cách th nht
+3.2.1 Tìm hiu v DataSet
+
+ Chú ý: SqlCommandBuilder có hn ch là ch thc
+  hin c nhng câu lnh UPDATE, DELETE,
+  INSERT n gin trên 1 table thôi mà không th thc
+  hin c nhng câu lnh phc tp cn kt ni nhiu
+  table hay Store procedure. Trng hp ó ta thc hin
+  cách th hai.
+3.2.1 Tìm hiu v DataSet
+
+ Chúng ta dùng phng thc Fill()   d liu vào
+  DataSet.
+
+dataAdapter.Fill(dataSet,"SINHVIEN");
+ Cp nht và thay i d liu cng tng t:
+dataAdapter.Update(dataSet,"SINHVIEN");
+Trong ó:
+
+    dataSet là mt tham chiu ti i tng DataSet cn cp
+     nht
+
+    "SINHVIEN" là tên bng trong csdl, thc hin cho vic
+     ánh x ti bng.
+   3.2.1 Tìm hiu v DataSet
+
+ S dng DataSet nh th nào? Mt DataSet s ràng buc vi
+  mt GridView trong WinForm hoc ASP.NET
+
+  ây, chúng ta s ràng buc Winform:
+dataGridView1.DataSource = dataSet;
+dataGridView1.DataMember = "SINHVIEN";
+ Trong ó:
+
+    dataGridView1 : Là 1 i tng DataGridView.
+    Thuc tính DataSource dùng  ly/ gán 1 ngun d liu
+
+     ang/cn ràng buc.
+    Thuc tính DataMember dùng  ly / gán tên bng trong ngun
+
+     d liu ang c hin th.
+3.2.2 Tìm hiu v DataAdapter
+
+ 3.2.2.1 Data provider
+
+ Các Data provider thông dng:
+
+Provider Name Tin t               Data Source
+                             API  Dùng cho c s d liu c
+
+ODBC Data Provider Odbc
+
+OleDb Data Provider OleDb         Dùng cho c s d liu nh
+                                  Access, Excel
+Oracle Data        Oracle         Dùng cho c s d liu Oracle
+Provider           Sql
+SQL Data Provider                 Dùng cho c s d liu SQL
+                                  Server
+Borland Data       Bdp            Dùng cho c s d liu Interbase,
+                                  SQL Server, IBM DB2, Oracle
+Provider
+   3.2.2 Tìm hiu v DataAdapter
+
+ 3.2.2.2 SQL connection
+
+    SQL Connection là i tng cha các thông tin kt ni ti
+     Database.
+
+    u tiên, chúng ta phi to chui kt ni ti database trc
+     khi thao tác vi nó.
+
+    Có 2 dng chui kt ni (ConnectString):
+   server=.tenserver;database=tendatabase;uid=tendangnhap;p
+
+     wd=matkhau
+   Hoc
+   Data Source=.tenserver;Initial Catalog=tendatabase;User
+
+     Id=tendangnhap;Password=matkhau
+    3.2.2 Tìm hiu v DataAdapter
+
+String connString =
+  "server=DUYMINH;database=DemoADO;uid=sa;
+  pwd=123456789";
+
+ Hoc
+
+String connString = "Data Source=DUYMINH;Initial
+  Catalog=DemoADO;User Id=sa;Password=123456789";
+
+Tip theo, to mt i tng SQLConnection vi tham s truyn vào
+  là chui kt ni (connString):
+
+SqlConnection connect = new SqlConnection(connString);
+
+ Chú ý: khi s dng Connection trên i tng DataReader, phi
+  óng/m Connection mt cách rõ ràng và tng mình. Còn khi s
+  dng trên mô hình phi kt ni(Disconnect), không cn phi
+  óng/m Connection mt cách th công, nó s t ng m khi cn
+  và óng khi hoàn thành.
+3.2.2.3 SQL Command
+
+ Quá trình thao tác vi Database c thc hin bi
+  mt i tng command. i tng này s gi câu
+  lnh SQL (Select, insert, update, delete...) n
+  Database, command s da vào connection  xác nh
+  Database nào mun thao tác. Có th dùng mt
+  command riêng l  thc thi câu lnh SQL hoc gán
+  command cho mt i tng SQL Data Adapter(S
+  c  cp  phn di).
+
+ - Khi to i tng Command:
+3.2.2.3 SQL Command
+
+String querySelect = "SELECT * FROM SINHVIEN";
+SqlCommand command = new
+
+  SqlCommand(querySelect, connect);
+i tng command khai báo  trên có 2 tham s:
++ Tham s th nht: câu truy vn SQL.
++ Tham s th hai: mt tham chiu ti connection.
+- Các phng thc ca Command:
+3.2.2.3 SQL Command
+
++ExecuteScalar(): thc thi các câu lnh mà kt qu tr
+  v ch mt i tng
+
+(VD: Select count(*)...).
+String querySelect = "SELECT COUNT(*) FROM
+
+  SINHVIEN";
+SqlCommand command = new
+
+  SqlCommand(querySelect, connect);
+int count = (int)command.ExecuteScalar();
+Phng thc này tr v mt i tng Object, vì vy
+
+  chúng ta phi ép kiu.
+3.2.2.3 SQL Command
+
++ExecuteReader(): thc thi các câu lnh SELECT và
+  kt qu tr v là mt DataReader.
+
+String querySelect = "SELECT * FROM SINHVIEN";
+SqlCommand command = new
+
+  SqlCommand(querySelect, connect);
+command.ExecuteReader();
+3.2.2.3 SQL Command
+
+ExecuteNonReader(): thc thi các câu lnh (Update,
+  Delete, Insert....).
+
+String querySelect = "UPDATE SINHVIEN SET
+  TEN='Ngo Thanh Lam' WHERE ID=1";
+
+SqlCommand command = new
+  SqlCommand(querySelect, connect);
+
+command.ExecuteNonReader();
+3.2.2.3 SQL Command
+
++ExecuteXMLReader(): to mt b c file XML
+  (phng thc này không có trong OleDB Data
+  Provider-dùng cho excel và acces ).
+
+String querySelect = "SELECT * FROM SINHVIEN";
+SqlCommand command = new SqlCommand(querySelect, connect);
+XmlReader xmlReader = command.ExecuteXmlReader();
+3.2.2.4 SQL Data Reader
+
+ DataReader dùng  ón nhn kt qu ca câu lnh
+  SELECT t i tng command, nó không th t khi
+  to bng t khóa new.
+
+ D liu tr v cho Data Reader là lung d liu nhanh,
+  ch truy xut d liu  cp  dòng(row) và theo chiu
+  hng nht nh. Có ngha là d liu trong i tng
+  Data Reader ch c truy xut 1 chiu và chiu ó bt
+  u t dòng th nht cho n dòng cui cùng ca
+  bng. Thc hin bi hàm Read() ­ là hàm duy chuyn
+  xung dòng tip theo.
+SqlDataReader dr = command.ExecuteReader();
+while(dr.Read())
+{
+for(int i=0;i<dr.FieldCount; i++)
+{
+Console.Write("{0,20}", dr[i]);
+}
+Console.WriteLine();
+}
+Console.ReadLine();
+3.2.2.4 SQL Data Reader
+
+ Trong ó: + dr.Read(): s tr v giá tr true/false. True
+  khi còn dòng d liu, False khi ht dong d liu. +
+  dr.FieldCount(): s tr v s ct trong table.
+
+ on code trên có ngha là s c nu còn
+  dòng(dr.Read()==true), và c t ct trái sang ct phi.
+3.2.2.5 SQL Data Adapter
+
+DataAdapter óng vai trò là cu ni gi Database và
+  DataSet.
+
+- DataAdapter s  d liu vào DataSet bng phng
+  thc Fill() khi c hoc thay i d liu mt lt vào
+  Database.
+
+- DataAdapter cha mt tham chiu ti i tng tham
+  chiu ti connection và t ng óng/m kt ni khi
+  c hoc ghi d liu trong Database.
+3.2.2.5 SQL Data Adapter
+
+- Khi to i tng SqlDataAdapter:
+public SqlDataAdapter(string selectCommandText, SqlConnection
+
+  selectConnection)
+
+  selectCommandText : Là 1 câu lnh T-SQL SELECT
+  hoc 1 stored procedure c s dng bi thuc tính
+  SelectCommand ca SqlDataAdapter.
+  selectConnection : Là 1 tham chiu ti i tng
+  Connection.
+3.3 DataSet & XML
+
+3.3.1 Lu d liu trong DataSet  dng XML
+Phng thc WriteXml c s dng  xut d liu
+
+  trong DataSet ra file XML
+static void Main(string[] args)
+      {
+         string connString = @"Data Source=.\SQLEXPRESS;AttachDbFilename=D:\Huyen Tran\slide
+    XML\DateSet1\DateSet1\sach.mdf;Integrated Security=True;User Instance=True";
+         //string connString = @"server=NGUYENDUYMINH\NGUYEN DUY
+    MINH;database=sach;Integrated Security=True;User Instance=True";
+         string qry = @"SELECT * FROM sach";
+         SqlConnection conn = new SqlConnection(connString);
+         try
+         {
+            SqlDataAdapter da = new SqlDataAdapter();
+            da.SelectCommand = new SqlCommand(qry, conn);
+            SqlCommandBuilder cb = new SqlCommandBuilder(da);
+            DataSet ds = new DataSet();
+            da.Fill(ds, "sach");
+            ds.WriteXml(@"D:\base2.xml");
+         }
+         catch (Exception e)
+         {
+            // Bt li
+            Console.WriteLine(e.Message);
+         }
+

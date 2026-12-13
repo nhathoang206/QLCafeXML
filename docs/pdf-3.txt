@@ -1,0 +1,367 @@
+Chng 2: Xây dng ng dng Windows Forms vi XML
+
+1- Project Chapter2_Windows_Application, gm các class
+-Login: cha form login vào h thng, s dng d liu trong tp user.xml
+-DashBoard: cha form gm các LinkLabel truy cp n các form Student, Course, Result
+-Student: cha form gm các TextBox, ComboBox, DataGridView và Button
+-Bn t Add các form Course, Result
+2- Các tp xml c lu trong th mc bin\data
+user.xml
+
+<?xml version="1.0"?>
+<ute>
+
+          <user code="A01" name="Ninh Vn Anh" pass="1234"/>
+          <user code="A02" name="Ninh Vn Em" pass="1234"/>
+          <user code="A02" name="Nguyn Vn Nam" pass="1234"/>
+</ute>
+
+student.xml
+
+<?xml version="1.0"?>
+<ute>
+
+            <student code="S01" name="Trn Vn Hà" class="216XML01">
+                        <course code="C01" name="Java 1" point="8" />
+                        <course code="C02" name="T tng HCM" point="7" />
+                        <course code="C04" name="Công ngh XML" point="5" />
+
+            </student>
+            <student code="S02" name="Hoàng ình t" class="216XML02">
+
+                        <course code="C01" name="Java 1" point="7" />
+                        <course code="C02" name="T tng HCM" point="9" />
+                        <course code="C03" name="C s d liu" point="8" />
+                        <course code="C04" name="Công ngh XML" point="6" />
+            </student>
+            <student code="S03" name="Nguyn Vn Bình" class="216XML02">
+                        <course code="C01" name="Java 1" point="2" />
+                        <course code="C02" name="T tng HCM" point="10" />
+                        <course code="C03" name="C s d liu" point="4" />
+                        <course code="C04" name="Công ngh XML" point="7" />
+
+            </student>
+
+</ute>
+
+3- Cu trúc Project
+
+                    Các tp hình nh .jpg, bn t ly trên internet và lu vào th
+                    mc project, sau ó add vào Resources ca project
+
+                        Right Click lên Project -> Add...
+
+                        + Chn Windows Form, nu mun thêm mt Form vào Project, bn cht là mt
+                        class k tha t lp Forms
+
+                        + Chn Class, nu mun thêm vào mt lp d liu hay th vin hàm dùng chung
+                        trong project
+
+4- Mã ngun C#
+
+a. Libarary.cs dùng nh mt class th vin các hàm trong Project
+
+using System;
+using System.Xml;
+using System.IO;
+using System.Windows.Forms;
+
+namespace Chapter2_WindowsFormsApplication {
+       public class Library{
+              public XmlDocument OpenXml(string path){
+                     // Kim tra và load tp c khai báo trong path
+                     if (File.Exists(path)){
+                             try{
+                                    XmlDocument doc = new XmlDocument();
+                                    doc.Load(path);
+                                    return doc;
+                             }
+                             catch (Exception ex){
+                                    string e= ex.Message.ToString();
+                                    MessageBox.Show("Data Is'nt Valid",
+                                         "Information",
+                                         MessageBoxButtons.OKCancel,
+                                         MessageBoxIcon.Warning);
+                        }
+                 }
+                 MessageBox.Show(path+ "not found!", "Information",
+                                   MessageBoxButtons.OKCancel, MessageBoxIcon.Warning);
+                 return null;
+          } // end function
+
+          public XmlNodeList GetList(string path, string tag){
+                 XmlDocument doc = OpenXml(path);
+                 XmlNodeList list = null;
+                 if (doc != null) {
+                        list = doc.GetElementsByTagName(tag);
+                 }
+                 return list;
+
+          }
+
+          public XmlElement Search(XmlNodeList list,string att,
+                 string value){
+                 XmlElement node = null;
+                 foreach (XmlElement el in list){
+                        if (el.GetAttribute(att) == value){
+                               node = el;
+                               break;
+                        }
+                 }
+                 return node;
+
+          } // end of method
+
+       }  // end of class
+}         // end of namespace
+
+b- DashBoard.cs
+
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Windows.Forms;
+
+namespace Chapter2_WindowsFormsApplication{
+       // Gi các form khác
+       public partial class DashBoard : Form {
+              public DashBoard() {
+                     InitializeComponent();
+              }
+
+          private void btnClose_Click(object sender, EventArgs e) {
+                 this.Close();
+
+          }
+
+          private void linkLabel1_LinkClicked(object sender,
+                                 LinkLabelLinkClickedEventArgs e){
+
+                 Student stu = new Student();
+                 stu.Show();
+              }
+
+       }
+}
+
+c-Student.cs xem, cp nht trên tp student.xml
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Windows.Forms;
+using System.Xml;
+using System.IO;
+using System.Diagnostics;
+
+namespace Chapter2_WindowsFormsApplication {
+       public partial class Student : Form {
+               // Bn phi t tên các i tng iu khin nh quy nh
+              // string pathStudent = "../data/student.xml";
+
+string pathStudent = Application.StartupPath + "\\data\\student.xml";
+
+              XmlDocument xmlStudent= new XmlDocument();
+              Library lb = new Library();
+
+              public Student() {
+                     InitializeComponent();
+                     // ---- Thêm các hàm t vit di ây
+                     InitCombo();
+                     Data2Grid("All");
+
+              }
+
+              private void Student_Load(object sender, EventArgs e){}
+
+              void InitCombo(){
+                   // Khi to danh sách các lp cho combobox
+                     xmlStudent = lb.OpenXml(pathStudent);
+                     XmlNodeList list =
+                                           xmlStudent.GetElementsByTagName("student");
+                     string tmp = "";
+                     cboClass.Items.Add("All");
+                     foreach(XmlElement ele in list){
+                            string group = ele.GetAttribute("class");
+                            if (!tmp.Contains(group))
+                            {
+                                    tmp = tmp + "," + group;
+                                    cboClass.Items.Add(group);
+                            }
+                     }
+
+              } // end of method
+void InitGrid() {
+       // nh dng datagridview
+       dgvStudent.ColumnCount = 3;
+       dgvStudent.Columns[0].Width = 127;
+       dgvStudent.Columns[0].Name = "Scode";
+       dgvStudent.Columns[1].Width = 260;
+       dgvStudent.Columns[1].Name = "SName";
+       dgvStudent.Columns[2].Width = 127;
+       dgvStudent.Columns[2].Name = "Classw";
+       dgvStudent.Rows.Clear();
+
+} //end of method
+
+void Data2Grid(string cgroup){
+       // Np d liu v sinh viên vào datagridview
+       InitGrid();
+       xmlStudent = lb.OpenXml(pathStudent);
+       XmlNodeList list =
+                            xmlStudent.GetElementsByTagName("student");
+       foreach (XmlElement ele in list){
+              string group = ele.GetAttribute("class");
+              if (cgroup == "All" || cgroup == group) {
+                     string code = ele.GetAttribute("code");
+                     string name = ele.GetAttribute("name");
+                     dgvStudent.Rows.Add(code, name, group);
+              }
+       }
+
+} // end of method
+
+private void dgvStudent_CellContentClick(object sender,
+              DataGridViewCellEventArgs e){
+
+       // a d liu t current row lên các textbox
+       string code =
+
+                     dgvStudent.CurrentRow.Cells[0].Value.ToString();
+       string name =
+
+                     dgvStudent.CurrentRow.Cells[1].Value.ToString();
+       string group =
+
+                     dgvStudent.CurrentRow.Cells[2].Value.ToString();
+       txtCode.Text = code;
+       txtName.Text = name;
+       txtClass.Text = group;
+}
+
+private void cboClass_SelectedIndexChanged(object sender,
+                                EventArgs e){
+
+       string group = cboClass.Text;
+
+       // Chn mt lp và hin th danh sách lp lên datagridview
+
+       Data2Grid(group);
+}
+
+private void Insert(){
+       if (btnInsert.Text == "Insert"){
+              btnInsert.Text = "Save";
+              btnInsert.ForeColor = Color.Red;
+              txtCode.Text = "";
+              txtName.Text = "";
+              txtClass.Text = "";
+              txtCode.Focus();
+       }
+       else {
+              XmlElement ele =
+
+                                  xmlStudent.CreateElement("student");
+              ele.SetAttribute("code", txtCode.Text);
+              ele.SetAttribute("name", txtName.Text);
+              ele.SetAttribute("class", txtClass.Text);
+              xmlStudent.DocumentElement.AppendChild(ele);
+              xmlStudent.Save(pathStudent);
+              Data2Grid("All");
+
+              btnInsert.Text = "Insert";
+              btnInsert.ForeColor = Color.Navy;
+       }
+}
+
+private void btnInsert_Click(object sender, EventArgs e){
+       Insert();
+
+}
+
+private void update(string code){
+       if (btnUpdate.Text == "Update")
+       {
+              btnUpdate.Text = "Save";
+              txtCode.Enabled = false;
+              txtName.Focus();
+              btnUpdate.ForeColor = Color.Red;
+       }
+       else
+       {
+              if (code != ""){
+                     xmlStudent = lb.OpenXml(pathStudent);
+                     XmlNodeList list =
+                            xmlStudent.GetElementsByTagName("student");
+                     XmlElement node =
+                            (XmlElement)lb.Search(list,"code",code);
+                     node.SetAttribute("name",txtName.Text);
+                     xmlStudent.Save(pathStudent);
+                     Data2Grid("All");
+              }
+              btnUpdate.Text = "Update";
+              btnUpdate.ForeColor = Color.Navy;
+              txtCode.Enabled = true;
+       }
+
+}
+
+void btnUpdate_Click(object sender, EventArgs e){
+       update(txtCode.Text);
+
+}
+
+void delete(string code){
+         xmlStudent = lb.OpenXml(pathStudent);
+         if (code.Trim() == "")
+         {
+
+                MessageBox.Show("Chn mt dòng");
+         }
+         else
+         {
+
+                XmlNodeList list =
+                         xmlStudent.GetElementsByTagName("student");
+
+                XmlElement node = lb.Search(list, "code", code);
+                DialogResult res =
+
+                   MessageBox.Show("Are you sure you want to Delete",
+                   "Confirmation",
+                   MessageBoxButtons.YesNo,
+                   MessageBoxIcon.Question);
+
+                if (res == DialogResult.Yes)
+                {
+
+                       node.ParentNode.RemoveChild(node);
+                       xmlStudent.Save(pathStudent);
+                       Data2Grid("All");
+                }
+         }
+
+      }
+
+      void btnDelete_Click(object sender, EventArgs e) {
+              delete(txtCode.Text);
+
+      }// end of method
+
+      private void btnClose_Click(object sender, EventArgs e){
+
+         this.Close();
+
+      }
+
+   }     // end of class
+
+}        // end of namespace
+

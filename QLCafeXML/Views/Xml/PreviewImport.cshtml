@@ -1,0 +1,16 @@
+@model SyncPreview
+@{ViewData["Title"]="Xem trước đồng bộ";}
+<div class="page-heading"><div><h1>Xem trước đồng bộ XML → SQL</h1><p>@(Model.Replace?"Đồng bộ toàn bộ, bao gồm xóa bản ghi vắng mặt.":"Gộp dữ liệu, giữ các bản ghi SQL khác.")</p></div></div>
+<div class="alert alert-info">@Model.Changes.Count thay đổi. Dữ liệu SQL sẽ được sao lưu trong cùng giao dịch trước khi cập nhật. Nếu XML hoặc SQL thay đổi sau bước này, bạn cần xem trước lại.</div>
+<section class="panel table-responsive"><table class="table"><thead><tr><th>Danh mục</th><th>Mã</th><th>Thao tác</th><th>Trường thay đổi</th></tr></thead><tbody>
+@foreach(var change in Model.Changes){<tr><td>@change.Entity</td><td>@change.Key</td><td><span class="badge-status">@change.Operation</span></td><td>@change.Description</td></tr>}
+@if(Model.Changes.Count==0){<tr><td colspan="4">Không có thay đổi dữ liệu.</td></tr>}
+</tbody></table>
+<form asp-action="Import" method="post" data-confirm="Áp dụng các thay đổi đã xem trước vào SQL Server?">
+    <input type="hidden" name="version" value="@Model.XmlVersion"/>
+    <input type="hidden" name="sqlVersion" value="@Model.SqlVersion"/>
+    <input type="hidden" name="replace" value="@Model.Replace.ToString().ToLowerInvariant()"/>
+    <label class="form-check my-3"><input class="form-check-input" name="confirmed" value="true" type="checkbox" required/>Tôi đã kiểm tra các thay đổi ở trên.</label>
+    <button class="btn btn-primary" disabled="@(Model.Changes.Count==0)">Xác nhận đồng bộ</button>
+    <a class="btn btn-outline-secondary" asp-action="Index">Quay lại</a>
+</form></section>

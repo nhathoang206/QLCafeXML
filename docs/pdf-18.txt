@@ -1,0 +1,1095 @@
+       Hc XML c bn và nâng cao
+
+XML là vit tt ca eXtensible Markup Language (Ngôn ng ánh du m rng) và là mt ngôn
+ng ánh du da trên text c k tha t Standard Generalized Markup Language (SGML).
+
+Các tính cht ca XML:
+
+    1. XML là ngôn ng có tính cht ánh du
+    2. c thit k  lu tr và truyn ti d liu
+    3. Xut hin cui thp niên 90
+    4. Theo chun W3C t nm 1998
+    5. Có th t mô t d liu
+    6. Có th cha d liu, nhng li không th hin th
+    7. Không c nh ngha trc. Bn phi t nh ngha các th XML
+    8. Là mt ngôn ng và nn tng c lp
+
+ vic hc tp có hiu qu, và  giúp bn hng thú hn vi bài hc, trc khi bt u lot bài
+này, bn nên có s hiu bit nht nh v HTML và JavaScript.
+
+XML LÀ GÌ?
+
+XML là vit tt ca eXtensible Markup Language (Ngôn ng ánh du m rng) và là mt ngôn
+ng ánh du da trên text c k tha t Standard Generalized Markup Language (SGML).
+
+Các th trong XML thng không c nh ngha trc mà chúng c to theo quy c ca
+ngi dùng. XML gii thiu các tính nng mi bng vic da trên các u im ca HTML.
+
+Có mt s c trng làm XML hu ích hn trong các h thng và gii pháp a dng:
+
+      XML là có th m rng: XML cho phép bn to các th theo qui c ca riêng mình 
+          phù hp vi ng dng ca bn.
+
+      XML mang d liu, ch không hin th nó: XML cho phép bn lu gi d liu không quan
+          tâm n cái cách nó s c hin th.
+
+      XML là mt chun chung: XML c phát trin bi t chc World Wide Web Consortium
+          (W3C) và là có sn nh là mt chun m.
+S dng XML
+
+XML có th c s dng :
+
+      XML có th núp phía sau  n gin hóa vic to các tài liu HTML cho các Website ln.
+
+      XML có th c s dng  trao i thông tin gia các t chc và h thng.
+
+      XML có th c s dng  Offload và Reload các c s d liu.
+
+      XML có th c s dng  lu tr và sp xp d liu, có th tinh ch d liu cn x lý.
+
+      XML có th d dàng  c hp nht vi Style Sheet  to ra hu nh bt k kt qu
+           mong mun nào.
+
+      Nói chung, bt k kiu d liu nào có th c biu din nh là mt tài liu XML.
+
+Markup là gì?
+
+XML là mt ngôn ng ánh du (Markup Language), mà nh ngha tp hp các qui tc  mã hóa
+các tài liu trong mt nh dng có th c c bi con ngi và máy tính. Vy mt Markup
+Language là gì? Markup là thông tin c b sung vào mt tài liu nhm nâng cao ý ngha ca nó
+theo các cách c th, trong ó nó nhn din các thành phn và cách chúng liên quan vi nhau.
+Chính xác hn, mt Markup Language là mt tp hp các biu tng có th c t trong text
+ca mt tài liu  phân ranh gii và gán nhãn các phn ca tài liu ó.
+
+Ví d sau minh ha cách XML ánh du trông nh th nào, khi c nhúng trong mt phn ca
+text:
+
+<message>
+    <text>Hello, world!</text>
+
+</message>
+
+Ví d trên bao gm các biu tng ánh du, hoc các th nh <message>...</message> và
+<text>... </text>. Các th <message> và </message> ánh du phn bt u và phn cui ca
+on XML code. Các th <text> and </text> bao quanh phn vn bn Hello, world!.
+
+XML có phi là mt ngôn ng lp trình?
+
+Mt ngôn ng lp trình gm các qui tc v cú pháp và t vng ca riêng nó mà c s dng 
+to các chng trình máy tính. Các chng trình này ch dn máy tính thc hin các tác v c th.
+XML không  tiêu chun  là mt ngôn ng lp trình khi nó không thc hin bt k thut toán hay
+k thut tính toán nào. Nó thng c lu tr trong mt text file n gin và c x lý bi phn
+mm c bit có kh nng thông dch XML.
+
+CÚ PHÁP CA XML
+
+Chng này trình bày cho bn các qui tc cú pháp n gin  vit mt tài liu XML. Ví d di là
+mt tài liu XML y :
+
+<?xml version="1.0"?>
+<contact-info>
+<name>Tanmay Patil</name>
+<company>TutorialsPoint</company>
+<phone>(011) 123-4567</phone>
+</contact-info>
+
+Bn  ý trong ví d trên có hai loi thông tin:
+      Thông tin ánh du, nh <contact-info> và
+      Text, hoc d liu là ký t, nh Tutorials Point và (040) 123-4567.
+
+S  sau minh ha qui tc cú pháp  vit các kiu ánh du và text khác nhau trong mt tài liu
+XML.
+
+Chúng ta i vào gii thích chi tit cho tng phn:
+Khai báo XML (XML Declaration)
+
+Tài liu XML có th tùy ý có mt phn khai báo XML. Nó c vit nh sau:
+
+<?xml version="1.0" encoding="UTF-8"?>
+
+ ây, version là phiên bn XML và encoding xác nh mã hóa ký t c s dng trong tài liu.
+
+Các qui tc cú pháp  khai báo XML
+
+      Khai báo XML (XML declaration) là phân bit kiu ch và phi bt u vi "<?xml>"  ây
+           "xml" vit  dng ch thng.
+
+      Nu tài liu cha khai báo XML, thì nó phi là lnh u tiên ca tài liu XML.
+
+      Khai báo XML phi là lnh u tiên ca tài liu XML.
+
+      Mt HTTP Protocol có th ghi è giá tr ca encoding mà bn t trong khai báo XML.
+
+Tags và Elements
+
+Mt XML file c cu thành bi mt s phn t XML (Element), còn c gi là XML-node hoc
+XML-tags. Tên các phn t XML c bao trong các du < > nh sau:
+
+<element>
+
+Qui tc cú pháp (Syntax Rules) cho các th và phn t
+
+Cú pháp phn t: Mi phn t XML cn c bao trong hoc vi phn t bt u hoc kt thúc
+nh sau:
+
+<element>....</element>
+
+Hoc n gin theo cách:
+
+<element/>
+
+Lng các phn t: Mt phn t XML có th cha nhiu phn t XML khác nh là con ca nó,
+nhng các phn t con này phi không è lên nhau, ví d: Mt th óng ca mt phn t phi có
+cùng tên nh th m kt ni vi nó.
+
+Ví d sau minh ha các th lng nhau sai cú pháp:
+
+<?xml version="1.0"?>
+<contact-info>
+<company>TutorialsPoint
+<contact-info>
+</company>
+
+Ví d sau minh ha các th lng nhau úng cú pháp:
+
+<?xml version="1.0"?>
+<contact-info>
+<company>TutorialsPoint</company>
+<contact-info>
+
+Phn t gc (Root Element): Mt tài liu XML có th ch có mt phn t gc. Ví d sau minh ha
+mt tài liu XML sai cú pháp, bi vì c hai phn t x và y xut hin  cp cao nht mà không phi
+là mt phn t gc.
+
+<x>...</x>
+<y>...</y>
+
+Còn ây là ví d v úng cú pháp:
+
+<root>
+    <x>...</x>
+    <y>...</y>
+
+</root>
+
+Phân bit kiu ch: Tên ca các phn t XML là phân bit kiu ch. Ngha là tên ca th m và
+th óng phi cùng kiu.
+
+Ví d, <contact-info> là khác vi <Contact-Info>.
+
+Thuc tính (Attributes)
+
+Mt thuc tính xác nh thuc tính cho phn t, s dng mt cp tên/giá tr. Mt phn t XML có
+th có mt hoc nhiu thuc tính. Ví d:
+
+<a href="http://www.tutorialspoint.com/">Tutorialspoint!</a>
+
+ ây href là tên thuc tính và http://www.tutorialspoint.com/ là giá tr thuc tính.
+Qui tc cú pháp cho thuc tính trong XML
+
+      Tên thuc tính trong XML là phân bit kiu ch (không ging nh HTML). Tc
+          là,HREF và href là hai thuc tính khác nhau trong XML.
+
+      Cùng mt thuc tính không th có hai giá tr trong mt cú pháp. Ví d sau là sai cú pháp bi
+          vì thuc tính b c xác nh hai ln:
+
+            <a b="x" c="y" b="z">....</a>
+
+      Tên thuc tính c nh ngha không có s trích dn, trong khi giá tr thuc tính phi luôn
+          luôn trong các du trích dn. Ví d sau là sai cú pháp:
+
+            <a b=x>....</a>
+
+           Trong ví d này, giá tr thuc tính không c nh ngha trong các du trích dn.
+
+Tham chiu trong XML
+
+Tham chiu (References) thng cho phép bn thêm hoc bao phn text hoc phn ánh du b
+sung trong mt tài liu XML. Các tham chiu luôn luôn bt u vi biu tng "&" , ây là ký t
+dành riêng và kt thúc vi ký t ";". XML có hai kiu tham chiu:
+
+Tham chiu thc th (Entity Reference): Mt tham chiu thc th cha mt tên gia du tách
+m và du tách óng. Ví d: &amp; có amp là tên. Tên tham chiu ti mt chui vn bn hoc
+ánh du ã c nh ngha trc.
+
+Tham chiu ký t (Character Reference): Cha các tham chiu, ví d &#65;, cha mt du bm
+(#) c theo sau bi mt s. S này luôn luôn tham chiu ti mã hóa Unicode ca ký t. Trong ví
+d này, 65 tham chiu ti ch cái "A".
+
+Text trong XML
+
+      Tên ca phn t XML và thuc tính XML là phân bit kiu ch, ngha là tên ca phn t m
+          và phn t óng phi  c vit cùng kiu.
+
+       tránh các vn  v mã hóa ký t, tt c XML file nên c lu  dng Unicode UTF-8
+          hoc UTF-16.
+
+      Các ký t whitespace nh khong trng, tab và ngt dòng gia các phn t XML và gia
+          các thuc tính XML s b b qua.
+    Mt s ký t c dành riêng trong cú pháp XML. Vì th, chúng không th c s dng
+        mt cách trc tip.  s dng chúng, mt s thc th thay th c s dng, các thc th
+        này c lit kê trong bng di:
+
+Ký t không c phép s dng  Thc th thay th  Miêu t
+
+<                        &lt;            Nh hn
+
+>                        &gt;            Ln hn
+
+&                        &amp;           Và
+
+'                        &apos;          Du nháy n
+
+"                        &quot;          Trích dn kép
+
+DOCUMENT TRONG XML
+
+Mt Document (tài liu) là mt n v c s ca thông tin XML c cu thành bi các phn t và
+ánh du khác. Mt tài liu XML có th cha các d liu a dng. Ví d, c s d liu ca các s,
+các s biu din cu trúc phân t hoc mt phng trình toán hc.
+
+Ví d tài liu XML
+
+Ví d sau minh ha mt tài liu XML:
+
+<?xml version="1.0"?>
+<contact-info>
+
+    <name>Tanmay Patil</name>
+    <company>TutorialsPoint</company>
+    <phone>(011) 123-4567</phone>
+</contact-info>
+
+Hình nh sau minh ha các phn ca tài liu XML:
+Phn Document Prolog
+
+Phn này  trên cùng ca tài liu, trc phn t gc. Phn này gm:
+
+      Khai báo XML
+      Khai báo kiu tài liu
+Bn theo link sau  tìm hiu chi tit v: Khai báo XML.
+
+Phn Document Element
+
+Phn này là các khi ca XML. Chúng phân chia tài liu thành các phn theo mt cu trúc có h
+thng, mi phn phc v cho mt mc ích c th. Các phn t có th là các Container, là mt t
+hp gm text và các phn t khác.
+
+KHAI BÁO XML
+
+Chng này trình bày chi tit cho bn v khai báo XML. Khai báo XML  chun b mt XML
+Processor  phân tích cú pháp tài liu XML. Nó là tùy ý, nhng khi c s dng, nó phi xut
+hin  dòng u tiên trong tài liu XML.
+
+Cú pháp
+
+Cú pháp c bn ca khai báo XML là:
+
+<?xml
+    version="version_number"
+    encoding="encoding_declaration"
+    standalone="standalone_status"
+
+?>
+
+Mi tham s bao gm tên tham s, du bng, và giá tr tham s t trong mt trích dn. Bng sau
+mô t chi tit cú pháp trên:
+Tham s      Giá tr tham s             Miêu t
+
+Version     1.0                       Xác nh phiên bn XML chun
+
+Encoding    UTF-8, UTF-16, ISO-       Xác nh mã hóa ký t c s dng trong tài
+                                      liu. Mã hóa ký t mc nh là UTF-8
+            10646-UCS-2,   ISO-
+
+            10646-UCS-4, ISO-8859-
+
+            1 ti ISO-8859-9, ISO-
+
+            2022-JP, Shift_JIS, EUC-
+
+            JP
+
+Standalone  yes hoc no.               Nó thông báo cho Parser rng có ph thuc
+                                      vào thông tin t ngun ngoi vi không, ví d
+                                      Document Type Definition (DTD) bên ngoài,
+                                      cho ni dung ca nó. Giá tr mc nh c
+                                      thit lp là no. Nu thit lp là yes, nó thông
+                                      báo cho Processor là không cn các khai báo
+                                      bên ngoài  phân tích tài liu
+
+Qui tc khai báo XML
+
+Mt khai báo XML phi tuân theo các qui tc sau:
+      Nu có khai báo XML, nó phi c t trong dòng u tiên ca tài liu XML.
+      Nu có khai báo XML, nó phi cha thuc tính version number.
+      Tên và giá tr các tham s phi là phân bit kiu ch.
+      Tên luôn luôn  dng ch thng.
+      Th t t xác tham s là quan trng. Th t úng là: version, encoding và standalone.
+      Trích dn n hoc kép có th c s dng.
+      Khai báo XML không có th óng, ví d: </?xml>
+Ví d khai báo XML
+
+Di ây là mt s ví d v khai báo XML:
+Khai báo XML không có tham s:
+
+<?xml >
+
+Khai báo XML vi nh ngha phiên bn:
+
+<?xml version="1.0">
+
+Khai báo XML có tt c các tham s:
+
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+
+Khai báo XML có tt c các tham s trong du trích dn n:
+
+<?xml version='1.0' encoding='iso-8859-1' standalone='no' ?>
+
+TH TRONG XML
+
+Chng này trình bày phn quan trng nht trong XML là các th (tag) ca nó. Các th XML cu
+thành nên XML. Chúng nh ngha phm vi mt phn t trong XML. Chúng cng có th c s
+dng  chèn các comment, khai báo các thit lp cn thit  phân tích môi trng và  chèn các
+ch lnh c bit.
+Chúng ta có th phân loi các th XML thành:
+
+Th m trong XML
+
+Phn bt u ca mi phn t XML không trng c ánh du bi mt th m. Ví d v mt th
+m là:
+
+<address>
+
+Th óng trong XML
+
+Mi phn t mà có mt th m nên kt thúc vi mt th óng. Ví d v th óng là:
+
+</address>
+
+Ghi nh là các th óng phi có du gch chéo (/)  trc tên phn t.
+Th trng trong XML
+
+Phn text xut hin gia th m và th óng c gi là ni dung. Mt phn t không có ni dung
+nào c coi là trng (empty). Mt phn t trng có th c biu din theo hai cách:
+
+(1) Mt th m b óng ngay bi mt th óng, nh sau:
+
+<hr></hr>
+
+(2) Mt phn t trng hoàn toàn nh sau:
+
+<hr />
+
+Các th phn t trng có th c s dng cho bt k phn t nào mà không có ni dung.
+
+Qui tc th trong XML
+
+Bn cn tuân theo mt s qui tc di ây khi s dng th trong XML:
+
+Qui tc 1
+
+Th trong XML là phân bit kiu ch. Dòng code sau là mt cú pháp sai </Address>, bi vì hai th
+này có kiu ch khác nhau.
+
+<address>This is wrong syntax</Address>
+
+Dòng code sau là cú pháp úng, vi th m và th óng có cùng kiu:
+
+<address>This is correct syntax</address>
+
+Qui tc 2
+
+Các th trong XML phi c t trong mt th t chính xác, ví d: mt th XML c m trong
+phn t khác phi c óng trc khi phn t bên ngoài ó c óng. Ví d:
+
+<outer_element>
+    <internal_element>
+         This tag is closed before the outer_element
+    </internal_element>
+
+</outer_element>
+
+PHN T TRONG XML
+Các phn t XML có th c nh ngha nh là các khi xây dng nên XML. Các phn t có th
+vn hành nh là các Container  gi text, phn t, thuc tính, i tng media.
+
+Mi phn t XML cha mt hoc nhiu phn t, phm vi ca chúng c gii hn bi các th óng
+và th m hoc c gii hn bi các phn t trng.
+
+Cú pháp
+
+Cú pháp c bn  vit mt phn t XML là:
+
+<element-name attribute1 attribute2>
+....content
+</element-name>
+
+ ây:
+
+      element-name là tên phn t. Kiu ch ca tên phi là nh nhau trong th óng và th m.
+
+      attribute1, attribute2 là các thuc tính ca phn t, c phân bit bi các khong trng
+           trng. Mt thuc tính nh ngha thuc tính ca phn t. Nó liên kt mt tên vi mt giá tr,
+           mà là mt chui ký t. Mt thuc tính c vit nh sau:
+
+            name = "value"
+
+           name c theo sau bi mt du bng (=) và mt chui value bên trong trích dn kép (" ")
+           hoc trích dn n (' ').
+
+Phn t trng trong XML
+
+Mt phn t trng (phn t không có ni dung) có cú pháp sau:
+
+<name attribute1 attribute2.../>
+
+Ví d mt tài liu XML s dng các phn t a dng:
+
+<?xml version="1.0"?>
+<contact-info>
+
+    <address category="residence">
+         <name>Tanmay Patil</name>
+         <company>TutorialsPoint</company>
+         <phone>(011) 123-4567</phone>
+    <address/>
+</contact-info>
+
+Qui tc cho các phn t trong XML
+
+Các qui tc sau là bt buc khi bn s dng các phn t XML:
+
+      Mt tên phn t có th cha bt k ký t ch-s nào. Ch có các du sau c cho phép
+           xut hin trong tên phn t là: du gch ni (-), du gch di (_), và du chm (.).
+
+      Các tên phn t là phân bit kiu ch. Ví d: Address và address là các tên khác nhau.
+
+      Th m và óng ca mt phn t phi ging nhau.
+
+      Mt phn t, mà là mt Container, có th cha text hoc phn t khác, nh trong ví d trên.
+
+THUC TÍNH TRONG XML
+
+Chng này trình bày cho bn v thuc tính trong XML. Các thuc tính là các phn ca các phn
+t XML. Mt phn t có th có nhiu thuc tính duy nht. Các thuc tính cung cp thêm thông tin
+v các phn t XML. Mt thuc tính XML luôn luôn là mt cp name-value.
+
+Cú pháp
+
+Mt thuc tính XML có cú pháp nh sau:
+
+<element-name attribute1 attribute2 >
+....content..
+< /element-name>
+
+ ây, attribute1 và attribute2 có mu nh sau:
+
+name = "value"
+
+value phi nm trong du trích dn n (" ") hoc trích dn kép (' ').  ây, attribute1 vàattribute2 là
+nhãn thuc tính duy nht.
+
+Các thuc tính c s dng  thêm mt nhãn duy nht cho mt phn t, t nhãn trong mt
+Category, thêm mt Boolean flag, hoc liên kt nó vi mt s chui d liu. Ví d sau minh ha s
+s dng ca thuc tính:
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE garden [
+    <!ELEMENT garden (plants)*>
+    <!ELEMENT plants (#PCDATA)>
+    <!ATTLIST plants category CDATA #REQUIRED>
+
+]>
+<garden>
+
+    <plants category="flowers" />
+    <plants category="shrubs">
+    </plants>
+</garden>
+
+Các thuc tính c s dng  phân bit các phn t có cùng tên. Khi bn không mun to mt
+phn t mi trong mi tình hung, thì s dng mt thuc tính có th b sung thêm s khác nhau
+gia hai hoc nhiu phn t tng t.
+
+Trong ví d trên, chúng ta ã phân loi các plants bng vic thêm thuc tính category và gán các
+giá tr khác nhau cho mi phn t. Vì th, chúng ta có hai loi plants, mt là flowersvà loi khác
+là shrubs. Do ó, chúng ta có hai phn t plants vi các thuc tính khác nhau.
+
+Bn cng có th nhn thy rng chúng ta ã khai báo thuc tính này ti phn u ca XML.
+
+Kiu thuc tính trong XML
+
+Bng di lit kê các kiu thuc tính trong XML:
+
+Kiu thuc tính Miêu t
+
+StringType     Nó nhn bt k chui hng nào nh là mt giá tr. CDATA là mt
+               StringType. CDATA là d liu ký t. Ngha là, bt c chui ký t không
+               ánh du nào là mt phn hp l ca thuc tính
+
+TokenizedType  ây là mt kiu khá phc tp. Các ràng buc giá tr ghi chú trong cú pháp
+               c áp dng sau khi giá tr thuc tính c tiêu chun hóa. Các thuc
+               tính kiu TokenizedType c cung cp nh sau:
+
+                ID: Nó c s dng  xác nh phn t là duy nht
+                IDREF: Nó c s dng  tham chiu mt ID mà ã c ch
+                     nh cho phn t khác
+                 IDREFS: Nó c s dng  tham chiu ti tt c ID ca mt
+
+                     phn t
+                 ENTITY: Nó ch rng thuc tính s biu din mt thc th bên
+
+                     ngoài trong tài liu
+                 ENTITIES: Nó ch rng thuc tính s biu din các thc th bên
+
+                     ngoài trong tài liu
+                 NMTOKEN: Nó là tng t nh CDATA vi các s ràng buc v
+
+                     kiu d liu nào có th là mt phn ca thuc tính này
+                 NMTOKENS: Nó là tng t nh CDATA vi các s ràng buc v
+
+                     kiu d liu nào có th là mt phn ca thuc tính này
+
+EnumeratedType  Nó có mt danh sách các giá tr c nh ngha trc trong khai báo
+                ca nó.  bên ngoài danh sách, nó phi gán mt giá tr. Có hai kiu thuc
+                tính dng EnumeratedType:
+
+                                NotationType: Nó khai báo rng mt phn t s c tham chiu
+                                    ti mt NOTATION ã c khai báo  âu ó trong tài liu XML
+
+                                Enumeration: Cho phép bn nh ngha danh sách các giá tr c
+                                    th mà giá tr thuc tính phi kt ni
+
+Qui tc cho thuc tính phn t trong XML
+
+Bn cn theo các qui tc di ây khi s dng thuc tính phn t trong XML:
+
+      Mt tên thuc tính phi không xut hin nhiu hn mt ln trong cùng th óng và th m.
+
+      Mt thuc tính phi c khai báo trong Document Type Definition (DTD) bi s dng mt
+           khai báo danh sách thuc tính.
+
+      Các giá tr thuc tính phi không cha các tham chiu thc th trc tip hoc gián tip ti
+           các thc th bên ngoài.
+
+      Phn text thay th ca mt thc th c tham chiu trc tip hoc gián tip trong mt giá
+           tr thuc tính phi không cha du nh hn <
+
+COMMENT TRONG XML
+Chng này trình bày v cách comment làm vic trong XML. Comment trong XML là tng t nh
+trong HTML. Các comment c b sung  thêm li ghi chú hoc gii thích phn code, giúp cho
+XML code d hiu hn.
+
+Comment có th c s dng  bao các link, thông tin và các mc có liên quan. Chúng là nhìn
+thy ch trong source code; không trong XML code. Các comment có th xut hin  bt c âu
+trong XML code.
+
+Cú pháp
+
+Comment trong XML có cú pháp nh sau:
+
+   <!-------Your comment----->
+
+Mt comment bt u vi <!-- và kt thúc vi -->. Bn có th thêm phn ghi chú vn bn nh là các
+comment  gia các ký t. Bn không c lng comment này bên trong comment khác.
+
+Ví d
+
+Ví d sau minh ha s s dng ca comment trong tài liu XML:
+
+<?xml version="1.0" encoding="UTF-8" ?>
+<!---Students grades are uploaded by months---->
+<class_list>
+
+    <student>
+         <name>Tanmay</name>
+         <grade>A</grade>
+
+    </student>
+</class_list>
+
+Bt k text nào  gia <!-- và --> c xem nh là mt comment.
+
+Qui tc cho Comment trong XML
+
+Di ây là mt s qui tc nên c áp dng khi s dng comment:
+
+      Các comment không th xut hin trc phn khai báo XML.
+
+      Các comment có th xut hin  bt c âu trong mt tài liu.
+
+      Các comment không c xut hin bên trong các giá tr thuc tính.
+
+      Comment này không c lng trong comment khác.
+DTD TRONG XML
+
+Document Type Declaration trong XML, gi tt là DTD, là mt cách  miêu t ngôn ng XML. DTD
+kim tra t vng và tính hp l ca cu trúc tài liu XML theo các qui tc ng pháp ca ngôn ng
+XML thích hp.
+
+Mt DTD trong XML có th hoc c xác nh bên trong tài liu, hoc có th c gi trong mt
+tài liu riêng bit.
+
+Cú pháp
+
+Cú pháp c bn ca DTD trong XML là:
+
+<!DOCTYPE element DTD identifier
+[
+
+    declaration1
+    declaration2
+    ........
+]>
+
+Trong cú pháp trên:
+
+      DTD bt u vi delimiter là <!DOCTYPE.
+
+      Mt element (phn t) nói cho Parser  phân tích cú pháp tài liu t phn t gc ã cho.
+
+      DTD identifier là mt nh danh cho Document Type Definition, mà có th là path ti mt file
+           trên h thng hoc URL ti mt file trên mng. Nu DTD ang tr ti path bên ngoài, thì nó
+           c gi là External Subset.
+
+      Du ngoc móc vuông [ ] bao quanh mt danh sách tùy ý các khai báo thc th, c gi
+           là Internal Subset.
+
+Internal DTD trong XML
+
+Mt DTD c xem nh là mt DTD ni ti nu các phn t c khai báo bên trong XML file. 
+xem nó nh là DTD ni ti, thuc tính standalone trong khai báo XML phi c thit lp là yes.
+Ngha là, khai báo làm vic c lp vi ngun ngoi vi.
+
+Cú pháp
+
+Cú pháp ca DTD ni ti trong XML nh sau:
+<!DOCTYPE root-element [element-declarations]>
+
+ ây, root-element là tên ca phn t gc và element-declarations là ni bn khai báo các phn
+t.
+
+Ví d
+
+Sau ây là ví d n gin ca DTD ni ti.
+
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<!DOCTYPE address [
+
+    <!ELEMENT address (name,company,phone)>
+    <!ELEMENT name (#PCDATA)>
+    <!ELEMENT company (#PCDATA)>
+    <!ELEMENT phone (#PCDATA)>
+]>
+<address>
+    <name>Tanmay Patil</name>
+    <company>TutorialsPoint</company>
+    <phone>(011) 123-4567</phone>
+</address>
+
+Chúng ta cùng phân tích on code trên:
+
+Phn u khai báo - Bt u khai báo XML vi lnh sau:
+
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+
+DTD - Ngay sau phn u khai báo là phn khai báo kiu tài liu, thng là DOCTYPE:
+
+<!DOCTYPE address [
+
+Khai báo DOCTYPE có mt du chm than (!) ti phn u ca tên phn t. DOCTYPE thông báo
+cho Parser rng mt DTD c liên kt vi tài liu XML này.
+
+Phn thân DTD - Khai báo DOCTYPE c theo sau bi phn thân ca DTD ó,  ó bn khai
+báo các phn t, thuc tính, thc th.
+
+<!ELEMENT address (name,company,phone)>
+<!ELEMENT name (#PCDATA)>
+<!ELEMENT company (#PCDATA)>
+<!ELEMENT phone_no (#PCDATA)>
+
+Mt s phn t c khai báo  ây mà cu to nên t vng ca tài liu <name> document.
+<!ELEMENT name (#PCDATA)> nh ngha phn t name là kiu "#PCDATA".  ây #PCDATA
+ngha là parse-able text data (d liu text có th phân tích cú pháp).
+
+Phn cui khai báo - Cui cùng, khu vc khai báo DTD c kt thúc bi s dng mt du ngoc
+móc vuông óng và mt du ln hn (]>). Nó kt thúc khai báo DTD và theo sau là tài liu XML.
+
+Qui tc cho DTD trong XML
+
+      DTD phi xut hin  phn bt u ca tài liu (ch c t trc bi XML header). Nó
+           không c cho phép xut hin  bt c âu khác bên trong tài liu.
+
+      Tng t nh khai báo DOCTYPE, khai báo phn t phi bt u vi mt du chm than
+           (!).
+
+      Name trong DTD phi kt ni vi kiu phn t ca phn t gc.
+
+External DTD trong XML
+
+Mt External DTD (DTD ngoi vi) c khai báo bên ngoài XML file. Chúng c truy cp bng
+vic xác nh các thuc tính h thng mà có th là .dtd file hoc mt URL hp l.  xem nó nh là
+DTD ngoi vi, thuc tính standalone trong khai báo XML phi c thit lp là no. Ngha là, khai
+báo bao thông tin t ngun bên ngoài.
+
+Cú pháp
+
+Sau ây là cú pháp cho DTD ngoi vi:
+
+<!DOCTYPE root-element SYSTEM "file-name">
+
+ ây, file-name là file vi uôi .dtd.
+
+Ví d
+
+Ví d sau minh ha s s dng ca DTD ngoi vi:
+
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<!DOCTYPE address SYSTEM "address.dtd">
+<address>
+
+   <name>Tanmay Patil</name>
+   <company>TutorialsPoint</company>
+   <phone>(011) 123-4567</phone>
+</address>
+
+Ni dung ca DTD file là address.dtd nh sau:
+
+<!ELEMENT address (name,company,phone)>
+<!ELEMENT name (#PCDATA)>
+<!ELEMENT company (#PCDATA)>
+<!ELEMENT phone (#PCDATA)>
+
+Kiu tham chiu trong XML
+
+Bn có th tham chiu mt DTD ngoi vi bi s dng các nh danh h thng (System Identifier)
+hoc nh danh chung (Public Identifier).
+
+NH DANH H THNG (SYSTEM IDENTIFIER)
+Mt nh danh h thng cho bn kh nng xác nh v trí ca mt file ngoi vi cha các khai báo
+DTD. Cú pháp là nh sau:
+
+<!DOCTYPE name SYSTEM "address.dtd" [...]>
+
+Bn có th thy rng, nó cha t khóa SYSTEM và mt tham chiu URI tr ti v trí ca tài liu.
+
+NH DANH CHUNG (PUBLIC IDENTIFIER)
+nh danh chung cung cp mt k thut  xác nh v trí DTD resource và c vit nh sau:
+
+<!DOCTYPE name PUBLIC "-//Beginning XML//DTD Address Example//EN">
+
+Nó bt u vi t khóa PUBLIC, c theo sau bi mt nh danh c th. nh danh chung c
+s dng  nhn din mt entry trong mt catalog. nh danh chung có th theo sau bt k nh
+dng nào, tuy nhiên mt nh dng thng c s dng nht là Formal Public Identifiers, hoc
+FPIs.
+
+SCHEMA TRONG XML
+
+Schema trong XML c bit n rng rãi vi tên XML Schema Definition (XSD). Nó c s dng
+ miêu t và xác nhn cu trúc và ni dung ca d liu XML. Schema trong XML nh ngha kiu
+phn t, thuc tính và d liu. Phn t Schema h tr Namespace. Nó tng t nh mt Schema
+trong c s d liu mà miêu t d liu trong mt c s d liu.
+
+Cú pháp
+
+Bn cn khai báo mt Schema trong tài liu XML ca mình nh sau:
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+Ví d
+
+Ví d sau minh ha cách s dng Schema:
+
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+<xs:element name="contact">
+
+      <xs:complexType>
+             <xs:sequence>
+                   <xs:element name="name" type="xs:string" />
+                   <xs:element name="company" type="xs:string" />
+                   <xs:element name="phone" type="xs:int" />
+             </xs:sequence>
+
+      </xs:complexType>
+</xs:element>
+</xs:schema>
+
+Ý tng c bn ng sau Schema là chúng miêu t nh dng chính thng mà mt tài liu XML có
+th nhn.
+
+Các phn t
+
+Nh ã trình bày trong chng Phn t trong XML, các phn t là các khi cu thành tài liu
+XML. Mt phn t có th c nh ngha bên trong mt XSD nh sau:
+
+<xs:element name="x" type="y"/>
+
+Kiu nh ngha
+
+Bn có th nh ngha các phn t Schema trong XML theo các cách sau:
+
+Kiu n gin: Ch c s dng trong ng cnh text. Mt s kiu n gin c nh ngha
+trc là: xs:integer, xs:boolean, xs:string, xs:date. Ví d:
+
+<xs:element name="phone_number" type="xs:int" />
+Kiu phc tp: Mt kiu phc tp là mt Container cho các nh ngha phn t khác. iu này cho
+phép bn xác nh các phn t con nào mà mt phn t có th cha và  cung cp mt s cu
+trúc bên trong tài liu XML ca bn. Ví d:
+
+<xs:element name="Address">
+      <xs:complexType>
+             <xs:sequence>
+                   <xs:element name="name" type="xs:string" />
+                      <xs:element name="company" type="xs:string" />
+                   <xs:element name="phone" type="xs:int" />
+             </xs:sequence>
+      </xs:complexType>
+
+</xs:element>
+
+Trong ví d trên, phn t Address bao gm các phn t con. Nó là mt Container cho các nh
+ngha <xs:element> cho phép xây dng mt cu trúc phn t n gin trong tài liu XML.
+
+Kiu tng th (global): Vi kiu global, bn có th nh ngha mt kiu n trong tài liu, mà có
+th c s dng bi tt c tham chiu khác. Ví d, gi s bn mun ph
+binperson và company cho các a ch khác nhau ca công ty. Trong trng hp này, bn có th
+nh ngha mt kiu chung, nh sau:
+
+<xs:element name="AddressType">
+      <xs:complexType>
+             <xs:sequence>
+                   <xs:element name="name" type="xs:string" />
+                      <xs:element name="company" type="xs:string" />
+             </xs:sequence>
+      </xs:complexType>
+
+</xs:element>
+
+Bây gi, s dng kiu này trong ví d:
+
+<xs:element name="Address1">
+      <xs:complexType>
+             <xs:sequence>
+                   <xs:element name="address" type="AddressType" />
+                      <xs:element name="phone1" type="xs:int" />
+             </xs:sequence>
+      </xs:complexType>
+</xs:element>
+<xs:element name="Address2">
+      <xs:complexType>
+             <xs:sequence>
+
+                   <xs:element name="address" type="AddressType" />
+                      <xs:element name="phone2" type="xs:int" />
+
+             </xs:sequence>
+      </xs:complexType>
+</xs:element>
+
+Thay vì có nh ngha name và company hai ln (mt cho Address1 và mt cho Address2), gi
+chúng ta ch cn mt nh ngha n. iu này giúp vic duy trì n gin hn, ví d, nu bn quyt
+nh thêm các phn t Postcode cho address, bn ch cn thêm chúng  mt v trí.
+
+Thuc tính
+
+Thuc tính trong XSD cung cp thông tin b sung bên trong mt tài liu. Các thuc tính có
+name và type nh sau:
+
+<xs:attribute name="x" type="y"/>
+
+CU TRÚC CÂY TRONG XML
+
+Mt tài liu XML luôn luôn có tính mô t. Cu trúc cây (Tree Structure) thng c bit n vi
+tên gi Cây XML và óng mt vai trò rt quan trng  mô t bt k tài liu XML nào mt cách d
+dàng.
+
+Cu trúc cây cha các phn t gc (hay phn t cha), các phn t con và ... Bng vic s dng
+cu trúc cây, bn có th bit tt c các nhánh k tip và các nhánh con bt u t phn t gc.
+Vic phân tích cú pháp bt u ti gc, sau ó di chuyn qua nhánh u tiên ti mt phn t, và
+tip tc ti các node khác.
+
+Ví d
+
+Ví d sau minh ha cu trúc cây trong XML.
+<?xml version="1.0"?>
+<Company>
+
+   <Employee>
+         <FirstName>Tanmay</FirstName>
+         <LastName>Patil</LastName>
+         <ContactNo>1234567890</ContactNo>
+         <Email>tanmaypatil@xyz.com</Email>
+         <Address>
+                  <City>Bangalore</City>
+                  <State>Karnataka</State>
+                  <Zip>560212</Zip>
+         </Address>
+
+   </Employee>
+</Company>
+
+Cu trúc cây sau biu din tài liu XML trên:
+
+Trong s  trên, có mt phn t gc là <company>. Bên trong ó, có th có nhiu hn mt phn
+t <Employee>. Bên trong phn t employee, có 5 nhánh là <FirstName>, <LastName>,
+<ContactNo>, <Email>, và <Address>. Bên trong phn t <Address>, có ba nhánh ph là <City>
+<State> và <Zip>.
+
+DOM TRONG XML
+Document Object Model (DOM) là nn tng ca XML. Các tài liu XML có mt cu trúc th bc ca
+các n v thông tin c gi là node; DOM là mt cách  mô t các node ca nó và mi quan h
+gia chúng vi nhau.
+
+Mt tài liu DOM là mt tp hp gm các node hoc các phn thông tin c t chc trong mt cu
+trúc có th bc. Cu trúc này cho phép mt lp trình viên iu hng qua cu trúc cây  tìm kim
+thông tin c th. Bi vì, nó c da trên mt cu trúc thông tin có th bc, DOM c xem nh
+là Tree Based.
+
+Nói cách khác, XML DOM cng cung cp mt API mà cho phép mt lp trình viên  thêm, chnh
+sa, di chuyn, hoc xóa các node trong cây XML ti bt k im nào  to mt ng dng.
+
+Ví d
+
+Ví d sau (sample.htm) phân tích cú pháp mt tài liu XML (address.xml) vào trong mt i tng
+XML DOM và sau ó rút mt s thông tin t ó vi JavaScript:
+
+<!DOCTYPE html>
+<html>
+
+    <body>
+         <h1>TutorialsPoint DOM example </h1>
+         <div>
+              <b>Name:</b> <span id="name"></span><br>
+              <b>Company:</b> <span id="company"></span><br>
+              <b>Phone:</b> <span id="phone"></span>
+         </div>
+         <script>
+              if (window.XMLHttpRequest)
+              {// code for IE7+, Firefox, Chrome, Opera, Safari
+                   xmlhttp = new XMLHttpRequest();
+              }
+              else
+              {// code for IE6, IE5
+                   xmlhttp = new ActiveXObject("Microsoft.XMLHTTP");
+              }
+              xmlhttp.open("GET","/xml/address.xml",false);
+              xmlhttp.send();
+              xmlDoc=xmlhttp.responseXML;
+
+              document.getElementById("name").innerHTML=
+              xmlDoc.getElementsByTagName("name")[0].childNodes[0].nodeValue;
+              document.getElementById("company").innerHTML=
+              xmlDoc.getElementsByTagName("company")[0].childNodes[0].nodeValue;
+              document.getElementById("phone").innerHTML=
+              xmlDoc.getElementsByTagName("phone")[0].childNodes[0].nodeValue;
+         </script>
+    </body>
+</html>
+
+Ni dung ca address.xml là:
+
+<?xml version="1.0"?>
+<contact-info>
+
+    <name>Tanmay Patil</name>
+    <company>TutorialsPoint</company>
+    <phone>(011) 123-4567</phone>
+</contact-info>
+
+Bây gi, gi hai file là sample.htm và address.xml trong cùng th mc /xml và thc
+thisample.htm bng vic m nó trong bt c trình duyt nào. Nó s cho kt qu:
+
+ ây, bn có th thy cách các node con c rút ra  hin th các giá tr ca chúng.
+
+MANESPACE TRONG XML
+
+Mt Namespace là mt tp hp các tên duy nht. Namespace là mt k thut  gán tên phn t
+và tên thuc tính vào thành nhóm. Namespace c xác nh bi URI (Uniform Resource
+Identifier).
+Khai báo Namespace trong XML
+
+Mt Namespace c khai báo bi s dng các thuc tính dành riêng. Mt tên thuc tính nh vy
+phi hoc là xmlns hoc bt u vi xmlns: nh sau:
+
+<element xmlns:name="URL">
+
+Cú pháp
+
+      Namespace bt u vi t khóa xmlns.
+
+      T name là tin t ca Namespace.
+
+      URL là nh danh ca Namespace.
+
+Ví d
+
+Namespace ch có tác ng ti mt phm vi gii hn trong tài liu. Mt phn t cha khai báo này
+và tt c các phn t con ca nó là trong phm vi ca Namespace ó. Sau ây là mt ví d n
+gin ca Namespace trong XML:
+
+<?xml version="1.0" encoding="UTF-8"?>
+<cont:contact xmlns:cont="www.tutorialspoint.com/profile">
+
+    <cont:name>Tanmay Patil</cont:name>
+    <cont:company>TutorialsPoint</cont:company>
+    <cont:phone>(011) 123-4567</cont:phone>
+</cont:contact>
+
+ ây, tin t ca Namespace là cont, và nh danh ca Namespace (URI)
+làwww.tutorialspoint.com/profile. Ngha là, các tên phn t và tên thuc tính vi tin t cont(bao
+gm c phn t contact), là thuc Namespace có tên làwww.tutorialspoint.com/profile.
+
+DATABASE TRONG XML
+
+Database trong XML c s dng  lu gi mt s lng ln thông tin trong nh dng XML. Khi
+vic s dng XML ngày càng gia tng, vic có mt ni an toàn  lu gi các tài liu XML là thc
+s cn thit. D liu c lu tr trong c s d liu có th c truy vn bi s dng XQuery,
+theo cách tun t hóa, và cho ra kt qu theo nh dng mong mun.
+
+Các loi c s d liu trong XML
+
+Có hai loi c s d liu XML chính:
+      XML-Enabled
+
+      Native XML (NXD)
+
+XML- Enabled Database
+
+Loi c s d liu này không gì khác ngoài Extension c cung cp  chuyn i tài liu XML.
+ây là c s d liu quan h (Relational Database),  ây d liu c lu gi trong các bng bao
+gm các hàng và các ct. Các bng bao gm tp hp các bn ghi, và mi bn ghi gm các trng.
+
+Native XML Database
+
+Loi c s d liu này da trên Container thay cho nh dng bng. Nó có th lu tr mt lng
+ln d liu và tài liu XML. Native XML Database c truy vn bi biu thc XPath.
+
+Native XML Database có li th hn XML-enabled Database. Nó có kh nng  lu tr, truy vn
+và duy trì tài liu XML hn XML-Enabled Database.
+
+Ví d
+
+Ví d sau minh ha XML Database:
+
+<?xml version="1.0"?>
+<contact-info>
+
+    <contact1>
+         <name>Tanmay Patil</name>
+         <company>TutorialsPoint</company>
+         <phone>(011) 123-4567</phone>
+
+    </contact1>
+    <contact2>
+
+         <name>Manisha Patil</name>
+         <company>TutorialsPoint</company>
+         <phone>(011) 789-4567</phone>
+    </contact2>
+</contact-info>
+
+ ây, mt bng các contact c to  gi các bn ghi ca contact (contact1 và contact2), mi
+bn ghi này gm 3 thc th: name, company và phone.
+

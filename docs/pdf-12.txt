@@ -1,0 +1,1771 @@
+Chng 1: TNG QUAN V XML
+
+                   GV: ThS Ngô Lê Quân
+1.1 Tìm hiu v ngôn ng ánh du
+
+ Thut ng "ánh du - markup" nói n các mã hay
+  các du hiu c a vào mt tài liu  ch ra cách
+  th hin d liu trong tài liu ó. Hay nói cách khác,
+  ánh du là mô t d liu trong tài liu và cách nó s
+  c th hin (Markup Language). HTML (Hyper Text
+  Markup Language) là mt ngôn ng ánh du, c
+  hu ht mi ngi bit n.
+1.1 Tìm hiu v ngôn ng ánh du
+
+ HTML (Hyper Text Markup Language) là mt ngôn
+  ng ánh du, c hu ht mi ngi bit n.
+
+ Các th tag , , , là các th này c các trình duyt x
+  lý và ch ra cách hin th d liu nh th nào trên trình
+  duyt.
+1.1 Tìm hiu v ngôn ng ánh du
+
+ HTML c hình thành t mt ngôn ng ánh du Standard
+  Generalized Markup Language (SGML)và tht ra nó là mt áp
+  dng ca SGML.
+
+ SGML c phát minh bi Ed Mosher, Ray Lorie và Charles F.
+  Goldfarb ca nhóm IBM research vào nm 1969, khi con ngi
+  t chân lên mt trng. Lúc u nó có tên là Generalized Markup
+  Language (GML), và c thit k  dùng làm meta-language,
+  mt ngôn ng c dùng  din t các ngôn ng khác - vn
+  phm, ng vng ca chúng v.v... Nm 1986, SGML c c
+  quan ISO (International Standard Organisation) thu nhn
+  (adopted) làm tiêu chun  lu tr và trao i d liu. Khi Tim
+  Berners-Lee trin khai HyperText Markup Language - Bài ging
+  Công Ngh XML Trang 2 HTML  dùng cho các trang Web hi
+  u thp niên 1990, ông ta c nhc nh rng HTML là mt áp
+  dng ca SGML.
+1.1 Tìm hiu v ngôn ng ánh du
+1.2 S ra i XML
+
+ Mi ngôn ng trc XML có mt s nhc im nh:
+
+    GML và SGML không c thit phù hp cho vic trao
+     chuyn d liu trên web.
+
+    HTML c thit k cho mc ích hin th d liu nh
+     th nào trên trình duyt.
+
+   >> XML ra i  khc phc các nhc im ca các ngôn
+     ng trc.
+1.2 S ra i XML
+
+ im khác nhau gia XML và HTML:
+1.3 c trng & u im XML
+
+ c trng XML:
+
+   XML là nhng ch cái vit tt ca c t eXtensible Markup
+     Language
+
+    XML dùng  phc vu c ho viêc mô t d liu (thông tin lu
+     tr bao gm nhng gì, lu tr ra sao)  các hê thng khác
+     nhau có th oc và s dng nhng thông tin này môt cá ch
+     thuân tiên
+
+    Các th (tag) ca XML thng không c i nh ngha trc
+     mà chúng c to ra theo quy c ca ngi, (hoc Chng
+     trình) tao ra XML theo nhng quy c ca chính ho
+
+    XML s dung các khai báo kiu d liê DTD (Document Type
+     Definition) hay lc    Schema  mô t dliê .
+1.3 c trng & u im XML
+
+ u im ca XML:
+
+     XML có th tách ri d liu khi HTML, bi XML nó có tính c lp.
+      Khi HTML c dùng  hin th d liu, d liu c lu bên trong
+      HTML. Vi XML, d liu có th c lu bên ngoài HTML. iu này
+      m bo rng nhng thay i d liu trong file XML s không làm nh
+      hng ti cách hin th c x lý cài t trên file HTML.
+
+     Dliê ôc lâp l  à u im chính ca XML. Do XML ch dùng  mô t
+      dliêu  bng dan g text nên tt c các chng trình u có th oc   c
+      XML. 
+
+     D dàng c và phân tích dliêu, nh   u im này mà XML thng
+      c d ùng  trao i dliu gia các hê t hng khác nhau.
+
+     Ddàng  tao 1  file XML
+
+     Lu trcu hình cho web site.
+
+     S dng cho phng thc Remote Procedure Calls (RPC) phuc vu w eb
+      service.
+
+     XML c dùng  to ra ngôn ng ánh du mi nh cho các thit b
+      không dây (Wireless Markup Language)
+1.4 Gii thiu cu trúc tài liu XML
+
+ Mt ví d v cu trúc ca mt file XML
+1.4 Gii thiu cu trúc tài liu
+XML
+
+ Mt tài liu XML bt u bng khai báo XML  nh ngha
+  phiên bn XML và b có th thêm b mã hóa c dùng trong tài
+  liu. Khai báo XML:
+
+ Cho bit tài liu dùng phiên bn XML 1.0 và s dng b mã hóa
+  ký t UTF-8 thông qua 2 thuc tính version và encoding.
+
+ Tham s version: Khai báo v phiên bn ca nh chun XML
+  uc s dng Tài liu XML thuc nh chun 1.0
+
+ Tham s encoding: Khai báo v cách mã hóa các ký t
+  trong tài liu
+    Tài liu XML s dng cách mã hóa Unicode ký hiu utf-8
+1.4 Gii thiu cu trúc tài liu XML
+
+ Tham s standalone: Khai báo v liên kt ca tài liu
+  XML và các tài liu khác. Tham s này ch có 2 giá tr
+  hp l là "yes", "no". Giá tr nh sn là "no" Tài liu
+  XML có liên kt vi các tài liu khác
+1.4 Gii thiu cu trúc tài liu XML
+
+ Tt c d liu trong file XML phi c nm trong 1
+  phn t, phn t là n v c bn  lu tr d liu ca
+  bn. Các phn t luôn luôn bt u bng 1 th m
+  <note>và kt thúc bng 1 th óng </note> .
+
+ Trong ví d trên chúng ta ã to ta mt phn t mi
+  hoàn toán <note>. Và bên trong phn t này ta có các
+  phn t con nh <to> , <from>, <here> , <body> .
+  Nh bn thy, chúng ta có thê t t tên các th tag ca
+  cách riêng trong tài liu XML, ó là im mnh ca
+  XML, kh nng cho phép sáng to ra "du" ca riêng
+  bn.
+1.4 Gii thiu cu trúc tài liu XML
+
+ Gia các th óng và m ca mt phn t bn có th
+  t ni dung ca phn t (nu có). Ni dung ca phn
+  t có th là 1 on text hay các phn t con. Cng
+  ging nh khai báo XML, các phn t cng có các
+  thuc tính riêng. Mt tài liu XML luôn cn phn t
+  gc ngay c khi không có phn t hay vn bn nào
+  trong nó.  ây <note> là phn t gc.
+
+    Chú ý: Tài liu XML c lu trong tp tin có phn m
+     rng là ".xml"
+1.5 Gii thiu mt s trình son tho
+và trình duyt
+
+  to 1 tài liu XML, bn có th s dng mt s trình
+  son tho vn bn nh Notepad, wordpad ... Ngoài ra
+  bn có th s dng các phn mm chuyên dng nh
+  XMLWriter, Microsoft Visual Studio, Netbean ...
+  Download phn mm XMLwriter ti:
+  http://xmlwriter.net
+1.5 Gii thiu mt s trình son tho
+và trình duyt
+1.6 Tìm hiu các thành phn trong tài
+liu XML
+
+ 1.6.1 Ch th x lý & chú thích
+
+    1.6.1.1 Chú thích
+
+        Nh các ngôn ng khác, trong lâp trình thì chú thích (comment)
+         c to ra trong chng trình là cn thit,  sau này khi c la
+         mã lênh có th hiu mã lênh môt cá ch nhanh nht, chính xác và d
+         dàng nht.  tao chú thích cho nô dung trong XML ban có th
+         tao  chú thích theo nhng quy c sau:
+           Chú thích trong XML bt u bng <!-- và kt thúc bng -->
+           Trong nô dung ca comment không nên có ký t"-"
+           Không nên t comment trong 1 th (Thuc gii hn m th ...
+             óng th ­ quy c này ám ch nhng "th con" nhng th ch
+             có nôi dung  mà không cha các th khác lng bên trong nó) -
+             Không nên t comment trc dong khai báo <?xml ?>
+1.6 Tìm hiu các thành phn trong tài
+liu XML
+
+ 1.6.1 Ch th x lý & chú thích
+
+    1.6.1.2 Ch th x lý
+
+        Là thông tin dành cho chng trình ang s dung file XML , các
+         ch th này c t trong cp tag <? ?>. Thành phn này
+         không tuân theo các qui inh ca XML. Khi file XML c   oc,
+         c  ác thông tin ca i tng này s c c lên và truyn cho
+         ng dng. Cú pháp nh sau:
+
+        Trong ó: - PITarget: tên ca ng dng nhân thôn g tin ca ch th
+         x lý - Instruction: nôi dung s truyn cho PITarget
+1.6 Tìm hiu các thành phn trong tài
+liu XML
+
+ 1.6.1 Ch th x lý & chú thích
+
+    1.6.1.2 Ch th x lý
+    Chúng ta thng thy dong lnh nm  u file XML.
+
+        ây không phi là ch th x lý mà nó là mt khai báo XML
+         (XML Declaration). Nó cho bit phiên bn c t XML mà b
+         phân tích cn làm theo, ngoài ra nó cho phép ngi lp trình cho
+         bit d liu trong XML dùng encoding nào, con thuc tính
+         standalone s cho bit tài liu XML có cn n mt tài liu khác
+         không (có hai giá tr cho thuc tính này ó là "yes" nu không cn
+         n mt tài liu khác và "no" nu cn).
+1.6 Tìm hiu các thành phn trong tài
+liu XML
+
+ 1.6.2 Phn t - Element: Tài liu XML cha 1 hay
+  nhiu các phn t XML
+
+    1.6.2.1 Phn t XML là gì? Mt phn t (element hay
+     con gi là các tag) là nhng thong tin nm gia th m
+     và th óng. Ni dung ca mt phn t có th cha: -
+     Mt hoc nhiu phn t khác. - Mt on vn bn - Mt
+     thuc tính - Hoc là tt c các loi trên
+1.6 Tìm hiu các thành phn trong tài
+liu XML
+
+ 1.6.2 Phn t - Element:
+
+ Ví d: Trong ví d di ây, <bookstore> và <book>
+  cha các phn t khác. Phn t <book> cha thuc
+  tính (category="CHILDREN"). Các phn t khác nh
+  <author> , <title> , <year> , <price> và cha ni
+  dung có dng là d liu vn bn text.
+1.6 Tìm hiu các thành phn trong tài
+liu XML
+
+ 1.6.2.2 Các quy tc t tên trong XML
+Vic t tên cho các phn t là tùy ý, có th to ra các
+
+  tên phn t mang ng ngha riêng cho ngi s dng
+  nhng cng phi tuân th các nguyên tc sau:
+
+    Tên có th cha ký t, s hoc các ký t khác
+    Tên không th bt u bng s hoc du chm "."
+    Tên không c bt u vi ký t "xml" (hoc XML,
+
+     hoc Xml ...)
+    Tên không c cha khong trng
+1.6 Tìm hiu các thành phn trong tài
+
+liu XML
+
+ 1.6.2.2 Các quy tc t tên trong XML
+
+Mt s li khuyên khi t tên:
+
+    Tên phi có ý ngha, d hiu, có th s dng ký t "_"  phân
+     tách tên nh sau <first_name>, <last_name> .
+
+    Tên nên ngn gn và n gin , không nên t tên nh sau .
+    Tránh s dng ký t "-". Nu bn t tên phn t nh sau
+
+     "first-name," mt s chng trình ng dng s hiu nó nh
+     mt phép toán tr.
+    Tránh s dng ký t "." Nu bn t tên phn t nh sau
+     "first.name," mt s chng trình có th hiu "name" là thuc
+     tính ca i tng "first."
+    Không s dng ký t ":"  t tên bi ký t này c s
+     dng trong không gian tên (namespace - s c  cp 
+     phn sau).
+1.6 Tìm hiu các thành phn trong tài
+liu XML
+
+ 1.6.3 Thuc tính
+
+ Khi các th (tag) s dung  mô t cho d liêu trong XML
+  cn phi c biu diên thông  tin nhiu hn na, XML
+  cho phép ng i to có th s dung thuôc tính (attributes)
+   b xung cho viêc mô t d liê chi tit i vi các th .
+  Ngoài mc ích giúp cho viêc mô t thông tin y  hn
+  i vi d liêu ca các th (tag), thuôc tính con có tác dung
+  h trcho viêc phân  bit gia các thành t cùng tên vi
+  nhau trong môt tp tin XML. V nguyên tc, thuôc tính
+  thng phi tn tai tng cp mô t cho tên và giá tri ca nó
+  theo quy c: <attname>= "attValue". Cú pháp y  mô
+  t cho 1 tag vi attributes i kèm c mô t nh sau
+1.6 Tìm hiu các thành phn trong tài
+liu XML
+
+ 1.6.3 Thuc tính
+
+        Cng ging nh quy c v t tên cho các th
+  (tag) trong XML, tên ca thuôc tính (atributes name)
+  cng phân bit ch hoa, thng và luôn bt u bi ký
+  t hay du gach d i ng thi không cho phép s
+  dung khong trng (white space). Di ây mô t viêc 
+  s dung thuc tính bên trong 1 tag.
+1.6 Tìm hiu các thành phn trong tài
+liu XML
+
+ 1.6.3 Thuc tính
+
+ Trong ví du t rên, bn thy ta có tag v i các thuôc tính
+   mô t chi tit cho d liêu có tên "Bàn n gia ình"
+  là dai, rong, cao, vatLieu cùng vi các giá tri cn thit.
+  ây là ví du v  tag do chúng ta t inh ngha
+1.6 Tìm hiu các thành phn trong tài
+
+liu XML
+
+ 1.6.4 XML hp khuôn dng
+
+ well-formed, mt tài liu XML phi theo úng các lut
+  sau ây:
+
+1. Trong 1 file XML phi có ít nht mt phn t và phn t
+  u tiên phi là mt nút gc hay phn t gc (Root
+  Element) duy nht, gi là Document Element, nó cha tt
+  c các Elements khác trong tài liu.
+
+2. Mi tag m (opening Tag) luôn phi có mt tag óng
+  (closing Tag) ging nh nó. Luôn tn ti 2 th tag m và
+  óng trong 1 tài liu XML tc là mi Tag m ra phi c
+  óng li. Nút rng hay phn t rng (Empty Element) vit
+  cách gn nh <MiddleInitital/>c gi là có Tag t óng
+  li. Các Tags khác phi có th tag óng.
+1.6 Tìm hiu các thành phn trong tài
+liu XML
+
+ 1.6.4 XML hp khuôn dng
+
+ well-formed, mt tài liu XML phi theo úng các
+  lut sau ây:
+
+3. t tên cho các th tag trong XML thì phân bit hoa
+  thng (case sensitive), tc là th m và th óng phi
+  c ánh vn y nh nhau, ch hoa hay ch thng.
+  Tên ca các th tag phân bit hoa-thng, tc là th
+  óng phi ánh vn y ht nh th m. Nh th
+  <order>khác vi <Order>, ta không th dùng th
+  </Order>  óng th <order>.
+1.6 Tìm hiu các thành phn trong tài
+liu XML
+
+ 1.6.4 XML hp khuôn dng
+
+ well-formed, mt tài liu XML phi theo úng các
+  lut sau ây:
+
+4. Mi phn t con phi nm trn bên trong phn t cha
+  ca nó. Mi nút con hay phn t con phi nm trn
+  bên trong phn t cha ca nó, tc là không th bt u
+  mt phn t mi khi phn t này cha chm dt. Thí
+  d nh tài liu XML di ây không well-formed vì
+  th óng ca Category hin ra trc th óng ca
+  Product.
+1.6 Tìm hiu các thành phn trong tài
+liu XML
+
+ 1.6.4 XML hp khuôn dng
+ well-formed, mt tài liu XML phi theo úng các
+
+  lut sau ây:
+5. Giá tr ca thuc tính trong XML phi c t gia
+
+  mt cp ngoc kép hay mt cp nháy n. Tài liu
+  XML well-formed oi hi giá tr ca thuc tính phi
+  c t trong mt cp nháy n hay nháy kép.
+1.6 Tìm hiu các thành phn trong tài
+liu XML
+
+ 1.6.5 Thc th
+ Mt vài ký t có ý ngha c bit trong XML. Nu bn
+
+  thay th ký t ging "<" trong mt phn t XML, nó
+  s gây ra li bi vì b phân tích hiu ký t này nh là
+  bt u 1 phn t mi. Ví d sau s gây ra li trong khi
+  x lý XML
+
+  tránh gây ra li này, chúng ta thay th ký t
+  "<" bng mt tham chiu thc th "entity
+  reference":
+1.6 Tìm hiu các thành phn trong tài
+liu XML
+
+ 1.6.5 Thc th
+ Có 5 thc th tham chiu c nh ngha sn trong
+
+  XML
+1.6 Tìm hiu các thành phn trong tài
+liu XML
+
+ 1.6.6 Không gian tên - Namespace XML cho phép t
+  t tên i vi các phn t (Elements) và thuc tính
+  (Attributes) i kèm theo nhng quy nh riêng ca
+  mình. ây là môt u im ln ca XML giúp cho
+  ngi to ra có th xây dng và mô t d liu môt
+  cá ch ch ng, tuy nhiên chúng ta s gp phi vn 
+  khi file XML này c s dng chung trên môt
+  hê thng mà d liêu c a nó c thu thâp t nhiu
+  ngun khác nhau.
+1.6 Tìm hiu các thành phn trong tài
+liu XML
+
+ 1.6.6 Không gian tên
+Hãy xem xét tình hung sau:
+1.6 Tìm hiu các thành phn trong tài
+liu XML
+
+ 1.6.6 Không gian tên
+Hãy xem xét tình hung sau:
+
+ gii quyt vn  trên, trong XML hình thành 1 khái niêm
+  và cho phép s dung go là Namespace nhm giúp cho vic
+  truy xut n các phn t mt cách tng minh trong
+  nhng trng hp  có th gây ra trùng tên trong cùng 1 file
+  XML.
+1.6 Tìm hiu các thành phn trong tài
+liu XML
+
+ 1.6.6 Không gian tên
+
+ 1.6.6.1 nh nghia  không gian tên: Không gian tên là
+  tâp hp các tên dùng  cho phép kt hp vi các phn
+  t và thuôc tính bên trong mt tài liê XML nhm gii
+  quyt nguy c xung ôt v tên ca các phn t khi
+  thông tin c tng hp t nhiu ngun khác nhau,
+  thông qua không gian tên, trình duyt có th kt hp
+  các file XML t nhiu ngun khác nhau, có th truy
+  xut n DTD  kim tra cu trúc ca XML nhn
+  c có thc s thích hp  , t ó xác inh c tính
+  hp lê c a XML tng ng
+1.6 Tìm hiu các thành phn trong tài
+liu XML
+
+ 1.6.6 Không gian tên
+
+ 1.6.6.1 nh nghia  không gian tên:
+
+    Tóm lai,  Không gian tên c xem nh là 1 ky thuât kt
+     hp môt s tên phn t cùng vi thuôc tính thành 1 môt
+     nhóm, mi nhóm s có 1 tên xác inh.  Do viêc kt hp
+     gia 2 thành phn theo cách tên_nhom:tên_element cho
+     nên s m bo không xy ra trng hp trùng tên trong
+     XML. Tên nhóm chính là thành phn "tin t" (prefix)
+     trong tên mi. Nh vây,  gii quyt vn  xung t v
+     tên va  câp   trên trong 1 cu trúc XML hp nht, ta
+     có th làm nh sau:
+1.6 Tìm hiu các thành phn trong tài
+liu XML
+
+ 1.6.6 Không gian tên
+ 1.6.6.1 nh nghia  không gian tên:
+
+ Có th thy do s dung không gian tên di dang  tin
+  t kt hp vi tên ca phn t, tt c các th tag khi kt
+  hp  trong cùng 1 cu trúc  trên ã c phân bit
+  mt cách ro ràng
+1.6 Tìm hiu các thành phn trong tài
+liu XML
+
+ 1.6.6 Không gian tên
+ 1.6.6.2 Cú pháp khai báo không gian tên và thuôc tính
+
+  xmlns
+
+    Cú pháp
+
+    Trong ó:
+    - nameSpacePrefix: chính là phn vit tt ai diên cho
+
+     nameSpace c s dung nh là tin t (prefix) cho các tag
+     trong cùng nhóm
+   - xmlns: là thuôc tính c s dung  khai báo và ch ra
+     nameSpace cn thit s áp dung  trong cu trúc XML
+   - URI (Uniform Resource Identifier): Chính là chui ký t mô t
+     cho 1 ngun tà i nguyên nào ó trên Internet
+1.6 Tìm hiu các thành phn trong tài
+liu XML
+
+ 1.6.6 Không gian tên
+ 1.6.6.2 Cú pháp khai báo không gian tên và thuôc tính
+
+  xmlns
+ Ví d:
+
+
+1.6 Tìm hiu các thành phn trong tài
+
+liu XML
+
+ 1.6.6 Không gian tên
+
+ 1.6.6.2 Cú pháp khai báo không gian tên và thuôc tính
+  xmlns
+
+ Vic s dng tin t (prefix) vn có th xy ra trng hp
+  trùng nhau trong quá trinh  xây dng nhng cu trúc XML
+  ln, cho nên khi khai báo nameSpace thì thành phn prefix
+  thng s c g n vi môt  URI nào ó . URI thng là 1
+  chui ký t mô t cho 1 inh danh có thc trên internet,
+  thông thng URI ph bin nht mà mo ngi u bit
+  n chính là URL (Uniform Resource Location) và ng
+  nhiên các URL thì luôn luôn là duy nht, chinh vì iu này
+  mà nameSpace inh nghiã theo cách này cng tr thành
+  duy nht, không th bi t rùng.
+1.6 Tìm hiu các thành phn trong tài
+liu XML
+
+ 1.6.6 Không gian tên
+ 1.6.6.2 Cú pháp khai báo không gian tên và thuôc tính
+
+  xmlns
+
+
+1.6 Tìm hiu các thành phn trong tài
+liu XML
+
+ 1.6.6 Không gian tên
+ 1.6.6.2 Cú pháp khai báo không gian tên và thuôc tính
+
+  xmlns
+
+    Hoc chúng ta có th khai báo không gian tên mc nh
+     (Default Namespaces) nh sau mà không s dung  prefix:
+1.7 Tìm hiu v DTDs
+
+ 1.7.1 DTDs là gi?
+
+    1.7.1.1 Khái nim
+
+    Mt DTD xác nh các phn t có th xut hin trong vn bn,
+     th t chúng xut hin, cách chúng c sp xp trong cái
+     khác, và các chi tit c bn trong cu trúc vn bn XML.
+
+   DTD s dng mt cú pháp ngn gn khai báo chính xác nhng
+     yu t và tài liu tham kho có th xut hin  u trong tài
+     liu XML.
+
+   DTD cng khai báo các thc th (Entity) có th c s dng
+     trong tài liu XML. DTD c b phân tích XML s dng 
+     kim tra 1 tài liu XML là hp l. Ngoài ra nó con c dùng
+      thit lp các giá tr mc nh (default value) cho các thuc
+     tính. Cu trúc cây ca tài liu có th c quyt nh da trên
+     DTD.
+1.7 Tìm hiu v DTDs
+
+ 1.7.2 Tai sao  lai s dung DTDs? 
+
+    Vi mt DTDs, mi tp tin XML ca bn có th thc
+     hin mt mô t ca nh dng riêng ca mình.
+
+     d dàng cho vic trao i d liu, vic a ra các tiêu
+     chun cho 1 tài liu DTD, tên cng nh th t các tag
+     hay các thuc tính là iu cn thit.
+
+    Cng có th s dng mt DTDs  xác minh d liu
+     riêng là hp l
+1.7 Tìm hiu v DTDs
+
+ 1.7.2.1 Cu trúc DTDs và các bc tao DTDs
+
+    Cu trúc DTDs bao gm có 3 phn
+   Khai báo các phn t (element)
+   Khai báo các thuc tính ( attribute)
+   Khai báo các thc th (entity)
+    Khai báo phn t: khai báo phn t gm có tên và nô
+
+     dung ca phn t.
+    Khai báo thuc tính: khai báo thuc tính thuôc phn t
+
+     nào, tên thuc tính, kiu d liêu  ca thuc tính và giá
+     tri m c i nh ca thuc tính.
+    Khai báo thc th: khai báo tên ca thc th, giá tri c a
+     thc th hay vi trí ca giá tri  thc th.
+1.7 Tìm hiu v DTDs
+
+ 1.7.2.2 Các bc xây dng tài liu Tao DTD bao gm
+  6 bc
+
+    Khai báo tt c các phn t có trong XML.
+    Khai báo các phn t con cho tng phn t (nu có).
+    Xác nh th t xut hin ca các phn t.
+    Khai báo tt c thuôc tinh ca tng phn t (nu có).
+    Khai báo kiu d liêu và giá tri mc  nh cho thuôc tính.
+    Khai báo các thc th (nu có)
+1.7 Tìm hiu v DTDs
+
+ Cú pháp:
+1.7 Tìm hiu v DTDs
+
+ Ví d:
+1.7 Tìm hiu v DTDs
+
+ 1.7.3 Phân loi DTDs
+
+    DTDs có 2 dang tùy thuôc vào vi t rí t DTDs: bên trong
+     file XML hay   file .dtd bên ngoài.
+
+        Trng hp khai báo cc b trong file XML. Nu tài liu DTD
+         c khai báo theo hình thc này, thì cn phi t các phn t
+         theo cú pháp khai báo nh sau:
+
+        Ví d:
+1.7 Tìm hiu v DTDs
+
+ 1.7.3 Phân loi DTDs
+
+    - !DOCTYPE note nh ngha nút gc ca tài liu XML
+     là "note"
+
+    - !ELEMENT note nh ngha nút gc "note" cha 4
+     phn t con: "to, from, heading, body"
+
+    - !ELEMENT to nh ngha phn t con "to" có kiu d
+     liu là "#PCDATA"
+
+    - Tng t cho các "!ELEMENT from", "!ELEMENT
+     heading", "!ELEMENT body"
+1.7 Tìm hiu v DTDs
+
+ 1.7.3 Phân loi DTDs
+ Trng hp DTD khai báo ngoài file XML, ta cn ch
+
+  ra tham chiu ca file XML ti file DTD cn ch nh.
+  Cu trúc khai báo nh sau:
+1.7 Tìm hiu v DTDs
+
+ 1.7.3 Phân loi DTDs
+ Trng hp DTD khai báo ngoài file XML
+
+ File note.dtd
+1.7 Tìm hiu v DTDs
+
+ 1.7.4 Các dang khai báo trong DTD
+
+    1.7.4.1 Khai báo phn t
+
+        Element rng: <!ELEMENT element_name EMPTY>
+        Element cha text dng parsed character: <!ELEMENT
+
+         element_name (#PCDATA)>
+        Element cha text dng bt ky: <!ELEMENT element_name
+
+         ANY>
+        Element vi các th con, tun t: <!ELEMENT element_name
+
+         (child1, child2,....)>
+1.7 Tìm hiu v DTDs
+
+ 1.7.4 Các dang khai báo trong DTD
+
+    1.7.4.1 Khai báo phn t
+
+        Khai báo s ln xut hin ca các th con:
+        Ch có tên th con: xut hiên duy nht 1 ln
+        +: phi xut hiên ti thiu 1 ln
+        *: xut hin 0 hay nhiu ln
+        ?: xut hiên 0 hay 1 ln
+        Child1|child2: hoc child1 xut hiên hoc child2 xut hiên
+1.7 Tìm hiu v DTDs
+
+ 1.7.4 Các dang khai báo trong DTD
+
+    1.7.4.2 Khai báo thuc tính
+
+        <!ATTLIST element_name attribute_name attribute_type
+         default_value>
+
+        Giá tr mc nh có th là 1 trong các giá tri sau 
+1.7 Tìm hiu v DTDs
+
+ 1.7.4 Các dang khai báo trong DTD
+
+    1.7.4.2 Khai báo thuc tính
+1.7 Tìm hiu v DTDs
+
+ 1.7.4 Các dang khai báo trong DTD
+
+    1.7.4.2 Khai báo thuc tính
+1.7 Tìm hiu v DTDs
+
+ 1.7.4 Các dang khai báo trong DTD
+ 1.7.4.3 Khai báo thc th Các thc th (Entities) là các
+
+  bin hng c nh ngha ngn gn thay th cho mi mt
+  chui các ký t c bit. Có 2 cách khai báo thc th:
+
+    Khai báo thc th cc b (An Internal Entity Declaration)
+1.7 Tìm hiu v DTDs
+
+ 1.7.4 Các dang khai báo trong DTD
+ 1.7.4.3 Khai báo thc th
+ Chú ý: Mi thc th khi c s dng phi gm có 3
+
+  phn: du "&, tên thc th và du ";".
+ Khai báo tham chiu ngoài (An External Entity
+
+  Declaration)
+1.7 Tìm hiu v DTDs
+
+ 1.7.4.4 B phân tích d liu Tt c d liu dng text
+  trong tài liu XML u c b phân tích x lý.
+  Nhng ni dung d liu text bên trong phn CDATA s
+  b b qua, không c x lý bi b phân tích.
+
+    PCDATA - Parsed Character Data Khi các phn t XML
+     c phân tích x lý, các d liu dng vn bn text nm
+     gia các tag u c x lý:
+
+   <message> this text is also parsed </message>
+    Parsed Character Data (PCDATA) là thut ng c s
+
+     dng cho các d liu vn bn dng text mà nó s c
+     phân tích x lý bi b XML parser.
+1.7 Tìm hiu v DTDs
+
+ 1.7.4.4 B phân tích d liu
+
+    CDATA - (Unparsed) Character Data Thut ng CDATA c
+     s dng cho các d liu vn bng dng text mà nó không c
+     phân tích x lý bi XML parser.
+
+        Các ký t nh "<" và "&" là bt hp l khi c s dng trong các
+          phn t XML
+
+        Ký t "<" s gây ra li vì b phân tích ngm hiu nó bt u 1 phn
+          t mi.
+
+        Ký t "&" s gây ra li vì b phân tích này hiu nó bt u ca 1 thc
+          th.
+
+    Khi bn chèn vài dong lnh nh JavaScript mà nó cha nhiu
+     ký t "<" hoc "&"  tránh gây ra li trong trng hp ó, ta
+     phi khai báo nó là kiu CDATA. Ni dung c t trong
+     CDATA s c b qua, không c x lý bi b phân tích
+1.7 Tìm hiu v DTDs
+
+ 1.7.4.4 B phân tích d liu
+
+    Cu trúc khai báo
+
+    Chú ý: Ni dung khai báo trong CDATA không c
+     cha chui "]]>" bi vì chui ký t "]]>" c ngm hiu
+     là kt thúc ni dung khai báo trong CDATA.
+1.8 Tìm hiu gin  XML
+
+ 1.8.1 Gii thiu chung Lc  XML: cng ging
+  nh DTD, cho phép nh ngha cu trúc lnh ca mt
+  tài liu XML, nhng s ra i nhm thay th và khc
+  phc nhng hn ch ca DTD. XSD ( XML Schema
+  Definition) c s dng  nh ngha 1 lc 
+  XML.
+1.8 Tìm hiu gin  XML
+
+ 1.8.1 Gii thiu chung Lc  XML
+
+    Ví d
+1.8 Tìm hiu gin  XML
+
+ 1.8.1 Gii thiu chung Lc  XML
+
+    Ví d
+    Trong ví d trên, nh ngha mt gin  XML có 1 phn
+
+     t gc <note> có 4 phn t con là <to>, <from>,
+     <heading>, <body> và lc  cng ch ra th t sp xp
+     ca các phn t và mi phn t có kiu d liu là
+     "string"
+1.8 Tìm hiu gin  XML
+
+ 1.8.2 u im ca lc  XML
+
+         Lc  XML s nhanh chóng c s dng rng rãi
+  trong các ng dng website thay th cho các DTDs bi
+
+H tr nhiu kiu d liu: ây là mt trong nhng im
+  mnh ca lc  XML bi vi s h tr này:
+
+    Cho phép d dàng mô t kiu d liu chính xác ca ni dung
+     cn mô t c ch nh cho mt phn t hoc thuc tính.
+
+    Cho phép d dàng kim tra ni dung d liu có phù hp vi
+     phn t c nh ngha trong lc .
+
+    D dàng làm vic vi d liu ca các c s d liu khác nh
+     SQL Server...
+
+    Cho phép chuyn i gia các kiu d liu.
+    Cho phép nh ngha các khuôn mu d liu.
+1.8 Tìm hiu gin  XML
+
+ 1.8.2 u im ca lc  XML
+
+   S dng cú pháp ca XML Mt im mnh khác
+  ca lc  XML là s dng nguyên cú pháp hin có
+  ca XML do ó vic tìm hiu mt ngôn ng mi là
+  không cn thit. Các trình phân tích XML hin có d
+  dàng phân tích các lc  XML cho chúng ta nh
+  ngha, cng nh chúng ta có th tng tác vi XML
+  DOM.
+
+  Cho phép thông nht qui tc gia nhiu cá nhân
+  hay t chc cùng tham gia làm vic vi nhau.
+1.8 Tìm hiu gin  XML
+
+ 1.8.2 u im ca lc  XML
+   Ví d: Ngày sn xut ca mt sn phm có dng nh
+  sau: "03-11-2012", mt s nc có th hiu ngày 3/11
+  (3.November) và mt s nc khác có th hiu là ngày
+  11/3. Tuy nhiên, nu mt phn t XML có giá tr nh
+  sau
+
+   Phn t <date> c nh ngha có nh dng "YYYY-
+     MM-DD" s m bo thng nht cách hiu chung.
+1.8 Tìm hiu gin  XML
+
+ Lc  XML cho phép m rng: có th s dng li
+  lc  XML c nh ngha trc ó trong lc 
+  XML khác hay nh ngha mt kiu d liu mi dn
+  xut t kiu d liu mà lc  XML cung cp sn và
+  nó cho phép tham chiu nhiu lc  XML trong
+  cùng 1 tài liu.
+1.8 Tìm hiu gin  XML
+
+ 1.8.3 Tham chiu lc  XML: Tài liu XML có th
+  tham chiu ti DTDs hoc lc  XML (XML
+  Schema). Ví d sau là ni dung ca 1 file "note.xml"
+
+ Mt file dtd "note.dtd" c nh ngha tng ng vi
+  file "note.xml" A DTD File
+   1.8 Tìm hiu gin  XML
+
+ Vi cách nh ngha ca DTD  trên, ta thy s có phn t gc
+  "note", và nó cha 4 phn t con là "to, from, heading, body"
+  mi phn t con có kiu d liu là "#PCDATA".
+
+ Lc  XML s c nh ngha trong file "note.xsd" tng
+  ng vi ni dung d liu c nh ngha trong ("note.xml")
+   1.8 Tìm hiu gin  XML
+
+ Lc  trên nh ngha phn t "note" có kiu là "complex
+  type", cho phép cha các thuc tính hoc các phn t khác (to,
+  from, heading, body). Các phn t (to, from, heading, body) có
+  kiu "simple types", không cho phép cha bt t các phn t
+  khác hay các thuc tính khác.
+1.8 Tìm hiu gin  XML
+1.8 Tìm hiu gin  XML
+
+ 1.8.4 Cách khai báo các phn t, thuc tính cho lc
+   XML
+
+    1.8.4.1 Kiu d liu n gin ­ Simple Type
+
+        Khai báo phn t
+        nh ngha: Các phn t XML c khai báo thuc kiu simple
+
+         type ch có th cha d liu dng text và không th cha bt k
+         mt phn t hay thuc tính nào khác. Lc  XML h tr mt s
+         kiu d liu nh boolean, string, date, ... hoc có th nh ngha
+         mt kiu d liu mi  ch nh.
+        Cu trúc khai báo
+        nh ngha mt phn t có kiu Simple Type
+ 1.8 Tìm hiu gin  XML
+
+Lc  XML h tr mt s kiu d liu:
+ xs:string
+ xs:decimal
+ xs:integer
+ xs:boolean
+ xs:date
+ xs:time
+    1.8 Tìm hiu gin  XML
+
+ nh ngha giá tr mc nh (Default value) & Giá tr c
+  nh ( Fixed value) Giá tr mc nh là giá tr c t ng
+  gán cho các phn t khi mà không có giá tr nào c ch nh
+  cho phn t. Cu trúc nh ngha giá tr mt nh:
+
+<xs:element name="color" type="xs:string" default="red">
+
+ Giá tr c nh cng t ng gán cho các phn t và bn không
+  th ch nh mt giá tr khác cho phn t. Ví d:
+
+<xs:element name="color" type="xs:string" fixed="red">
+   1.8 Tìm hiu gin  XML
+
+ Khai báo thuc tính Tt c các thuc tính u c khai
+  báo nh là kiu simple type.
+
+    Cu trúc khai báo: Các thuc tính c khai báo theo cu trúc
+
+    sau: <xs:attribute name="xxx" type="yyy"/>
+
+     Trong ó xxx là tên thuc tính và yyy là kiu d liu c ch
+     nh cho thuc tính ó.
+    Lc  XML h tr các kiu d liu dành cho các thuc tính
+     tng t nh các kiu d khai báo cho các phn t. Ví d:
+
+                 <lastname lang="EN">Smith</lastname>
+    Tng ng vi khai báo thuc tính:
+
+             <xs:attribute name="lang" type="xs:string">
+ 1.8 Tìm hiu gin  XML
+
+ nh ngha giá tr mc nh và giá tr c nh cho thuc tính
+  Giá tr mc nh c t ng gán cho giá tr khi không có giá
+  tr nào c gán cho thuc tính. Ví d sau nh ngha giá tr
+  mc nh cho thuc tính "lang" có giá tr "EN":
+
+<xs:attribute name="lang" type="xs:string"
+  default="EN"/>
+
+ Giá tr c nh cng c t ng gán cho thuc tính và không
+  th ch nh mt giá tr khác cho thuc tính.Ví d sau nh
+  ngha giá tr c nh cho thuc tính "lang" có giá tr "EN":
+
+<xs:attribute name="lang" type="xs:string"
+  fixed="EN"/>
+   1.8 Tìm hiu gin  XML
+
+ Thuc tính bt buc (Required) hay tùy chn (Optional) Mc
+  nh giá tr ca thuc tính là tùy chn (optional),  ch nh mt
+  thuc tính là bt buc (required) ta s dng thêm thuc tính "use"
+  trong nh ngha ca thuc tính:
+
+<xs:attribute name="lang" type="xs:string"
+  use="required"/>
+ 1.8 Tìm hiu gin  XML
+
+ Nu mt phn t c khai báo có kiu d liu là "xs:date"
+  nhng li cha d liu "Chào bn", giá tr ca phn t ó là
+  không hp l.
+
+  tránh trng hp ngi dùng cung cp các d liu sai,
+  không hp l, lc  XML h tr cho phép hn ch và ngn
+  nga iu này xy ra.
+
+Gii hn v ni dung giá tr cho phép
+ 1.8 Tìm hiu gin  XML
+
+ Ví d sau nh ngha 1 phn t "age" có giá tr cho phép nh
+  nht là 0 và ln nht là 120. Giá tr ca "age" không chp nhn
+  giá tr nh hn 0 và ln hn 120:
+ 1.8 Tìm hiu gin  XML
+
+  Hoc ví d di ây nh ngha danh sách các giá tr nôi dung
+  cho phép ca mt phn t. Phn t "car" ch chp nhn các giá
+  tr sau: Audi, Golf, BMW.
+
+Hoc
+
+Chú ý: Vi cách nh ngha th 2, cho phép phn t khác có th
+  s dng kiu d liu "carType" mi c nh ngha.
+ 1.8 Tìm hiu gin  XML
+
+ Gii hn v nh dng d liu
+   ch nh ni dung ca mt phn t XML ch có th là mt
+  chui s hoc là mt chui các ký t, ta có th nh ngha các
+  khuôn mu d liu. Ví d sau mô t phn t "letter" ch chp
+  nhn 1 ký t duy nht là ch thng (a  z):
+ 1.8 Tìm hiu gin  XML
+
+ Ví d sau mô t phn t "initials" ch chp nhn các giá tr có 3
+  ký t là ch hoa (AZ): gii hn v nh dng d liu
+ 1.8 Tìm hiu gin  XML
+
+ Ví d sau mô t phn t "initials" ch chp nhn các giá tr có 3
+  ký t có th là ch hoa (A  Z) hoc ch thng (a  z):
+ 1.8 Tìm hiu gin  XML
+
+ Ví d sau mô t phn t "ID ch chp nhn các giá tr có 5 ký t
+  s (0-9):
+ 1.8 Tìm hiu gin  XML
+
+ Ví d sau mô t mt phn t "letter" ch chp nhn giá tr có
+  kiu là ký t (a-z). Du "*" mô t s ký t cho phép ln hn
+  hoc bng 0, tc là có th nhp hoc không nhp giá tr cho
+  phn t này.
+ 1.8 Tìm hiu gin  XML
+
+ Ví d sau nh ngha phn t "letter" vi các giá tr là 1 hoc
+  nhiu cp ký t, mi cp ký t bao gm 1 ký t thng và 1 ký
+  t in hoa. Nu kt qu "sToP" là hp l nhng nu kt qu có
+  giá tr là "Stop" hoc "STOP" hoc "stop" là không hp l:
+ 1.8 Tìm hiu gin  XML
+
+ Ví d sau mô t phn t "gender" ch chp nhn 1 trong 2 giá
+  tr sau "male" hoc "female":
+
+ Ví d sau nh ngha 1 phn t "password" có 8 ký t có th là
+  ch hoa, hoc ch thng (a-z) hoc là s (0-9):
+ 1.8 Tìm hiu gin  XML
+
+ Gii hn v  dài
+   gii hn v  dài ca mt giá tr ca 1 phn t, ta có th s
+  dng các thuc tính length, maxLength, và minLength.
+  Ví d sau yêu cu phn t "password" phi có  dài chính xác
+  là 8 ký t:
+ 1.8 Tìm hiu gin  XML
+
+ Gii hn v  dài
+  Ví d sau nh ngha mt phn t khác "password" tha mãn
+  iu kin ti thiu là 5 ký t và ti a là 8 ký t:
+1.8 Tìm hiu gin  XML
+
+ 1.8.4.2 Kiu d liu phc hp ­ Complex Type
+
+    Khai báo phn t: Các phn t c khai báo kiu
+     complex type có th cha mt hoc nhiu phn t hoc
+     thuc tính con bên trong nó.
+
+    Phân loi:
+
+        Phn t rng.
+        Phn t ch cha các phn t con khác.
+        Phn t ch cha d liu vn bn.
+        Phn t va cha các phn t con khác va cha d liu vn bn.
+1.8 Tìm hiu gin  XML
+
+ 1.8.4.2 Kiu d liu phc hp ­ Complex Type
+1.8 Tìm hiu gin  XML
+
+ 1.8.4.2 Kiu d liu phc hp ­ Complex Type
+
+    Cách nh ngha mt phn t thuc kiu Complex
+     Element .
+
+    Ví d:
+   <employee>
+
+     <firstname>john</firstname>
+     <lastname>smith </lastname>
+   </employee>
+1.8.4.2 Kiu d liu phc hp ­
+Complex Type
+
+ Có 2 cách  khai báo mt phn t "employee" thuc
+  kiu "complex type"
+1.8.4.2 Kiu d liu phc hp ­
+Complex Type
+
+ Có 2 cách  khai báo mt phn t "employee" thuc
+  kiu "complex type"
+1.8.4.2 Kiu d liu phc hp ­
+Complex Type
+
+ Vi cách ngi dùng t nh ngha, các phn t
+  khác có th s dng li kiu ã c nh ngha
+  trc o
+1.8.4.2 Kiu d liu phc hp ­
+Complex Type
+
+ Lc  XML cho phép bn m rng nh ngha kiu d
+  liu, k tha t kiu d liu c nh ngha trc o
+1.8.4.2 Kiu d liu phc hp ­
+Complex Type
+
+ Phân loi
+
+    Phn t rng ­ Empty elements: Các phn t rng
+     không th cha bt k mt phn t nào khác hay d liu
+     nào ngoi tr cha các thuc tính. Ví d:
+
+       <product prodid="1345" />
+
+     nh ngha phn t rng "product" nh trên, ta mô t
+     nh các khai báo thông thng nhng bên trong ta không
+     nh ngha bt k phn t con nào khác ngoi tr các
+     thuc tính.
+1.8.4.2 Kiu d liu phc hp ­
+Complex Type
+
+ nh ngha
+
+ Hoc có th nh ngha 1 kiu mi
+   1.8.4.2 Kiu d liu phc hp ­
+   Complex Type
+
+ Phn t ch cha các phn t con khác ­ lements_only Xét ví d
+  sau:
+
+ <person>
+   <firstname>John</firstname> <lastname>Smith</lastname>
+
+</person>
+Lc  xml s nh sau:
+
+   <xs:element name="person">
+          <xs:complexType>
+          <xs:sequence>
+                     <xs:element name="firstname" type="xs:string"/>
+                     <xs:element name="lastname" type="xs:string"/>
+          </xs:sequence>
+          </xs:complexType>
+
+</xs:element>
+   1.8.4.2 Kiu d liu phc hp ­
+   Complex Type
+
+ Chú ý: Tag <xs:sequence> c mô t  ây nhm yêu cu
+  th t c s dng ca 2 phn t con "firstname" và
+  "lastname" bên trong phn t cha "person". Hoc có th nh
+  ngha mt kiu d liu mi "persontype":
+  <xs:element name="person" type="persontype"/>
+        <xs:complexType name="persontype">
+          <xs:sequence>
+                 <xs:element name="firstname" type="xs:string"/>
+                <xs:element name="lastname" type="xs:string"/>
+          </xs:sequence>
+  </xs:complexType>
+
+</xs:element>
+   1.8.4.2 Kiu d liu phc hp ­
+   Complex Type
+
+ Phn t ch cha d liu dng vn bn và thuc tính: Các
+  phn t thuc loi này ch cho phép cha d liu dng text và
+  các thuc tính, do ó chúng ta có th nh ngha ni dung các
+  phn t con trong th tag <xs:simpleContent>. Khi nh ngha
+  các phn t ch cha d liu dng text hay các thuc tính, thì
+  phi s dng các th tag <xs:extension> hoc <xs:restriction>
+  nm bên trong th <xs:simpleContent> nh ví d bên di:
+   1.8.4.2 Kiu d liu phc hp ­
+   Complex Type
+
+ Phn t ch cha d liu dng vn bn và thuc tính:
+<xs:element name="somename">
+
+  <xs:complexType>
+    <xs:simpleContent>
+        <xs:extension base="basetype">
+                ....
+                ....
+        </xs:extension>
+     </xs:simpleContent>
+   </xs:complexType>
+
+</xs:element>
+   1.8.4.2 Kiu d liu phc hp ­
+   Complex Type
+
+ Phn t ch cha d liu dng vn bn và thuc tính:
+Hoc
+<xs:element name="somename">
+
+  <xs:complexType>
+    <xs:simpleContent>
+         <xs:restriction base="basetype">
+                  ....
+                  ....
+         </xs:restriction>
+     </xs:simpleContent>
+   </xs:complexType>
+
+</xs:element>
+   1.8.4.2 Kiu d liu phc hp ­
+   Complex Type
+
+ Phn t ch cha d liu dng vn bn và thuc tính:
+Chú ý: Khi nh ngha các phn t " extension/restriction" 
+
+  m rng hoc gii hn cho các phn t ch cha các thuc tính
+  và d liu dng text.
+Ví d sau nh ngha phn t ch cha d liu dng text "35" và
+  thuc tính "country" có giá tr "france":
+<shoesize country="france">35</shoesize>
+   1.8.4.2 Kiu d liu phc hp ­
+   Complex Type
+
+ Phn t ch cha d liu dng vn bn và thuc tính:
+Ví d sau mô t cu trúc nh ngha mt phn t "shoesize":
+<xs:element name="shoesize">
+
+  <xs:complexType>
+     <xs:simpleContent>
+        <xs:extension base="xs:integer">
+             <xs:attribute name="country" type="xs:string" />
+         </xs:extension>
+     </xs:simpleContent>
+
+   </xs:complexType>
+</xs:element>
+   1.8.4.2 Kiu d liu phc hp ­
+   Complex Type
+
+ Phn t ch cha d liu dng vn bn và thuc tính:
+Hoc có th nh ngha nh sau:
+<xs:element name="shoesize" type="shoetype"/>
+ <xs:complexType name="shoetype">
+
+   <xs:simpleContent>
+      <xs:extension base="xs:integer">
+          <xs:attribute name="country" type="xs:string" />
+      </xs:extension>
+
+   </xs:simpleContent>
+</xs:complexType>
+   1.8.4.2 Kiu d liu phc hp ­
+   Complex Type
+
+ Phn t hn hp: Kiu phn t hn hp có th cha nhiu
+  thuc tính, phn t và d liu dng vn bn (text). Ví d sau
+  mô t phn t "letter" va cha các thuc tính con và d liu
+  dng vn bn.
+
+<letter>
+        Dear Mr.<name>John Smith</name>
+        Your order <orderid>1032</orderid>
+        <shipdate>2001-07-13</shipdate>
+
+</letter>
+   1.8.4.2 Kiu d liu phc hp ­
+   Complex Type
+
+ Phn t hn hp:
+Lc  XML mô t phn t "letter" nh sau:
+<xs:element name="letter">
+
+  <xs:complexType mixed="true">
+     <xs:sequence>
+       <xs:element name="name" type="xs:string"/>
+       <xs:element name="orderid" type="xs:positiveInteger"/>
+       <xs:element name="shipdate" type="xs:date"/>
+     </xs:sequence>
+
+  </xs:complexType>
+</xs:element>
+   1.8.4.2 Kiu d liu phc hp ­
+   Complex Type
+
+ Phn t hn hp:
+Chú ý:  m báo các d liu ca kiu phn t hn hp "letter" có
+
+  th cha các phn t con, thuc tính "mixed" phi c thit lp là
+  "true".
+Có th nh ngha phn t hn hp "letter" nh di ây:
+<xs:element name="letter" type="lettertype"/>
+   <xs:complexType name="lettertype" mixed="true">
+
+      <xs:sequence>
+        <xs:element name="name" type="xs:string"/>
+        <xs:element name="orderid" type="xs:positiveInteger"/>
+
+     <xs:element name="shipdate" type="xs:date"/>
+    </xs:sequence>
+</xs:complexType>
+   1.8.5 Ch nh hng
+
+ 1.8.5 Ch nh hng - XSD Indicators: Lc  XML cho phép
+  ch nh cách các phn t c s dng nh th nào thông qua b
+  ch nh "Indicator" Phân loi: có 7 loi
+
+ Th t xut hin
+
+    All
+    Choice
+    Sequence
+
+ S ln s dng:
+
+    maxOccurs
+    minOccurs
+
+ To nhóm ch nh
+
+    Group name
+    attributeGroup name
+   1.8.5 Ch nh hng
+
+ 1.8.5 Ch nh hng
+
+    Th tag<xs:all>: c s dng  ch nh hng cho các th tag con
+     có th xut hin mt cách tùy ý và mi th ch c xut hin mt ln.
+
+<xs:element name="person">
+  <xs:complexType>
+    <xs:all>
+      <xs:element name="firstname" type="xs:string"/>
+      <xs:element name="lastname" type="xs:string"/>
+    </xs:all>
+ </xs:complexType>
+
+</xs:element>
+Chú ý: Khi s dng tag ch nh <all>, bn có th ch nh giá tr cho
+
+  các th <minOccurs> là 0 hoc 1 và th <maxOccurs> ch có th là
+  1.
+   1.8.5 Ch nh hng
+
+ 1.8.5 Ch nh hng
+
+    Th tag <xs:choice>: dùng  nh ngha mt phn t có cu trúc
+     la chn, hoc phn t này hoc phn t khác:
+
+   <xs:element name="person">
+      <xs:complexType>
+         <xs:choice>
+            <xs:element name="employee" type="employee"/>
+              <xs:element name="member" type="member"/>
+         </xs:choice>
+
+    </xs:complexType>
+   </xs:element>
+   1.8.5 Ch nh hng
+
+ 1.8.5 Ch nh hng
+
+    Th tag <xs:sequence> cho phép nh ngha các phn t con theo
+     th t xác nh:
+
+   <xs:element name="person">
+      <xs:complexType>
+         <xs:sequence>
+           <xs:element name="firstname" type="xs:string"/>
+             <xs:element name="lastname" type="xs:string"/>
+         </xs:sequence>
+      </xs:complexType>
+
+   </xs:element>
+   1.8.5 Ch nh hng
+
+ 1.8.5.2 Ch nh s ln s dng
+Dùng  ch nh s ln phn t c ch nh. Chú ý: i vi
+
+  các ch nh "Th t xut hin" hoc "Nhóm" (any, all,
+  choice, sequence, group name và group reference) giá tr mc
+  nh ca <xs:maxOccurs> và <xs:minOccurs> là 1.
+   1.8.5 Ch nh hng
+
+ Ch nh <xs:maxOccurs> dùng  ch nh s ln ti a phn t
+  xut hin:
+
+<xs:element name="person">
+  <xs:complexType>
+    <xs:sequence>
+       <xs:element name="full_name" type="xs:string"/>
+         <xs:element name="child_name" type="xs:string"
+  maxOccurs="10"/>
+    </xs:sequence>
+   </xs:complexType>
+
+</xs:element>
+Ví d trên ch nh phn t "child_name" có th c nh ngha ti
+
+  thiu 1 ln (giá tr mc nh) và ti a là 10 ln bên trong phn t
+  "person".
+   1.8.5 Ch nh hng
+
+ Th tag <xs:minOccurs> dùng  ch nh s ln ti thiu phn t
+  có th c nh ngha:
+
+<xs:element name="person">
+  <xs:complexType>
+    <xs:sequence>
+      <xs:element name="full_name" type="xs:string"/>
+       <xs:element name="child_name" type="xs:string"
+  maxOccurs="10" minOccurs="0"/>
+   </xs:sequence>
+  </xs:complexType>
+
+</xs:element>
+Ví d bên di, ch nh phn t "child_name" có th không cn nh
+
+  ngha hoc có th nh ngha ti a là 10 ln bên trong phn t
+  "person".
+   1.8.5 Ch nh hng
+
+ Chú ý:  ch nh mt phn t có th xut hin nhiu ln,
+  không gii hn mc ti a có th nh ngha có th s dng
+  thuc tính "maxOccurs" vi giá tr "unbounded"
+ 1.8.5 Ch nh hng
+
+ Ví d: nh ngha mt file XML có tên nh sau "Myfamily.xml":
+
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<persons xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="family.xsd">
+
+<person>
+
+  <full_name>Hege Refsnes</full_name>
+  <child_name>Cecilie</child_name>
+
+</person>
+
+<person>
+
+  <full_name>Tove Refsnes</full_name> <child_name>Hege</child_name>
+  <child_name>Stale</child_name> <child_name>Jim</child_name>
+  <child_name>Borge</child_name>
+
+</person>
+
+<person>
+
+  <full_name>Stale Refsnes</full_name>
+
+</person>
+
+</persons>
+1.8.5 Ch nh hng
+
+      Mô t cho file XML - "family.xsd":
+     <?xml version="1.0" encoding="ISO-8859-1"?>
+     <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+
+        elementFormDefault="qualified">
+     <xs:element name="persons">
+
+         <xs:complexType>
+            <xs:sequence>
+                 <xs:element name="person" maxOccurs="unbounded">
+                       <xs:complexType>
+                          <xs:sequence>
+                              <xs:element name="full_name" type="xs:string"/>
+                              <xs:element name="child_name" type="xs:string"
+                                    minOccurs="0" maxOccurs="5"/>
+                         </xs:sequence>
+                      </xs:complexType>
+                     </xs:element>
+            </xs:sequence>
+
+          </xs:complexType>
+      </xs:element>
+     </xs:schema>
+1.8.5 Ch nh hng
+
+ 1.8.5.3 Nhóm ch nh - "Nhóm ch nh" c dùng  nh
+  ngha tp hp các phn t có mi quan h vi nhau.
+
+    Element Groups
+   Cu trúc nh ngha:
+
+    <xs:group name="groupname">
+             ...
+
+     </xs:group>
+1.8.5 Ch nh hng
+
+ 1.8.5.3 Nhóm ch nh
+Ví d sau nh ngha mt phn t "persongroup" vi 3 phn t
+
+  con có th t xut hin nh bên di:
+<xs:group name="persongroup">
+
+   <xs:sequence>
+     <xs:element name="firstname" type="xs:string"/>
+     <xs:element name="lastname" type="xs:string"/>
+     <xs:element name="birthday" type="xs:date"/>
+    </xs:sequence>
+
+</xs:group>
+1.8.5 Ch nh hng
+
+ 1.8.5.3 Nhóm ch nh
+Ta có th tham chiu ti nó trong mt khai báo khác, nh ví d :
+<xs:group name="persongroup">
+
+  <xs:sequence>
+   <xs:element name="firstname" type="xs:string"/>
+    <xs:element name="lastname" type="xs:string"/>
+     <xs:element name="birthday" type="xs:date"/>
+  </xs:sequence>
+</xs:group>
+<xs:element name="person" type="personinfo"/>
+   <xs:complexType name="personinfo">
+     <xs:sequence>
+
+          <xs:group ref="persongroup"/>
+          <xs:element name="country" type="xs:string"/>
+     </xs:sequence>
+</xs:complexType>
+1.8.5 Ch nh hng
+
+ 1.8.5.3 Nhóm ch nh
+Attribute Groups
+Thuc tính ca nhóm c nh ngha vi th tag
+<xs:attributeGroup name="groupname">
+
+    ...
+    </xs:attributeGroup>
+1.8.5 Ch nh hng
+
+ 1.8.5.3 Nhóm ch nh
+Attribute Groups
+Ví d theo sau nh ngha mt thuc tính có tên là
+
+  "personattrgroup":
+<xs:attributeGroup name="personattrgroup">
+
+   <xs:attribute name="firstname" type="xs:string"/>
+   <xs:attribute name="lastname" type="xs:string"/>
+   <xs:attribute name="birthday" type="xs:date"/>
+</xs:attributeGroup>
+1.8.5 Ch nh hng
+
+ Attribute Groups: có th tham chiu ti nó trong mt nh
+  ngha khác, xem ví d sau:
+
+<xs:attributeGroup name="personattrgroup">
+  <xs:attribute name="firstname" type="xs:string"/>
+  <xs:attribute name="lastname" type="xs:string"/>
+  <xs:attribute name="birthday" type="xs:date"/>
+
+</xs:attributeGroup>
+<xs:element name="person">
+
+   <xs:complexType>
+     <xs:attributeGroup ref="personattrgroup"/>
+
+  </xs:complexType>
+</xs:element>
+1.8.6 Ví d lc  XML
+
+  Hãy nhìn vào file XML di ây "shiporder.xml":
+  <?xml version="1.0" encoding="ISO-8859-1"?>
+  <shiporder orderid="889923" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+
+      xsi:noNamespaceSchemaLocation="shiporder.xsd">
+     <orderperson>John Smith</orderperson>
+     <shipto>
+
+        <name>Ola Nordmann</name>
+        <address>Langgt 23</address>
+        <city>4000 Stavanger</city>
+        <country>Norway</country>
+    </shipto>
+    <item>
+        <title>Empire Burlesque</title>
+        <note>Special Edition</note>
+        <quantity>1</quantity>
+        <price>10.90</price>
+   </item>
+   <item>
+       <title>Hide your heart</title>
+       <quantity>1</quantity>
+       <price>9.90</price>
+   </item>
+  </shiporder>
+1.8.6 Ví d lc  XML
+
+Khai báo xmlns:xsi="http://www.w3.org/2001/XMLSchema-
+  instance" nói vi b phân tích hãy kim tra tài liu này theo
+  lc  ã c nh ngha.
+
+on lnh xsi:noNamespaceSchemaLocation="shiporder.xsd"
+  ch nh ng dn ch nh file lc  c nh ngha (
+  Ch file shiporder.xsd trong cùng th mc hin ti).
+1.8.6 Ví d lc  XML
+
+To mt lc  XML:  to mt lc  XML có tên là
+  "shiporder.xsd", ta nh ngha cu trúc chung ban u nh
+  sau: To mt file có tên "shiporder.xsd".  to lc , n
+  gin ch cn m bo cu trúc tài liu XML. nh ngha tài
+  liu XML nh sau:
+
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+
+ <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+   ...
+
+ </xs:schema>
+
+Lc  trên, s dng không gian tên chun (xs). Lc  trên
+  s dng không gian tên có giá tr:
+  "http://www.w3.org/2001/XMLSchema".
+1.8.6 Ví d lc  XML
+
+To mt lc  XML:
+Tip tc, nh ngha phn t "shiporder". Phn t này cha mt
+
+  thuc tính và nó cha các phn t khác, do ó chúng ta có th
+  xem xét nó nh kiu d liu hn hp. Các phn t con ca
+  "shiporder" c t bên trong th <xs:sequence>  nh
+  ngha th t ca các phn t con.
+
+<xs:element name="shiporder">
+  <xs:complexType>
+     <xs:sequence>
+       ...
+     </xs:sequence>
+   </xs:complexType>
+
+</xs:element>
+  1.8.6 Ví d lc  XML
+
+To mt lc  XML:
+Tip theo, nh ngha phn t "orderperson"
+<xs:element name="orderperson" type="xs:string"/>
+Tip tc, nh ngha 2 phn t kiu hn hp: "shipto" và "item".
+<xs:element name="shipto">
+
+   <xs:complexType>
+       <xs:sequence>
+         <xs:element name="name" type="xs:string"/>
+          <xs:element name="address" type="xs:string"/>
+           <xs:element name="city" type="xs:string"/>
+           <xs:element name="country" type="xs:string"/>
+         </xs:sequence>
+
+     </xs:complexType>
+</xs:element>
+  1.8.6 Ví d lc  XML
+
+To mt lc  XML:
+Phn t "item" c nh ngha di :
+<xs:element name="item" maxOccurs="unbounded">
+
+   <xs:complexType>
+     <xs:sequence>
+        <xs:element name="title" type="xs:string"/>
+       <xs:element name="note" type="xs:string"
+
+  minOccurs="0"/>
+       <xs:element name="quantity" type="xs:positiveInteger"/>
+         <xs:element name="price" type="xs:decimal"/>
+      </xs:sequence>
+
+   </xs:complexType>
+</xs:element>
+  1.8.6 Ví d lc  XML
+
+To mt lc  XML:
+ ch nh mt thuc tính bt buc phi c nh ngha, có th
+
+  khai báo theo cu trúc nh sau. Thuc tính "shiporder" c thit
+  lp giá tr use="required". Chú ý: Khai báo ca thuc tính phi
+  c t sau cùng.
+<xs:attribute name="orderid" type="xs:string" use="required"/>
+1.8.6 Ví d lc  XML
+
+ Tách lc  XML Cách khai báo di dây, cho phép tách riêng
+  gia phn lc  và ni dung nh ngha file xml tr nên tách
+  riêng, d dàng cho vic x lý.
+
+<!-- definition of simple elements -->
+<xs:element name="orderperson" type="xs:string"/>
+<xs:element name="name" type="xs:string"/>
+<xs:element name="address" type="xs:string"/>
+<xs:element name="city" type="xs:string"/>
+<xs:element name="country" type="xs:string"/>
+<xs:element name="title" type="xs:string"/>
+<xs:element name="note" type="xs:string"/>
+<xs:element name="quantity" type="xs:positiveInteger"/>
+<xs:element name="price" type="xs:decimal"/>
+1.8.6 Ví d lc  XML
+
+ Tách lc  XML
+<!-- definition of attributes -->
+
+  <xs:attribute name="orderid" type="xs:string"/>
+<!-- definition of complex elements -->
+
+   <xs:element name="shipto">
+      <xs:complexType>
+        <xs:sequence>
+           <xs:element ref="name"/>
+           <xs:element ref="address"/>
+           <xs:element ref="city"/>
+           <xs:element ref="country"/>
+         </xs:sequence>
+     </xs:complexType>
+
+</xs:element
+1.8.6 Ví d lc  XML
+
+ Tách lc  XML
+<xs:element name="item">
+
+    <xs:complexType>
+        <xs:sequence>
+          <xs:element ref="title"/>
+          <xs:element ref="note" minOccurs="0"/>
+           <xs:element ref="quantity"/>
+           <xs:element ref="price"/>
+       </xs:sequence>
+
+   </xs:complexType>
+</xs:element>
+1.8.6 Ví d lc  XML
+
+ Tách lc  XML
+<xs:element name="shiporder">
+
+    <xs:complexType>
+    <xs:sequence>
+      <xs:element ref="orderperson"/>
+      <xs:element ref="shipto"/>
+
+       <xs:element ref="item"
+  maxOccurs="unbounded"/>
+
+     </xs:sequence>
+    <xs:attribute ref="orderid" use="required"/>
+  </xs:complexType>
+1.8.7 nh ngha kiu d liu ngi
+
+dùng
+
+ Vi 2 cách nh ngha trên các kiu d liu ging nhau c
+  nh ngha nhiu ln, iu này làm cho chng trình tr nên dài
+  và phc tp hn. Vi các th tag <xs:simpleType> và
+  <xs:complexTypes> cho phép ngi dùng nh ngha các kiu
+  d liu mi, cho phép ngi dùng tái s dng các kiu d liu
+  nhiu ln.
+
+<xs:simpleType name="stringtype">
+     <xs:restriction base="xs:string"/>
+
+</xs:simpleType>
+<xs:simpleType name="orderidtype">
+
+    <xs:restriction base="xs:string">
+     <xs:pattern value="[0-9]{6}"/>
+
+   </xs:restriction>
+</xs:simpleType>
+    1.8.7 nh ngha kiu d liu ngi
+    dùng
+
+<xs:complexType name="shiptotype">
+   <xs:sequence>
+          <xs:element name="name" type="stringtype"/>
+          <xs:element name="address" type="stringtype"/>
+          <xs:element name="city" type="stringtype"/>
+          <xs:element name="country" type="stringtype"/>
+    </xs:sequence>
+
+</xs:complexType>
+<xs:complexType name="itemtype">
+
+   <xs:sequence>
+      <xs:element name="title" type="stringtype"/>
+      <xs:element name="note" type="stringtype" minOccurs="0"/>
+       <xs:element name="quantity" type="inttype"/>
+       <xs:element name="price" type="dectype"/>
+
+ </xs:sequence>
+</xs:complexType>
+      1.8.7 nh ngha kiu d liu ngi
+      dùng
+
+<xs:complexType name="shipordertype">
+  <xs:sequence>
+      <xs:element name="orderperson" type="stringtype"/>
+      <xs:element name="shipto" type="shiptotype"/>
+      <xs:element name="item" maxOccurs="unbounded"
+         type="itemtype"/>
+  </xs:sequence>
+  <xs:attribute name="orderid" type="orderidtype"
+  use="required"/>
+
+</xs:complexType>
+<xs:element name="shiporder" type="shipordertype"/>
+</xs:schema>
+1.8.7 nh ngha kiu d liu ngi
+dùng
+
+ Th tag <xs:restriction> c s dng nhm gii hn
+  giá tr ca các phn t. Xem ví d sau nh ngha phn
+  t "orderidtype" có nhng ràng buc d liu:
+
+<xs:simpleType name="orderidtype">
+  <xs:restriction base="xs:string">
+     <xs:pattern value="[0-9]{6}"/>
+  </xs:restriction>
+
+</xs:simpleType>
+         Giá tr c ch nh cho phn t hoc thuc tính
+
+  phi là string, và nó phi có  6 ký t và mi ký t là
+  s t 0-9.
+

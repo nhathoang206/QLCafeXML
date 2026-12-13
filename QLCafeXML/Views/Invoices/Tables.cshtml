@@ -1,0 +1,47 @@
+@model TableServiceView
+@{
+    ViewData["Title"] = "Bàn phục vụ";
+    var selected = Context.Request.Query["table"].ToString();
+    var total = Model.Tables.Rows.Count;
+    var free = Model.Tables.AsEnumerable().Count(row => row.Field<string>("TrangThai") == "Trống");
+    var busy = Model.Invoices.AsEnumerable().Count(row => row.Field<string>("TrangThai") == "Chưa thanh toán");
+    var reserved = Model.Tables.AsEnumerable().Count(row => row.Field<string>("TrangThai") == "Đặt trước");
+}
+<div class="page-heading"><div><span class="eyebrow">SẴN SÀNG ĐÓN KHÁCH</span><h1>Bàn phục vụ</h1><p>Một chạm để mở bàn, gọi món và theo dõi hóa đơn.</p></div><a class="btn btn-outline-primary" asp-action="Index"><svg class="ui-icon" aria-hidden="true"><use href="/images/icons.svg?v=20261211#invoice" /></svg>Danh sách hóa đơn</a></div>
+<div class="service-summary"><span><i class="legend-dot free"></i><strong>@free</strong> bàn trống</span><span><i class="legend-dot busy"></i><strong>@busy</strong> đang phục vụ</span><span><i class="legend-dot reserved"></i><strong>@reserved</strong> đặt trước</span><small>@total bàn trong quán</small></div>
+<section class="panel service-workspace">
+    <div class="service-toolbar"><div class="table-filter-tabs" role="group" aria-label="Lọc trạng thái bàn"><button type="button" class="selected" data-table-filter="all" aria-pressed="true">Tất cả <span>@total</span></button><button type="button" data-table-filter="free" aria-pressed="false">Bàn trống <span>@free</span></button><button type="button" data-table-filter="busy" aria-pressed="false">Đang phục vụ <span>@busy</span></button><button type="button" data-table-filter="reserved" aria-pressed="false">Đặt trước <span>@reserved</span></button></div><div class="service-search"><svg class="ui-icon" aria-hidden="true"><use href="/images/icons.svg?v=20261211#search" /></svg><input class="form-control" id="table-search" type="search" aria-label="Tìm bàn" placeholder="Tìm tên hoặc mã bàn..." /></div></div>
+    <p class="service-result" id="table-result" aria-live="polite">Đang hiển thị @total / @total bàn</p>
+    <div class="table-grid service-table-grid">
+    @foreach (DataRow table in Model.Tables.Rows)
+    {
+        var id = table["MaBan"].ToString();
+        var active = Model.Invoices.AsEnumerable().FirstOrDefault(row => row.Field<string>("MaBan") == id && row.Field<string>("TrangThai") == "Chưa thanh toán");
+        var state = active != null ? "busy" : table["TrangThai"].ToString() == "Đặt trước" ? "reserved" : "free";
+        <article class="service-table @state @(selected == id ? "is-selected" : "")" id="table-@id" data-table-state="@state" data-table-name="@table["TenBan"] @id">
+            <div class="service-card-top"><span class="service-table-icon"><svg class="ui-icon" aria-hidden="true"><use href="/images/icons.svg?v=20261211#table" /></svg></span><span class="table-code">@id</span></div>
+            <h2>@table["TenBan"]</h2><span class="badge-status" data-status="@table["TrangThai"]">@table["TrangThai"]</span>
+            @if (active != null)
+            {
+                <div class="service-bill"><span>Hóa đơn @active["MaHD"]</span><strong>@CafeSchema.Display(active["TongTien"])</strong></div>
+                <a class="btn btn-primary w-100" asp-action="Detail" asp-route-id="@active["MaHD"]">Gọi món / Thanh toán <svg class="ui-icon" aria-hidden="true"><use href="/images/icons.svg?v=20261211#arrow" /></svg></a>
+            }
+            else
+            {
+                <form asp-action="Create" method="post" class="service-open-form">
+                    <input name="maBan" value="@id" type="hidden" />
+                    <label class="form-label" for="employee-@id">Nhân viên phụ trách</label>
+                    <select name="maNV" id="employee-@id" class="form-select" required>
+                    @foreach (DataRow employee in Model.Employees.Rows)
+                    {
+                        <option value="@employee["MaNV"]" selected="@(User.FindFirst("employee")?.Value == employee["MaNV"].ToString())">@employee["HoTen"]</option>
+                    }
+                    </select>
+                    <button class="btn btn-outline-primary w-100" type="submit"><svg class="ui-icon" aria-hidden="true"><use href="/images/icons.svg?v=20261211#plus" /></svg>Mở hóa đơn</button>
+                </form>
+            }
+        </article>
+    }
+    </div>
+    <div class="service-empty-state empty-state" id="table-empty" hidden><svg class="ui-icon" aria-hidden="true"><use href="/images/icons.svg?v=20261211#search" /></svg><strong>Chưa tìm thấy bàn phù hợp</strong><p>Thử một tên bàn khác hoặc bỏ bộ lọc.</p><button class="btn btn-outline-primary" type="button" data-clear-tables>Hiển thị tất cả bàn</button></div>
+</section>

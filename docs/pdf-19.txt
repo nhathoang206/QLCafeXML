@@ -1,0 +1,90 @@
+1/ To file XML vi d l i u nh sau:
+
+Mã lp   Tên lp          Mã SV      H và tên Ngày sinh Gii tính  im TB
+malop   tenlop          masv                                    diemtb
+DTL16A  Liên            16DTLA01   hoten     ngaysinh gioitinh  8.2
+        thông 16        16DTLA02                                5.6
+DTL16B  A               16DTLA03   Lê Anh 5/6/1990 Nam          6.3
+
+        Liên            16DTLA04   Lý Bình 7/2/1990 Nam         8.4
+        thông 16
+        B               16DTLA05    M        2/2/1985 N         9.6
+                        16DTLB06   Chi                          5.9
+
+                        16DTLB07   Trn       3/12/1986 Nam      5.5
+                                   Dng
+                        16DTLB08                                7.0
+                                   Võ Giang 3/3/1991 Nam
+                        16DTLB09                                7.5
+                        16DTLB10   Lý Th     24/5/1990 N        8.1
+                                   Hng
+
+                                   Trn M 4/7/1990 N
+                                   Hng
+
+                                    M        7/9/1985 N
+                                   Linh
+
+                                   inh Quý 12/10/1987 Nam
+
+                                   Nguyn 2/4/1988 Nam
+                                   Trí
+
+2/ Vi file XML to ra  câu 1, vit các biu thc XPath  phc v vic chn các
+Node theo yêu cu sau:
+
+a/ Ly lp u tiên trong danh sách.
+
+b/ Ly sinh viên u tiên trong danh sách.
+
+c/ Ly 3 sinh viên cui ca lp DTL16A theo danh sách.
+
+d/ Ly lp có mã là DTL16B.
+
+e/ Ly sinh viên cui cùng theo danh sách.
+
+g/ Ly tt c sinh viên Nam.
+
+h/ Ly danh sách sinh viên có im trung bình >7.0.
+
+3/ Vi XML to ra  câu 1, vit các on XQuery theo yêu cu sau:
+
+a/ Danh sách lp.
+b/ Danh sách lp vi hin th nh sau:
+
+Danh sách các lp:
+
+    1. Liên thông 16 A
+    2. Liên thông 16 B
+
+c/ Danh sách sinh viên N.
+
+                                          1
+d/ Danh sách sinh viên N, Nam riêng bit vi hin th nh sau:
+
+Danh sách sinh viên:
+
+     Danh sách sinh viên n
+            1.  M Chi
+            2. Lý Th Hng
+            3. Trn M Hng
+            4.  M Linh
+
+     Danh sách sinh viên nam
+            1. Lê Anh
+            2. Lý Bình
+            3. Trn Dng
+            4. Võ Giang
+            5. inh Quý
+            6. Nguyn Trí
+
+e/ Danh sách 3 sinh có im trung bình cao nht.
+g/ Danh sách 3 sinh viên có im trung bình cao nht vi hin th nh sau:
+Danh sách sinh viên t hc bng:
+
+    1. Võ Giang
+    2. Trn Dng
+    3. Lê Anh
+
+                                                     2
+

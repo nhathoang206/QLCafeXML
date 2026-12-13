@@ -1,0 +1,243 @@
+A- Tóm tt lý thuyt chng 2: Lp XmlDocument
+
+Khai báo s dng: using System.Xml;
+
+1. Khai báo mt s kiu d liu
+
+XmlDocument XmlDoc = new XmlDocument();     Cây XML
+XmlElement node                             Node trong cây
+XmlNodeList list                            Tp hp các node
+
+2- Thuc tính
+
+XmlDoc.XmlDocumentElement                   Node gc
+node.ParentNode                             Node cha ca node
+node.ChildNodes                             Tp hp node con ca node
+node.InnerText                              Giá tr node lá
+
+3-Phng thc
+
+XmlDoc.Load(pathXml)                        Load tp XML c cho trong pathXML
+XmlDoc.Save(pathXML)                        Lu tp XML sau khi cp nht
+XmlDoc.GetElementsByTagName("tag_name")     Tp các node có tên th là tag
+XmlDoc.CreateElement("tag_name")            To mt node, cha vào ghép cây
+node.GetAttribute("att_name")               Ly giá tr thuc tính att_name ca node
+node.SetAttribute("att_name","value")       To và gán giá tr cho thuc tính ca node
+new_node.Parent_Node.AppendChild(new_node)  Gn node và cây XML
+Parent_Node.RemoveChild(node)               Remove node ra khi cây
+
+ T các thuc tính, phng thc ca lp XmlDocument, ta xây dng các phng thc :
+Hin th thông tin, tìm kim và cp nht (Sa, xóa, cp nht các node theo iu kin c th)
+
+ Trong thao tác load tp xml, trc ht phi kim tra s tn ti ca file xml:
+    System.IO.File.Exists(pathXML); // tr v true/false
+
+ Khi load tp phi m bo tp phi well formed, dùng try ... catch.
+         try {
+                   XmlDoc.Load(pathXML);
+         } catch (Exception ex) {
+                   // Thông báo li
+         }
+
+......................................................
+
+                                                                                    1
+B- Bài thc hành XML s 1: Lp XmlDocument
+
+1- Tp d liu XML, to th mc data trong Debug\bin và lu 2 tp:
+
+students.xml
+<?xml version="1.0"?>
+<ute>
+
+          <student>
+              <name>Nguyen Thanh Binh</name>
+              <class>216XML01</class>
+
+          </student>
+          <student>
+
+              <name>Hoang Dinh Dat</name>
+              <class>216XML02</class>
+          </student>
+</ute>
+
+sinhvien.xml
+<?xml version="1.0"?>
+<ute>
+
+   <student code="S01" name="Trach Van Doanh" class="216XML01">
+       <course code="C01" name="Java 1" point="8" />
+       <course code="C02" name="Tu tuong HCM" point="7" />
+       <course code="C04" name="Cong nghe XML" point="5" />
+
+   </student>
+   <student code="S02" name="Hoang Dinh Dat" class="216XML02">
+
+       <course code="C01" name="Java 1" point="7" />
+       <course code="C02" name="Tu tuong HCM" point="9" />
+       <course code="C03" name="Co so du lieu" point="8" />
+       <course code="C04" name="Cong nghe XML" point="6" />
+   </student>
+   <student code="S03" name="Nguyen Van Lanh" class="216XML02">
+       <course code="C01" name="Java 1" point="2" />
+       <course code="C02" name="Tu tuong HCM" point="10" />
+       <course code="C03" name="Co so du lieu" point="4" />
+       <course code="C04" name="Cong nghe XML" point="7" />
+   </student>
+</ute>
+
+2- Mã ngun vi C#
+
+using System;
+using System.Xml;
+using System.IO;
+
+namespace Chapter2_ConsoleApplication1{
+
+       class Program {
+              static string path1 = "../data/students.xml";
+
+// static string path1 = "./data/students.xml"; chú ý
+              static string path2 = "../data/sinhvien.xml";
+              static XmlDocument XmlDoc = new XmlDocument();
+              static XmlElement node;
+
+              static void Main(string[] args){
+                     List1(path1);
+
+                     update("S01", "Trach Van Doanh");
+
+                                                                                                                    2
+       Insert("S04", "Hoang My Le", "217XML01");
+       List2(path2);
+
+       delete("S04");
+       List2(path2);
+       Console.ReadLine();
+}
+
+static XmlDocument OpenXml(String path){
+       // Kim tra và load tp
+       if (File.Exists(path)){
+              try{
+                     XmlDocument doc = new XmlDocument();
+                     doc.Load(path);
+                     return doc;
+              }
+              catch (Exception ex){
+                     Console.WriteLine(ex.Message.ToString());
+                     return null;
+              }
+       }
+       else{
+              Console.WriteLine(path + " not found");
+              return null;
+       }
+
+} // end function
+
+static void List1(string path){
+       // Hin th danh sách sinh viên trong students.xml
+         // Mc ích: hiu th cha và thuc tính InnerText
+       XmlDoc= OpenXml(path);
+       if (XmlDoc != null){
+              XmlNodeList list =
+                                    XmlDoc.GetElementsByTagName("student");
+              Console.WriteLine("\n" +list.Count +
+                                    " sinh vien trong " + path);
+
+              foreach (XmlElement e in list){
+                     string hoten = e.ChildNodes[0].InnerText;
+                     string lop = e.ChildNodes[1].InnerText;
+                     Console.WriteLine(hoten + "-" + lop);
+
+              }
+       }
+}
+
+static void List2(string path){
+       // Hin th danh sách sinh viên trong sinhvien.xml
+       XmlDoc=OpenXml(path);
+       if (XmlDoc != null){
+              XmlNodeList list =
+                                    XmlDoc.GetElementsByTagName("student");
+              Console.WriteLine("\n"+list.Count +
+                                    " sinh vien trong " + path);
+
+              foreach (XmlElement e in list){
+                     string hoten = e.GetAttribute("name");
+                     string lop = e.GetAttribute("class");
+
+                                                                                                        3
+                           Console.WriteLine(hoten + "-" + lop);
+                    }
+             }
+      }
+
+      static void Insert(string code, string name, string group){
+             Console.WriteLine("\nInsert new node into sinhvien.xml");
+             XmlDoc = OpenXml(path2);
+             XmlElement stu=XmlDoc.CreateElement("student");
+             stu.SetAttribute("code",code);
+             stu.SetAttribute("name",name);
+             stu.SetAttribute("class",group);
+             XmlDoc.DocumentElement.AppendChild(stu);
+             XmlDoc.Save(path2);
+
+      }
+
+      static XmlElement Search(String code){
+             // Tìm kim sinh viên theo mã s trong sinhvien.xml
+             XmlElement stu=null;
+             XmlDoc = OpenXml(path2);
+             XmlNodeList list = XmlDoc.GetElementsByTagName("student");
+             foreach (XmlElement e in list){
+                    if (e.GetAttribute("code") == code){
+                           stu = e;
+                           break;
+                    }
+             }
+             return stu;
+
+      } // end function insert
+
+      static void delete(string code){
+             Console.WriteLine("Xoa node co ma so "+code);
+             XmlDoc = OpenXml(path2);
+             node = Search(code);
+             if (node != null){
+                    XmlElement father = (XmlElement)node.ParentNode;
+                    father.RemoveChild(node);
+                    XmlDoc.Save(path2);
+             }
+
+      } // end function delete
+
+      static void update(string code,string newname){
+
+         Console.WriteLine("Cap nhat node có ma so "+code);
+
+         node = Search(code);
+
+         if (node != null){
+
+            node.SetAttribute("name",newname);
+
+            XmlDoc.Save(path2);
+
+            List2(path2);
+
+         }
+
+      }
+
+   }     // end class
+
+}        // end namespace
+
+Kt qu:
+
+                                                                         4
+5
+

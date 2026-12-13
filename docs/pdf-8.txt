@@ -1,0 +1,527 @@
+                              KHOA CÔNG NGH PHN MM
+
+           BÀI GING
+NGÔN NG LP TRÌNH C#
+
+                                    ThS. Ngô Lê Quân
+ Chng 9: Lp trình c s d liu vi ADO.Net
+
+NI DUNG BÀI HC
+
+  Gii thiu ADO.NET
+  c im ADO.NET
+  .NET Data Provider
+  Các bc thao tác CSDL & chng trình minh ha
+  DataSet
+
+                                                                                                          2/35
+                   Gii thiu ADO.NET
+
+ ActiveX Data Object .NET (ADO.NET)
+
+      Công ngh ca MS
+      Phát trin t nn tng ADO
+      Cung cp các lp i tng và hàm th vin phc v cho vic kt
+
+        ni và x lý d liu
+
+                  ADO.NET
+
+.NET Application
+
+                           3/35
+Gii thiu ADO.NET
+
+ Mô hình .NET Framework
+
+Microsoft .NET Framework
+
+Web Services                  User Interface
+
+              Data and XML
+
+ADO.NET                  XML  ...  ...
+
+          Base Classes
+Common Language Runtime
+
+                                              4/35
+ Chng 9: Lp trình c s d liu vi ADO.Net
+
+NI DUNG BÀI HC
+
+  Gii thiu ADO.NET
+  c im ADO.NET
+  .NET Data Provider
+  Các bc thao tác CSDL & chng trình minh ha
+  DataSet
+
+                                                                                                          5/35
+                      c im ADO.NET
+
+ ADO.NET là mt phn ca .NET Framework
+
+      Th vin lp có chc nng x lý d liu trong ngôn ng MS.NET
+
+ ADO.NET là dng "Disconnected"
+
+      Cho phép ly c mt cu trúc phc tp ca DL t CSDL, sau ó
+        ngt kt ni ri mi thc hin thao tác x lý
+
+      Trc ây ADO luôn phi duy trì kt ni trong quá trình thit k
+
+                                                                                                         6/35
+                      c im ADO.NET
+
+ ADO.NET mnh m
+
+      K tha các u im ca ADO
+      Kt hp vi ý tng thit k hoàn toàn mi
+
+ c im ni bt
+
+      Thit k hoàn toàn da vào XML
+
+            Chun giao tip d liu tt nht trên môi trng Internet hin nay
+
+      Thit k hoàn toàn hng i tng
+
+            c trng ca th vin .NET Framework
+
+                                                                                                         7/35
+                      c im ADO.NET
+
+ Môi trng "connected"
+   Mi user có mt kt ni c nh ti data source
+
+ Môi trng "disconnected"
+   Mt tp con ca d liu trung tâm c sao chép và b
+   sung c lp, sau ó s c merge li vào d liu trung
+   tâm.
+
+                                                                                                         8/35
+                      c im ADO.NET
+
+Kin trúc ca ADO.NET gm 2 phn chính
+
+ Phn kt ni: s dng khi kt ni CSDL và thao tác d liu, phi thc
+    hin kt ni khi thao tác: Connection; Command; DataReader;
+    DataAdapter
+
+ Phn ngt kt ni: là DataSet
+      DataSet không quan tâm n DB thuc kiu gì, và ly d liu t
+        DataAdapter  x lý
+      DataSet xem nh mt DB trong b nh: bng, quan h...
+      DataSet có các thành phn con nh: DataTable; DataRow;
+        DataColumn; DataRelation
+
+                                                                                                         9/35
+                      c im ADO.NET
+
+ Mô hình i tng ADO.NET
+
+                                                                                                        10/35
+                      c im ADO.NET
+
+Các lp th vin ADO.NET
+ System.Data.OleDb: Access, SQL Server, Oracle
+ System.Data.SqlClient: SQL Server
+ System.Data.OracleClient: Oracle
+ c im:
+
+      C ba th vin trên v giao tip lp trình là ging nhau
+      Dùng th vin SqlClient truy xut SQL Server nhanh hn OleDb
+      Tng t cho OracleClient
+
+                                                                                                        11/35
+ Chng 9: Lp trình c s d liu vi ADO.Net
+
+NI DUNG BÀI HC
+
+  ADO.NET
+  c im ADO.NET
+  .NET Data Provider
+  Các bc thao tác CSDL & chng trình minh ha
+  DataSet
+
+                                                                                                         12/35
+                      NET Data Provider
+
+ Là các lp truy nhp d liu ngun
+
+          - MS SQL ServerTM 2000, SQL Server 7
+          - Oracle
+          - MS Access
+
+ Thit lp kt ni gia Datasets và d liu ngun
+ Có 2 th vin ADO.NET Data Providers
+
+          - System.Data.OleDb: dùng truy nhp csdl OLE
+           - System.Data.SqlClient: truy nhp SQL Server
+
+                                                                                                        13/35
+         .NET Data Provider
+
+DataSet  .NET Data Provider
+                   XXXConnection
+                    XXXCommand     Data Source
+                   XXXDataReader      (CSDL)
+                   XXXDataAdapter
+
+1. Connection: qun lý vic óng, m DB
+2. Command: lnh truy vn, tng tác d liu khi ang lp kt ni
+3. DataReader: c d liu, ch x lý 1 dòng d liu ti mt thi im
+4. DataAdapter: cu ni gia DB và DataSet
+
+                                   14/35
+        NET Data Provider - Connection
+
+ Kt ni vào CSDL
+      Các lp ph trách kt ni
+           ODBCConnection
+           OleDBConnection
+           SqlConnection
+           OracleConnection
+      Thuc tính quan trng
+           ConnectionString: xác nh ngun d liu cn kt ni
+      Phng thc quan trng
+           Open: m kt ni
+           Close: óng kt ni
+
+                                                                                                        15/35
+        NET Data Provider - Connection
+
+ Kt ni vào CSDL
+      Ví d: kt ni vào Access
+     OleDbConnection cnn = new OleDbConnection();
+     cnn.ConnectionString = "Provider=Microsoft.Jet.OleDb.4.0;
+                                              Data Source=hocsinh.mdb";
+     cnn.Open();
+     //Các lnh cn thc hin
+     cnn.Close();
+
+                                                                                                        16/35
+NET Data Provider - DataAdapter
+
+                          Thuc tính & Phng thc
+
+· Fill(DataSet): s dng SelectCommand ly d liu t Data Source
+ vào Data Set
+· Update(DataSet): InsertCommand, UpdateCommand,
+DeleteCommand cp nht d liu trong DataSet vào DataSource
+
+          Update               Update
+
+DataBase          DataAdapter           DataSet
+
+          Fill                 Fill
+
+                                                             17/35
+                  .NET Data Provider
+
+Bài tp minh ha 1
+
+ - S dng NET Data Provider ­
+    Connection, DataAdapter 
+    truy xut d liu.
+
+ - Truy xut d liu t bng
+    DMPHONG ca c s d liu
+    QLNS.MDB
+
+ Bc 1: Thit k giao din nh
+    hình bên
+
+                                                                                                         18/35
+                  .NET Data Provider
+
+Bài tp minh ha
+
+ Bc 2: khi to lp lopdmphong
+
+    private string maphong;
+   private string tenphong;
+
+        public string Ma_Phong
+        {
+
+           get { return maphong; }
+           set { maphong = value; }
+        }
+        public string Ten_Phong
+        {
+           get { return tenphong; }
+           set { tenphong = value; }
+        }
+         public lopdmphong()
+        {
+        maphong="";
+        tenphong="";
+        }
+
+                                      19/35
+                  .NET Data Provider
+
+Bài tp minh ha
+ Bc 3: To lp DataAccess  y d liu lên Datatable
+
+ using System.Data;
+ using System.Data.OleDb;
+
+   public OleDbConnection ConnectionData()
+        {
+
+    string cnStr = "Provider = Microsoft.Jet.OLEDB.4.0; Data Source =
+      QLNS.mdb";
+
+    OleDbConnection cn = new OleDbConnection(cnStr);
+    cn.Open();
+    return cn;
+
+         }
+
+                                                                                                         20/35
+ Lp trình c s d liu vi ADO.Net
+
+Bc 3: To lp DataAccess  y d liu lên Datatable
+
+   public DataTable Laybang()
+        {
+           DataTable dt = new DataTable();
+           OleDbConnection cn;
+           cn = ConnectionData();
+           string strSQL;
+           strSQL = "Select * from DMPHONG";
+           OleDbDataAdapter da;
+           da = new OleDbDataAdapter(strSQL, cn);
+           da.Fill(dt);
+           cn.Close();
+           return dt;
+        }
+
+                                                                                                         21/35
+ Lp trình c s d liu vi ADO.Net
+
+Bài tp minh ha
+
+     Bc 4: Trong s kin Formload ta y d liu lên Datagridview nh
+        sau:
+
+ private void Form1_Load(object sender, EventArgs e)
+        {
+
+   DataAccess dataacc = new DataAccess();
+   DataTable dt = new DataTable();
+   dt = dataacc.Laybang();
+   dataGridView1.DataSource = dt;
+
+   textBox1.Text = (string)dataGridView1.Rows[0].Cells[0].Value;
+   textBox2.Text = (string)dataGridView1.Rows[0].Cells[1].Value;
+
+        }
+
+                                                                                                         22/35
+         NET Data Provider - Command
+
+ Thc hin lnh
+
+       Các lp ph trách
+
+              ODBCCommand
+              OleDBCommand
+              SqlCommand
+              OracleCommand
+
+       Thuc tính quan trng
+
+              Connection: xác nh CSDL s thc hin thao tác
+              CommandText: xác nh thao tác cn thc hin
+              Parameters: xác nh các tham s lnh
+
+       Phng thc quan trng
+             ExecuteReader(): thc hin lnh Select và tr ra 1 bng d liu
+             ExecuteScalar(): thc hin câu lnh và tr v giá tr n
+               ExecuteNonQuery(): gi các lnh SQL, StoredProc, tr v s row b
+               tác ng (Insert, Update, Delete...)
+
+                                                                                                        23/35
+         NET Data Provider - Command
+
+ Thc hin lnh
+
+      Thêm/Xóa/Sa d liu
+
+Ví d:
+
+ OleDbCommand cmd = new OleDbCommand();
+ cmd.Connection = cnn;
+ cmd.CommandText = "insert into Hocsinh values(5,'Lê Vn A','227
+
+                                        Nguyn Vn C','11/12/2006',5,7)";
+ cmd.ExecuteNonQuery();
+
+                                                                                                        24/35
+          NET Data Provider - Command
+
+ Bài tp minh ha 2
+
+      T bài tp minh ha 1. Hãy thêm các nút lnh :
+      Thêm, Xóa, Sa, Tìm kim, làm li.
+
+                                                                                                          25/35
+NET Data Provider - Command
+
+Vit th tc thêm bn ghi
+
+public void Them(lopdmphong thucthephong)
+
+{ OleDbConnection cn;
+
+cn = ConnectionData();
+
+string strSQL;
+
+strSQL = "Insert into DMPHONG(maphong,tenphong) values (?, ?)" + "";
+
+OleDbCommand cmd = new OleDbCommand(strSQL, cn);
+
+cmd.Parameters.Add("@maphong", OleDbType.WChar);           Khai báo
+cmd.Parameters.Add("@tenphong", OleDbType.WChar);          tham s
+
+cmd.Parameters["@maphong"].Value = thucthephong.Ma_Phong;
+
+cmd.Parameters["@tenphong"].Value = thucthephong.Ten_Phong;
+
+cmd.ExecuteNonQuery();                             Truyn các
+cn.Close();                                        giá tr ca
+                                                     tham s
+     }
+
+                                                   tng ng
+
+                                                             26/35
+          NET Data Provider - Command
+
+ Bài tp minh ha 2
+Vit mã lnh cho nút lnh Thêm
+
+ lopdmphong thucthephong = new lopdmphong();
+ thucthephong.Ma_Phong = textBox1.Text;
+ thucthephong.Ten_Phong = textBox2.Text;
+ DataAccess lopdata = new DataAccess();
+  lopdata.Them(thucthephong);
+  DataTable dt = new DataTable();
+  dt = lopdata.Laybang();
+  dataGridView1.DataSource = dt;
+
+                                                                                                          27/35
+ Chng 9: Lp trình c s d liu vi ADO.Net
+
+NI DUNG BÀI HC
+
+  ADO.NET
+  c im ADO.NET
+  .NET Data Provider
+  Các bc thao tác CSDL & chng trình minh ha
+  DataSet
+
+                                                                                                         28/35
+                  Các bc thao tác CSDL
+
+ Bc 1: To chui kt ni cnStr
+ Bc 2: Kt ni CSDL vi i tng XXXConnection
+ Bc 3: To chui strSQL thao tác CSDL
+ Bc 4: Thc thi chui strSQL vi i tng XXXCommand hoc
+
+    XXXDataAdapter
+ Bc 5: óng kt ni
+
+                                                                                                        29/35
+              Các phng thc thông dng
+
+1. LayDanhSach (kt qu tr v là mt ArrayList)
+2. LayBang (kt qu tr v là DataTable)
+3. CapNhatBang
+4. TimKiem (i tng theo mã)
+5. Them (1 i tng)
+6. Xoa (i tng theo mã)
+7. Sua (1 i tng)
+
+                                                                                                        30/35
+                Các bc thao tác CSDL
+
+ Bc 1: To chui kt ni
+
+ Kt ni vi CSDL Access:
+ String cnStr = " Provider = Microsoft.Jet.OLEDB.4.0; Data Source
+ = DeAnCongTy.mdb";
+ Kt ni vi CSDL SQL Server:
+ String cnStr =
+ "Provider=SQLNCLI;Server=BTLOC\SQLEXPRESS;Database=De
+ AnCongTy;Trusted_Connection=yes;";
+
+Lu ý: khi kt ni vi CSDL Access, nu không ch ra ng dn tuyt
+i n tp tin CSDL thì tp tin CSDL phi nm cùng vi th mc cha
+tp tin thc thi (.exe)
+
+                                                                                                     31/35
+                  Các bc thao tác CSDL
+
+Bc 2: M kt ni vi XXXConnection
+
+OleDbConnection cn = new OleDbConnection(cnStr);
+cn.Open();
+
+Bc 3: To chui strSQL thao tác CSDL
+
+String strSQL = "Select * From NhanVien";
+
+Bc 4: Thc thi chui strSQL vi XXXDataAdapter
+
+DataTable dt = new DataTable();
+ OleDbDataAdapter da = new OleDbDataAdapter(strSQL, cn);
+ da.Fill(dt);
+
+                                                                                                        32/35
+                  Các bc thao tác CSDL
+
+Bc 4(tt): Thc thi chui strSQL vi XXXCommand
+
+OleDbCommand cmd = new OleDbCommand(strSQL, cn);
+OleDbDataReader dr = cmd.ExecuteReader()
+
+Bc 5: óng kt ni
+
+cn.Close();
+
+Ghi chú:
+
+ Vi nhng câu SQL phc tp có th phi khi to các giá tr ca các
+ parameter trc khi thc thi chui strSQL
+ Trong nhng câu SQL phc tp có th s phi cng thêm chui hoc
+ thêm parameter
+
+Tho lun:
+
+ Có cn thit phi m/óng kt ni vi mi ln thao tác vi CSDL? Ch
+ m/óng 1 ln vào u/cui chng trình?
+
+                                                                                                        33/35
+         CHNG TRÌNH TH NGHIM
+
+- Chy th nghim chng trình minh ha vi CSDL Access
+- Chy th nghim chng trình minh ha vi CSDL SQL Server
+
+                                                                                                       34/35
+ Chng 9: Lp trình c s d liu vi ADO.Net
+
+NI DUNG BÀI HC
+
+  ADO.NET
+  c im ADO.NET
+  .NET Data Provider
+  Các bc thao tác CSDL & chng trình minh ha
+  DataSet
+
+                                                                                                         35/35
+

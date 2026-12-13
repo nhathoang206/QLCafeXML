@@ -1,0 +1,585 @@
+I HC À NNG                         CNG HÒA XÃ HI CH NGHA VIT NAM
+
+TRNG I HC S PHM K THUT             c lp - T do - Hnh phúc
+
+KHOA CÔNG NGH S
+
+               CHNG TRÌNH GIÁO DC I HC
+
+Trình  ào to: i hc  Ngành: Công Ngh Thông Tin   Mã ngành: ............
+
+                CNG CHI TIT HC PHN
+
+1. Mã hc phn:                      Tên hc phn: Công ngh XML
+                                   Tên ting Anh: XML TECHNOLOGY
+
+2. S tín ch:                       02
+3. Phân b thi gian:
+                                   30 tit
+     Lý thuyt (LT):                10 tit
+     Bài tp (BT):                  60 tit
+     T hc (TH):
+4. Các ging viên ph trách hc phn:  Ngô Lê Quân
+    Ging viên 1
+    Ging viên 2                    Không có
+5. iu kin tham gia hc phn:         C s d liu 1
+     Hc phn tiên quyt:             Không có
+     Hc phn hc trc:
+     Hc phn song hành:
+6. V trí hc phn trong chng trình:
+
+7. Mô t tóm tt hc phn:
+Hc phn này cung cp cho sinh viên các kin thc c bn v vn bn XML, DTD, XML
+Parser và các công ngh có liên quan. K nng s dng trình son tho XML, tích hp CSS
+vi XML trong XSLT, rút trích d liu trong file XML dùng XPath. Các ch  nâng cao
+vi XML: DOM & XML, tích hp XML vi CSDL nhm cung cp các kin thc  phc
+v cho sinh viên hc tt các môn hc chuyên ngành.
+8. Mc tiêu hc phn:
+
+   Mc tiêu                                         Mô t
+Kin thc
+            - Sinh viên hiu c các ni dung c bn v ngôn ng XML, bao gm
+            cú pháp XML, các DTD, các lc (schema) và vn dng chúng 
+            hp l tài liu XML.
+            - Sinh viên hiu và vn dng các kin thc c bn v XML  truy vn
+            d liu XML.
+
+                                                                 1
+K nng        - Sinh viên hiu và vn dng các kin thc c bn v XML và XSL, XSLT
+              chuyn i tài liu XML sang các dng khác nh text, html
+Mc t ch và
+trách nhim   - Sinh viên bit nh dng tài liu XML vi CSS và thao tác tài liu XML
+             bng ngôn ng lp trình Java
+
+             Sinh viên có kh nng làm vic c lp và vn dng các kin thc ã hc
+             thit k và lp trình mt ng dng s dng công ngh XML
+
+             Có tinh thn sn sàng tham gia, chia s, chun b các vn  hc tp; có
+             nim tin vào khoa hc c bn, vào các kin thc và k nng ã t c
+             s là nn tng  hc tp các hc phn chuyên ngành, hc lên các bc hc
+             cao hn và hc tp sut i.
+
+9. Chun u ra hc phn (CLO): Sau khi kt thúc hc phn, sinh viên có kh nng
+
+      CLO                       Mô t                                Thang o
+                                                                      Bloom
+
+            Kin thc v lch s ra i, ý ngha, công dng và các lnh
+
+            vc ng dng ca ngôn ng án du m rng XML;
+
+      CLO1 DTD(Document Type Definition) và XML Schema, CSS            Hiu
+
+            và XML Transformation, và LINQ to XML, và thao tác tài
+
+            liu XML bng ngôn ng lp trình Java
+
+      CLO2  K nng s dng công c son tho XML  thao tác trên           Vn dng
+            các tài liu XML                                         Vn dng
+                                                                    Phân tích
+            K nng s dng XML  t chc, lu tr d liu di dng
+
+      CLO3 tài liu XML; lp trình vi d liu c t chc di dng
+
+            tài liu XML
+
+            Hoàn thin mt s nng lc và phm cht quan trng
+
+      CLO4  nh chun b và trình bày mt báo cáo khoa hc, nng
+            lc gii quyt vn  và sáng to, nng lc t hc, làm
+
+            vic theo nhóm
+
+10. Mi liên h gia Chun u ra hc phn (CLO) vi Chun u ra chng trình
+
+ào to (PLO)
+
+PLO   PLO   PLO  PLO       PLO  PLO   PLO      PLO  PLO             PLO  LOP PLO
+        1     2    3         4    5     6        7    8               9   10 11
+
+CLO1 I
+
+CLO2         I
+
+CLO3             M,A
+
+CLO4                            I                                   I
+
+CLO5
+
+Tng   I      I M,A              I                                   I
+hp
+
+Ghi chú: ánh giá mc  óng góp, h tr ca các hc phn vào vic t c các PLO/PI
+theo mt trong ba mc: I (Introduced), R (Reinforced), M (Mastery).
+
+         - I (Introduced): Hc phn có h tr t c PLO/PI và  mc gii thiu/bt u;
+
+                                                                                                          2
+         - R (Reinforced): Hc phn có h tr t c PLO/PI và  mc nâng cao hn mc bt
+u.  các hc phn này, ngi hc có nhiu c hi c thc hành, thí nghim, thc t,...;
+
+         - M (Mastery): Hc phn h tr mnh m ngi hc trong vic thun thc/thành tho hay
+t c PLO/PI. Nu ngi hc hoàn thành tt hc phn này thì xem nh ngi hc ã  mc
+thun thc/thành tho mt ni hàm quan trng (còn gi là PI) ca PLO hoc thm chí thun
+thc/thành tho c PLO ó.
+
+         - A (Assessed): Hc phn quan trng (h tr ti a vic t c các PLO/PI) cn c
+thu thp d liu  o lng ánh giá mc  ngi hc t c PLO/PI.
+
+11. Cu trúc hc phn:
+      Hc phn c t chc ging dy trong 15 tun: 01 bui/tun, 02 tit /bui.
+
+12. Lch trình, ni dung và phng pháp ging dy hc phn:
+
+Tun                Ni dung               S tit     Phng      Hot ng       CLO
+1, 2, 3                                 (LT/BT)  pháp ging     hc tp
+             Chng 1: TNG                                      ca sinh       1
+             QUAN V XML                    6-6       dy          viên       2
+                                                                            3
+         1.1 Ma trn.                             + Thuyt     Trên lp:
+         1.1. Tìm hiu v ngôn                     ging        + Nghe
+         ng ánh du                               + Trình     ging
+         1.2. S ra i XML                         chiu        + Ghi chép
+         1.3. c trng & u im                      + t vn ,    + Tham gia
+         XML                                     tho lun     tho lun
+         1.4. Gii thiu cu trúc                   nhóm        nhóm
+         tài liu XML                             + Gii quyt  + Làm bài
+         1.5. Gii thiu mt s                      bài tp      tp
+         trình son tho và trình                              V nhà:
+         duyt                                                + Ôn bài và
+         1.6. Tìm hiu các thành                              làm bài tp
+         phn trong tài liu XML                               v nhà
+                                                             + Nghiên
+             1.6.1 Ch th x lý & chú                          cu tài liu.
+         thích
+
+             1.6.2 Phn t - Element
+             1.6.3 Thuc tính
+             1.6.4 XML hp khuôn
+         dng
+             1.6.5 Thc th
+             1.6.6 Không gian tên -
+         Namespace
+
+         1.7. Tìm hiu v DTDs
+
+             1.7.1 DTDs là gì?
+             1.7.2 Tai sao li s dng
+         DTDs? 
+             1.7.3 Phân loi DTDs
+             1.7.4 Các dang khai b  áo
+         trong DTD
+
+                                                                          3
+       1.8. Tìm hiu gin 
+       XML
+
+           1.8.1 Gii thiu chung
+           1.8.2 u im ca lc
+        XML
+           1.8.3 Tham chiu lc
+        XML
+           1.8.4 Cách khai báo các
+       phn t, thuc tính cho lc
+        XML
+           1.8.5 Ch nh hng -
+       XSD Indicators
+           1.8.6 Ví d lc 
+       XML
+           1.8.7 nh ngha kiu d
+       liu ngi dùng
+
+       Chng 2. TÌM HIU              6-6 + Thuyt Trên lp:  1
+                  LP
+                                    ging    + Nghe 2
+
+         XML DOCUMENT               + Trình ging          3
+
+       2.1. XPATH                   chiu    + Ghi chép
+
+           2.1.1 u im ca            + t vn , + Tham gia
+       XPATH
+                                    tho lun tho lun
+           2.1.2 Các dang n  út
+       trong XPATH                  nhóm    nhóm
+
+           2.1.3 Mi quan hê gia     + Gii quyt + Làm bài
+       các nút
+                                    bài tp  tp
+           2.1.4 Cú pháp XPATH
+                                            V nhà:
+       2.2. Các dng mô hình
+       phân tích d liu                      + Ôn bài và
+       2.3. B phân tích -
+       Parsers                              làm bài tp
+
+                                            v nhà
+
+                                            + Nghiên
+
+                                            cu tài liu.
+
+4,5,6  2.3.1 Khái niêm
+       2.3.2 Các k thuât phân
+
+       tích
+
+       2.4. Gi i thiêu v DOM
+
+       2.4.1 Khái niêm
+
+       2.4.2 Các i tng
+
+       trong DOM 
+
+       2.4.3 Tìm hiu các
+
+       phng thc, thuc tính ca
+
+       DOM trong .NET
+
+       2.5. Cài t x lý trong
+
+       DOM
+
+       2.5.1 Lp XmlNode
+
+       2.5.2 Lp XmlDocument
+
+       2.5.3 c d liu t file
+
+       XML
+
+       2.5.4 Lu file
+
+       2.5.5 Lp XmlElement
+
+                                                             4
+            2.5.6 Tìm kim các phn
+        t
+
+            2.5.7 Ly giá tr ca nút
+        gc
+
+            2.5.8 Ly giá tr ca nút
+        cha
+
+            2.5.9 Duyt qua các phn
+        t
+
+            2.5.10 Cp nht giá tr
+        ca nút
+
+            2.5.11 Xóa nút
+            2.5.12 Thêm mt nút
+            2.5.13 Xóa mt thuc
+        tính
+            2.5.14 Thêm các thuc
+        tính vào mt nút
+            2.5.15 Chèn thêm d liu
+        vào nút text
+            2.5.16 Sao chép phn t
+        trong DOM
+
+        2.6. Gii thiu v SAX
+
+            2.6.1 SAX là gì
+            2.6.2 Thao tác vi SAX
+            2.6.3 Ví d v x lý file
+        XML vi SAX
+
+        Chng 3: CHUYN               2-2 + Thuyt Trên lp:  1
+        I D LIU QUAN
+                                    ging    + Nghe 2
+
+        H SANG D LIU                + Trình ging          3
+
+        XML                         chiu    + Ghi chép
+
+        3.1. Tng quan v             + t vn , + Tham gia
+
+        ADO.NET                     tho lun tho lun
+
+        3.2. Mô hình i tng          nhóm    nhóm
+
+        ADO.NET                     + Gii quyt + Làm bài
+
+            3.2.1 Tìm hiu v         bài tp  tp
+        DataSet
+7                                           V nhà:
+                                            + Ôn bài và
+        3.2.2 Tìm hiu v                     làm bài tp
+                                            v nhà
+        DataAdapter
+
+        3.3. DataSet & XML                  + Nghiên
+
+        3.3.1 Lu d liu trong                cu tài liu.
+
+        DataSet  dng XML
+
+        3.3.2 c d liu t file
+
+        XML  vào DataSet
+
+        Chng 4. TÌM HIU 6-6 + Thuyt Trên lp:              1
+
+        NGÔN NG LINQ                ging    + Nghe 2
+
+8,9,10  4.1. Gii thiu tng quan      + Trình ging          3
+
+            4.1.1 Tìm hiu v LinQ    chiu    + Ghi chép
+
+        4.1.2 Các ngun d liu.
+
+                                                             5
+           4.1.3 LINQ To XML       + t vn ,    + Tham gia
+                                   tho lun     tho lun
+       4.2. Thao tác d liu         nhóm        nhóm
+       XML                         + Gii quyt  + Làm bài
+                                   bài tp      tp
+           4.2.1 To mt phn t                   V nhà:
+           4.2.2 To mt thuc tính               + Ôn bài và
+       ca phn t                                làm bài tp
+           4.2.3 To ghi chú trong              v nhà
+       cây XML
+           4.2.4 Xây dng mt cây                + Nghiên
+       XML                                     cu tài liu.
+           4.2.5 i tng
+       XDeclaraction
+           4.2.6 Phng thc
+       XElement.Save
+           4.2.7 Phng thc
+       XDocument.Save
+           4.2.8 Phng thc
+       XElement.Load
+           4.2.9 Phng thc
+       XDocument.Load
+
+       4.3. XML namespace
+
+           4.3.1 To mt namespace
+           4.3.2 iu khin tin t
+       namespace
+           4.3.3 Vit truy vn LINQ
+       trong namespace
+
+       4.4. Các thao tác bin i
+       trên cây XML
+
+           4.4.1 Thêm phn t,
+       thuc tính
+
+           4.4.2 Thay i phn t,
+       thuc tính
+
+           4.4.3 Xóa phn t, thuc
+       tính
+
+       4.5. Các thao tác truy vn
+       c bn trên cây XML
+
+           4.5.1 Tìm mt phn t
+           4.5.2 Lc phn t
+           4.5.3 Sp xp các phn
+       t
+
+       Chng 5: NH DNG 4-4 + Thuyt Trên lp:                  1
+
+       TÀI LIU XML DÙNG            ging        + Nghe 2
+       BNG NH KIU (CSS)
+       5.1. C bn v CSS             + Trình ging             3
+       5.2. Kt hp CSS vi tài
+       liu XML                     chiu        + Ghi chép
+
+11,12                              + t vn , + Tham gia
+
+                                   tho lun tho lun
+
+       5.3. To b chn cho bng       nhóm        nhóm
+
+       nh kiu                      + Gii quyt + Làm bài
+
+                                   bài tp      tp
+
+                                               V nhà:
+
+                                                               6
+                                          + Ôn bài và
+
+                                          làm bài tp
+
+                                          v nhà
+
+                                          + Nghiên
+
+                                          cu tài liu.
+
+    Chng 6. DOM VÀ X 4-4 + Thuyt Trên lp:               1
+
+    LÝ XML VI                     ging    + Nghe 2
+
+    JAVASCRIPT                    + Trình ging          3
+    6.1. Gii thiu v XML
+    DOM                           chiu    + Ghi chép
+
+        6.1.1. DOM là gì?         + t vn , + Tham gia
+        6.1.2. HTML DOM
+        6.1.3. Ly giá tr ca       tho lun tho lun
+    phn t XML
+        6.1.3. Thay i giá tr      nhóm    nhóm
+    ca phn t HTML
+        6.1.4. Ti mt tpXML        + Gii quyt + Làm bài
+        6.1.5. Ti mt chui
+    XML                           bài tp  tp
+        6.1.6. Giao din lp trình
+                                          V nhà:
+
+                                          + Ôn bài và
+
+                                          làm bài tp
+
+                                          v nhà
+
+                                          + Nghiên
+
+                                          cu tài liu.
+
+    6.1.7. Các thuc tính
+
+13,14 XML DOM
+
+    6.2. XML DOM Nodes -
+
+    Nút trong XML DOM
+
+    6.2.1. Nút DOM
+
+    6.2.2. XML DOM Node
+
+    Tree - S  cây ca node
+
+    XML DOM
+
+    6.2.3. Node Parents,
+
+    Children, and Siblings - Nút
+
+    cha, con và anh ch em
+
+    6.2.4. Truy xut DOM
+
+    6.2.5. To thêm hoc di
+
+    chuyn DOM vi
+
+    appendChild
+
+    6.2.6. Loi b DOM vi
+
+    removeChild
+
+    Chng 7: MT S 2-2 + Thuyt Trên lp:                   1
+
+    NG DNG                        ging    + Nghe 2
+
+    7.1. ng dng RSS               + Trình ging          3
+
+    7.2. ng dng Web               chiu    + Ghi chép    4
+
+    Service                       + t vn , + Tham gia
+
+    7.2.1 Khái nim                tho lun tho lun
+    7.2.2 c im:
+15                                nhóm    nhóm
+
+    7.2.3 Cách thc hot            + Gii quyt + Làm bài
+
+    ng                            bài tp  tp
+
+    7.2.4 Nn tng WS                       V nhà:
+
+    7.2.5 An toàn cho dch                 + Ôn bài và
+
+    v web                                 làm bài tp
+
+                                          v nhà
+
+                                                           7
+                                                         + Nghiên
+                                                         cu tài liu.
+
+13. Các hot ng theo nhóm:  Ni dung hot ng
+    Tun
+
+14. K hoch ánh giá:
+
+ Thành   Bài ánh giá       CLO Thi im         Phng       Tiêu chí     Trng
+  phn                                          pháp      ánh giá        s
+ánh giá                            ánh giá ánh giá
+                                                                       20%
+Kim tra  Chuyên cn và       1,2     Thng      im danh    Chuyên
+ thng    bài tp ngn ti               xuyên    và bài tp  cn 50%,       30%
+ xuyên   lp                1,2,3              ngn ti     Bài tp        50%
+                           1,2,3,  Tun kim    lp         ngn ti
+ánh giá  Bài kim tra               tra gia k             lp 50%.
+gia k    gia k               4                Làm bài    30-40
+                                    Tun thi   trc        câu/10
+ánh giá  Thi Kt thúc                 cui k    nghim      im
+cui k    hc phn                                          3-4 câu/10
+                                              Làm bài t  im úng
+                                              lun        theo áp
+                                                         án
+
+15. Tài liu hc tp
+    - Sách, giáo trình chính:
+        + Nguyn Phng Lan, XML nn tng và ng dng, Nxb Lao ng - Xã hi, 2006
+        + Hoàng c Hi, Phng Lan, Giáo trình Nhp môn XML, Nxb Lao ng - Xã
+        hi, 2005
+    - (Ting Anh)Sách (TLTK) tham kho:
+
+         + Elliotte Rusty Harold, XML Bible, IDG Books Worldwide, Inc., 2009, 750.
+         + Aaron Skonnad, Martin Gudgin, Essential XML Quick Reference, Addison ­
+         Wesley, 2003, 430.
+         + Dino Esposito, Applied XML Programming for Microsoft .NET, Microsoft Press, 2008,
+         537.
+
+    - a ch Web cn tham kho:
+        + www.w3schools.com và msdn.microsoft.com
+
+16. Quy nh hc phn
+16.1. Quy nh chung
+
+                                                                                                          8
+- Sinh viên tuân theo quy ch ào to hin hành.
+
+16.2. Quy nh hc phn
+
+- Sinh viên có trách nhim tham d y  các bui hc. Trong trng hp
+
+ngh hc do lý do bt kh kháng thì phi có giy t chng minh y  và
+
+hp lý.
+
+- Sinh viên phi làm và np bài tp các nhân, bài tp nhóm và thc hin báo
+ cáo nhóm.
+
+- Sinh viên phi tuân th ni quy lp hc, không s dng máy tính, in thoi,
+
+nói chuyn riêng. Phi tích cc tho lun, phát biu các ni dung liên quan
+
+n ch  môn hc khi giáo viên yêu cu.
+
+- Sinh viên phi tôn trng ging viên và các sinh viên khác.
+
+- Sinh viên phi thc hin quy nh liêm chính hc thut ca Nhà trng.
+
+17. Phê duyt:
+
+P. Trng Khoa         Trng B môn               Ngi biên son
+
+TS. HOÀNG TH M L                              Ths. NGÔ LÊ QUÂN
+
+                                                                9
+

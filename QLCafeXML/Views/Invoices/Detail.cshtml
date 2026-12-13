@@ -1,0 +1,38 @@
+@model InvoiceDetail
+@{var hd=Model.Header;var id=hd["MaHD"].ToString();var open=hd["TrangThai"].ToString()=="Chưa thanh toán";ViewData["Title"]="Hóa đơn "+id;}
+<div class="page-heading"><div><span class="eyebrow">CHI TIẾT HÓA ĐƠN</span><h1>@id <span class="badge-status" data-status="@hd["TrangThai"]">@hd["TrangThai"]</span></h1><p>Lập lúc @CafeSchema.Display(hd["NgayLap"]) · @(Model.Tables.AsEnumerable().First(b=>b["MaBan"].Equals(hd["MaBan"]))["TenBan"])</p></div><a class="btn btn-outline-secondary" asp-action="Index">← Danh sách hóa đơn</a></div>
+@if(open){<section class="panel mb-4"><h2 class="h5 mb-3">Thông tin phục vụ</h2><form asp-action="Header" method="post" class="filter-bar"><input type="hidden" name="id" value="@id"/><select class="form-select" name="maBan" aria-label="Bàn">@foreach(DataRow b in Model.Tables.Rows){<option value="@b["MaBan"]" selected="@(b["MaBan"].Equals(hd["MaBan"]))">@b["TenBan"] · @b["TrangThai"]</option>}</select><select class="form-select" name="maNV" aria-label="Nhân viên">@foreach(DataRow nv in Model.Employees.Rows){<option value="@nv["MaNV"]" selected="@(nv["MaNV"].Equals(hd["MaNV"]))">@nv["HoTen"]</option>}</select><button class="btn btn-outline-primary">Cập nhật phục vụ</button></form></section>}
+<div class="invoice-grid"><section class="panel"><div class="panel-heading"><h2>Các món đã gọi</h2><span class="text-muted">@Model.Lines.Rows.Count món</span></div><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Món</th><th>Đơn giá</th><th>Số lượng</th><th>Thành tiền</th>@if(open){<th></th>}</tr></thead><tbody>@foreach(DataRow line in Model.Lines.Rows){<tr><td>@{var item=Model.Menu.AsEnumerable().First(m=>m["MaMon"].Equals(line["MaMon"]));}<div class="invoice-item"><img src="@CafeImages.Menu(item["HinhAnh"])" alt="@item["TenMon"]" loading="lazy" data-menu-image/><div><strong>@item["TenMon"]</strong><small>@item["MaMon"]</small></div></div></td><td>@CafeSchema.Display(line["DonGia"])</td><td>@if(open){<form asp-action="Line" method="post" class="quantity-form"><input type="hidden" name="id" value="@id"/><input type="hidden" name="maMon" value="@line["MaMon"]"/><input class="form-control form-control-sm" type="number" name="soLuong" value="@line["SoLuong"]" min="1" max="10000" aria-label="Số lượng món"/><button class="btn btn-sm btn-outline-primary">Lưu</button></form>}else{@line["SoLuong"]}</td><td class="fw-semibold">@CafeSchema.Display(line["ThanhTien"])</td>@if(open){<td><form asp-action="RemoveLine" method="post" data-confirm="Bỏ món này khỏi hóa đơn?"><input type="hidden" name="id" value="@id"/><input type="hidden" name="maMon" value="@line["MaMon"]"/><button class="btn btn-sm btn-outline-danger">Bỏ món</button></form></td>}</tr>}@if(Model.Lines.Rows.Count==0){<tr><td colspan="5" class="empty-state">Chưa có món. Chọn món bên cạnh để bắt đầu.</td></tr>}</tbody></table></div></section>
+<aside class="invoice-side">@if(open){<section class="panel"><h2 class="h5 mb-3">Thêm món</h2><div class="order-preview"><img id="order-image-preview" src="/images/menu/placeholder.svg" alt="Ảnh món được chọn" data-menu-image/></div><form asp-action="Line" method="post"><input type="hidden" name="id" value="@id"/><input type="hidden" name="add" value="true"/><label class="form-label" for="maMon">Chọn món</label><select class="form-select mb-3" name="maMon" id="maMon" required>@foreach(DataRow m in Model.Menu.Rows){if(m["TrangThai"].ToString()=="Đang bán"){<option value="@m["MaMon"]" data-image="@CafeImages.Menu(m["HinhAnh"])">@m["TenMon"] · @CafeSchema.Display(m["DonGia"])</option>}}</select><label class="form-label" for="qty">Số lượng</label><input id="qty" class="form-control mb-3" type="number" name="soLuong" min="1" max="10000" value="1" required/><button class="btn btn-primary w-100">+ Thêm vào hóa đơn</button></form></section>}
+<section class="panel mt-3"><span class="eyebrow">TỔNG THANH TOÁN</span><div class="invoice-total">@CafeSchema.Display(hd["TongTien"])</div><small class="text-muted">Tính từ số lượng × đơn giá tại thời điểm gọi món.</small>@if(open){<form asp-action="Finish" method="post" class="mt-4" data-confirm="Xác nhận thanh toán hóa đơn @id? Sau khi thanh toán không thể sửa."><input type="hidden" name="id" value="@id"/><label class="form-label" for="payment-method">Phương thức thanh toán</label><select class="form-select mb-3" id="payment-method" name="method"><option>Tiền mặt</option><option>Chuyển khoản</option></select><label class="form-label" for="cash-received">Tiền khách đưa</label><input class="form-control mb-2" type="number" id="cash-received" name="cash" min="0" step="1" value="@hd["TongTien"]" data-total="@hd["TongTien"]"/><p id="cash-change" class="text-muted" aria-live="polite"></p><button class="btn btn-primary w-100 py-3">Thanh toán hóa đơn</button></form><form asp-action="Finish" method="post" class="mt-2" data-confirm="Hủy hóa đơn @id và giải phóng bàn?"><input type="hidden" name="id" value="@id"/><input type="hidden" name="cancel" value="true"/><button class="btn btn-outline-danger w-100">Hủy hóa đơn</button></form>}
+@if(!open && hd["TrangThai"].ToString()=="Đã thanh toán")
+{
+    <dl class="payment-facts">
+        <dt>Ngày thu tiền</dt><dd>@(hd.IsNull("NgayThanhToan") ? "Chưa ghi nhận" : CafeSchema.Display(hd["NgayThanhToan"]))</dd>
+        <dt>Phương thức</dt><dd>@(hd.IsNull("PhuongThucThanhToan") ? "Chưa ghi nhận" : hd["PhuongThucThanhToan"])</dd>
+        @if(!hd.IsNull("TienKhachDua"))
+        {
+            <dt>Khách đưa</dt><dd>@CafeSchema.Display(hd["TienKhachDua"])</dd>
+            <dt>Tiền thừa</dt><dd>@CafeSchema.Display(Math.Max(0m, hd.Field<decimal>("TienKhachDua") - hd.Field<decimal>("TongTien")))</dd>
+        }
+    </dl>
+}
+@if(hd["TrangThai"].ToString()=="Đã hủy"&&User.IsInRole("Admin")){<form asp-action="Delete" method="post" class="mt-3" data-confirm="Xóa vĩnh viễn hóa đơn đã hủy @id?"><input type="hidden" name="id" value="@id"/><button class="btn btn-outline-danger w-100">Xóa hóa đơn đã hủy</button></form>}
+<a class="btn btn-outline-secondary w-100 mt-3" asp-action="Receipt" asp-route-id="@id" target="_blank" rel="noopener">In hóa đơn 80 mm</a><small class="text-muted d-block mt-2">Bản in 80 mm mở ở tab mới. Dùng Ctrl + P để in.</small></section></aside></div>
+
+@if(open){
+<section class="panel mt-4">
+    <div class="panel-heading"><div><h2>Chọn món nhanh</h2><small class="text-muted" id="quick-order-count" aria-live="polite">Tìm nhanh món uống, thêm ngay vào hóa đơn.</small></div><a asp-controller="Catalog" asp-action="Index">Xem thực đơn →</a></div>
+    <label class="form-label" for="quick-drink-search">Tìm món</label><input id="quick-drink-search" class="form-control mb-3" placeholder="Nhập tên đồ uống..."/>
+    <div class="quick-order-grid">
+    @foreach(DataRow drink in Model.Menu.Rows){if(drink["TrangThai"].ToString()!="Đang bán")continue;
+        <form asp-action="Line" method="post" class="quick-order-card" data-drink-name="@drink["TenMon"]">
+            <input type="hidden" name="id" value="@id"/><input type="hidden" name="maMon" value="@drink["MaMon"]"/><input type="hidden" name="soLuong" value="1"/><input type="hidden" name="add" value="true"/>
+            <img src="@CafeImages.Menu(drink["HinhAnh"])" alt="@drink["TenMon"]" loading="lazy" data-menu-image/>
+            <strong>@drink["TenMon"]</strong><span>@CafeSchema.Display(drink["DonGia"])</span><button class="btn btn-outline-primary">+ Thêm 1</button>
+        </form>
+    }
+    </div>
+    <p id="quick-order-empty" class="empty-state" hidden>Chưa tìm thấy món phù hợp. Hãy thử từ khóa khác.</p>
+</section>
+}

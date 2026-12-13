@@ -1,0 +1,572 @@
+bài tp v c t cu trúc vi DTD và XMLSchema
+
+ bài: Cho phiu im ca 1 sinh viên gm: H và tên, lp, a ch, gii tính, ngày sinh
+và mt bng im, mi bn ghi ca bng gm: STT, Tên môn, im hc k 1, im hc
+k 2, im TB c nm. Hãy c c ni dung và cu trúc (theo DTD hoc XMLSchema)
+ca tài liu XML tng ng vi phiu im này.
+
+Gii:
+* c t ni dung: Chính là vit tài liu XML cha ni dung ca phiu im trên. Trong
+ó có th s dng tham chiu c t cu trúc theo DTD hoc XMLSchema.
+Vi các thông tin trên phiu im chúng ta có th chia ra làm 2 phn chính trong phiu
+im là thông tin sinh viên (cha tên, lp,...) và bng im (cha im các môn hc).
+
+Lu ý: Do  bài ghi "theo DTD hoc XMLSchema" nên chn 1 trong 2 cái là DTD
+hoc XMLSchema
+
+                              - fileName: phieudiemhocsinh.xml
+
+01 <?xml version = "1.0" ?>
+
+02
+
+03 <!-- if you use dtd-->
+
+04 <!DOCTYPE PhieuDiem SYSTEM "phieudiemhocsinh.dtd">
+
+05 <!-- end use dtd-->
+
+06
+
+07 <!-- if you use schema-->
+
+08 <PhieuDiem xmlns = "http://www.w3school.com"
+
+09 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+
+10 xsi:schemaLocation = "phieudiemhocsinh.xsd">
+
+11 <!-- end use chema-->
+
+12
+
+13 <PhieuDiem>
+
+14  <SinhVien>
+
+15  <HoTen>Nguyen Van Quan</HoTen>
+
+16  <Lop>KTPMK10B</Lop>
+
+17  <DiaChi>Bac Ninh</DiaChi>
+
+18  <GioiTinh>Nam</GioiTinh>
+
+19  <NgaySinh>31/12/1992</NgaySinh>
+
+20  </SinhVien>
+
+21
+
+22  <BangDiem>
+
+23  <MonHoc>
+
+24              <STT>1</STT>
+
+25              <TenMon>XML</TenMon>
+
+26              <DienKy1>10</DienKy1>
+
+27              <DienKy2>10</DienKy2>
+
+28              <DienTB>10</DienTB>
+
+29  </MonHoc>
+
+30
+
+31  <MonHoc>
+
+32              <STT>2</STT>
+
+33              <TenMon>Java</TenMon>
+
+34              <DienKy1>10</DienKy1>
+35     <DienKy2>10</DienKy2>
+
+36     <DienTB>10</DienTB>
+
+37     </MonHoc>
+
+38     </BangDiem>
+
+39 </PhieuDiem>
+
+* c t cu trúc DTD tng ng
+
+                            fileName: phieudiemhocsinh.dtd
+
+01 <?xml version="1.0"?>
+
+02 <!DOCTYPE PhieuDiem[
+
+03     <!ELEMENT PhieuDiem(SinhVien, BangDiem)>
+
+04
+
+05     <!ELEMENT SinhVien(HoTen, Lop, DiaChi, GioiTinh, NgaySinh)>
+
+06     <!ELEMENT BangDiem(MonHoc+)>
+
+07
+
+08     <!ELEMENT HoTen(#PCDATA)>
+
+09     <!ELEMENT Lop(#PCDATA)>
+
+10     <!ELEMENT DiaChi(#PCDATA)>
+
+11     <!ELEMENT GioiTinh(#PCDATA)>
+
+12     <!ELEMENT NgaySinh(#PCDATA)>
+
+13
+
+14     <!ELEMENT MonHoc(STT, TenMon, DiemKy1, DiemKy2, DiemTB)>
+
+15     <!ELEMENT STT(#PCDATA)>
+
+16     <!ELEMENT TenMon(#PCDATA)>
+
+17     <!ELEMENT DiemKy1(#PCDATA)>
+
+18     <!ELEMENT DiemKy2(#PCDATA)>
+
+19     <!ELEMENT DiemTB(#PCDATA)>
+
+20 ]>
+
+* c t cu trúc XMLSchema tng ng
+
+                            fileName: phieudiemhocsinh.xsd
+
+01 <?xml version = "1.0"?>
+
+02 <xs:schema xmlns:xs = "http://www.w3.org/2001/XMLSchema">
+
+03     <xs:element name = "PhieuDiem" type="KPhieuDiem"/>
+
+04
+
+05     <xs:complexType name = "KPhieuDiem">
+
+06     <xs:sequence>
+
+07     <xs:element name = "SinhVien" type = "KSinhVien"/>
+
+08     <xs:element name = "BangDiem" type = "KBangDiem"/>
+
+09     </xs:sequence>
+
+10     </xs:complexType>
+
+11
+
+12     <xs:complexType name = "KieuSinhVien">
+
+13     <xs:sequense>
+
+14     <xs:element name = "HoTen" type = "xs:string"/>
+
+15     <xs:element name = "Lop" type = "xs:string"/>
+
+16     <xs:element name = "DiaChi" type = "xs:string"/>
+
+17     <xs:element name = "GioiTinh">
+
+18                  <xs:simpleType>
+
+19                       <xs:restriction base = "xs:string"/>
+
+20                       <xs:pattern value = "Nam|Nu"/>
+
+21                  </xs:simpleType>
+22         </xs:element>
+
+23         <xs:element name = "NgaySinh" type = "xs:date"/>
+
+24         </xs:sequense>
+
+25         </xs:complexType>
+
+26
+
+27         <xs:complexType name = "KBangDiem">
+
+28         <xs:element name = "MonHoc" type = "KMonHoc"/>
+
+29         </xs:complexType>
+
+30
+
+31         <xs:complexType name = "KMonHoc">
+
+32         <xs:sequense>
+
+33         <xs:element name = "STT" type = "xs:integer"/>
+
+34         <xs:element name = "TenMon" type = "xs:string"/>
+
+35         <xs:element name = "DiemKy1" type = "KDiem"/>
+
+36         <xs:element name = "DiemKy2" type = "KDiem"/>
+
+37         <xs:element name = "DiemTB" type = "KDiem"/>
+
+38         </xs:sequense>
+
+39         </xs:complexType>
+
+40
+
+41         <xs:simpleType name = "KDiem">
+
+42         <xs:restriction base = "xs:double"/>
+
+43         <xs:minExclusive value = "0.0"/>
+
+44         <xs:maxExclusive value = "10.0"/>
+
+45         </xs:simpleType>
+
+46 </xs:schema>
+
+ bài: Mt chng trình qun lý thông tin sinh viên và quá trình mn t sách ca 1
+th vin lu các TT sau: Thông tin v SV gm: Mã SV, H tên, lp và Nm sinh. Thông
+tin mn sách ca sinh viên bao gm các thông tin v nhng cun sách, ngày mn,
+ngày tr. Mi cun sách mà sv mn bao gm: Mã sách, tên sách, NXB, Nm XB. Mi
+sinh viên có th mn nhiu cun sách khác nhau.
+
+1. nh ngha XMl Schema vi các yêu cu:
+
+    Mã SV, mã sách bao gm 4 ký t trong ó có 2 ký t u là ch, 2 ký t sau là s
+
+    Lp ca sv là mt trong nhng giá tr cuat tp hp các lp: CMPM1, CNPm2,
+
+    CNPM3
+
+    Tông tin v cun sách xut hin theo th t mã sách, tên sách, nhà XB, nm XB
+
+2. V mô hình DOM
+
+3. S dng cá di tng XMLDOM duyt qua toàn b cu trúc cây và hin th thông
+tin sinh viên th 5 và thông tin mn tr ca sinh viên ó
+Gii:
+
+nh ngha XML Schema
+
+                              fileName: thuvien.xsd
+01 <?xml version = "1.0"?>
+
+02 <xs:schema xmlnx:xs = "www.w3.org/2001/XMLSchema">
+
+03
+
+04  <!-- The goc thu vien gom cac phan tu QLMuon-->
+
+05  <xs:element name = "ThuVien">
+
+06  <xs:complexType>
+
+07  <xs:element name = "QLMuon" type = "KQLMuon"/>
+
+08  </xs:complexType>
+
+09  </xs:element>
+
+10
+
+11  <!-- Thong tin gom Thong tin sinh vien va thong tin muon-->
+
+12  <xs:complexType name = "KQLMuon" minOccurs = "0">
+
+13  <xs:element name = "SinhVien" type = "KSinhVien"/>
+
+14  <xs:element name = "Muon" type = "KMuon"/>
+
+15  </xs:complexType>
+
+16
+
+17  <!-- Dinh nghia kieu sinh vien -->
+
+18  <xs:complexType name = "KSinhVien">
+
+19  <xs:sequense>
+
+20  <xs:element name = "MaSV" type = "KMa"/>
+
+21  <xs:element name = "Hoten" type = "xs:string"/>
+
+22
+
+23  <!-- dinh nghia kieu lop-->
+
+24  <xs:element name = "Lop">
+
+25  <xs:simpleType>
+
+26                 <xs:restriction base = "xs:string"/>
+
+27                 <xs:pattern value = "CNPM1|CNPM2|CNPM3"/>
+
+28  </xs:simpleType>
+
+29  </xs:element>
+
+30  <!---ket thuc Lop-->
+
+31
+
+32  <xs:element name = "NamSinh" type = "xs:date">
+
+33  </xs:sequense>
+
+34  </xs:complexType>
+
+35
+
+36  <!-- Dinh nghia kieu muon-->
+
+37  <xs:complexType name = "KMuon" minOccurs = "0">
+
+38  <xs:sequense>
+
+39  <xs:element name = "Sach" type = "KSach"/>
+
+40  <xs:element name = "NgayMuon" type = "xs:date"/>
+
+41  <xs:element name = "NgayTra" type = "xs:date"/>
+
+42  </xs:sequense>
+
+43  </xs:complexType>
+
+44
+
+45  <!-- Dinh nghia kieu Sach-->
+
+46  <xs:complexType name = "KSach">
+
+47  <xs:sequense>
+
+48  <xs:element name = "MaSach" type = "KMa"/>
+
+49  <xs:element name = "TenSach" type = "xs:string"/>
+
+50  <xs:element name = "NXB" type = "xs:string"/>
+
+51  <xs:element name = "NamXB" type = "xs:Year"/>
+
+52  </xs:sequense>
+53  </xs:complexType>
+
+54
+
+55  <!-- Dinh nghia Ma sach va Ma sinh vien-->
+
+56  <xs:simplexType name = "KMa">
+
+57           <xs:restriction base = "xs:string"/>
+
+58           <xs:pattern value = "[a-zA-Z]{2}[0-9]{2}">
+
+59  </xs:simplexType>
+
+60
+
+61 </xs:schema>
+
+S  DOM
+Thc ra thì các bn ch cn chuyn cu trúc bên trên v dng cây là xong.
+
+Mô hình DOM
+
+Duyt và in ra thông tin SV mn th 5
+
+ duyt và in ra thông tin ta cn dùng C#, Java, JavaScript, ...  ây mình dùng
+JavaScrip.
+
+01 <srcipt language = "JavaScript">
+
+02  function read(){
+
+03           var i, xmlDoc, QLMuonNode, ttSV, ttMuon, ttSach, output;
+
+04           xmlDoc = new ActiveXObject("Microsoft.XMLDOM");
+
+05           xmlDoc.load("thuvien.xml");
+
+06
+
+07           // lay thong tin sinh vien muon sach thu 5
+
+08           QLMuonNode = xmldoc.getElementsByTagName("QLMuon")[4];
+
+09
+
+10           // lay toan bo cac node con cua SinhVien
+
+11           ttSV = QLMuonNode.firstChild.childNodes;
+
+12
+
+13           for (i = 0; i < ttSV.length; i++){
+
+14           output += ttSV[i].nodeName + ":" + ttSV[i].nodeValue + <br/>
+15         }
+
+16
+
+17         // lay toan bo cac node con cua Muon
+
+18         ttMuon = QLMuonNode.lastChild.childNodes;
+
+19
+
+20         for (i = 1; i < ttMuon.length; i++){
+
+21             output += ttMuon[i].nodeName + ":" + ttMuon[i].nodeValue + <br/>
+
+22         }
+
+23
+
+24         // lay toan bo cac node con cua Sach, Sach nam tai node[0] cua
+
+25 ttMuon
+
+26         ttSach = ttMuon[0].childNodes;
+
+27
+
+28         for (i = 0; i < ttSach.length; i++){
+
+29             output += ttSach[i].nodeName + ":" + ttSach[i].nodeValue + <br/>
+
+30         }
+
+31
+
+32         // hien thi thong tin
+
+33         document.write(output);
+
+34  }
+
+    </srcipt>
+    1. c file XML và v lên cu trúc DOM tng ng
+    2. Vit chng trình vi các yêu cu sau
+
+- Thêm thuc tính bookID=001 cho i tng book có booktitle= The Firm
+- Cp nht li giá tr ca i tng book có bookID=001 giá tr
+
+         o Booktitle;S 
+         o Author: V Trng Phng
+         o Price: 155
+
+- Chèn thêm cm t "version 1" vào sau "Coma" trong booktitle
+- Thêm 1 i tng book có các thành phn con nh sau:
+
+         o bookID: là thuc tính có giá tr 002
+         o booktile có giá tr: D mèn phu lu ký
+         o author có giá tr: Tô Hoài
+         o price có giá tr: 120
+    Nm trc phn t book có price=99.5
+    3. c file XML và v lên cu trúc DOM tng ng
+    4. Vit chng trình vi các yêu cu sau
+
+- Thêm thuc tính employeeID=001 cho i tng Employee có Name= John
+- Cp nht li giá tr ca i tng book có bookID=001 giá tr
+
+         o Name: Michael
+         o Country: France
+         o Age: 30
+
+- Chèn thêm cm t "Jordan" vào sau "Jim" trong Name
+- Thêm 1 i tng employee có các thành phn con nh sau:
+
+         o employeeID: là thuc tính có giá tr 002
+         o Name có giá tr: Pham Nguyen
+         o Country có giá tr: VietNam
+         o Age có giá tr: 20
+    Nm trc phn t employee có Age=19
+
+PHIU MN SÁCH
+
+S Phiu: 001                  Ngày mn: 19/09/2016
+Tên sinh viên: Nguyn Vn Tân
+      Mã sinh viên: 16T10256
+
+      Lp: 16T1
+
+  STT Mã sách Tên sách             Nhà xut bn            Nm xut bn
+                                   Giáo dc               2001
+  1 Xml1        Giáo trình xml     i hc à Nng            2007
+                                   Khoa hc tng hp        2009
+  2 LT03        Lp trình nâng cao
+
+  3 We11        Thit k web
+
+1. Xây dng file XML vi c s d liu tng ng; Xây dng file xsd nh ngha
+XMl Schema vi các yêu cu:
+
+      Mã SV gm 8 kí t (2 kí t u là s, 1 kí t tip theo là ch và 5 kí t còn li là
+
+  s) , mã sách bao gm 4 ký t (trong ó có 2 ký t u là ch, 2 ký t sau là s)
+
+      Lp ca sv là mt trong nhng giá tr cu tp hp các lp: 16T1, 16T2, 16T3
+
+      Tông tin v các cun sách xut hin theo th t mã sách, tên sách, nhà XB, nm
+
+  XB
+
+      Mi ln mn c mn ít nht 1 cun và nhiu nht 3 cun sách
+
+                              PHIU NHP KHO
+
+                                Ngày nhp: 29/09/2016
+
+      Mã phiu: NK105102            Ngày mua: 28/09/2016
+      Theo Mã hóa n s: H900025
+  Nhp kho ti: Cty C phn xut nhp khu VTM
+
+  STT Mã sn    Tên sn phm  n v tính S lng             n giá
+          phm
+                                         Theo chng Thc nhp (VN)
+                                         t
+
+  1 CO00045 Coca cola      thùng         00078  10            180.000
+
+  2 TH00106 Thuc 555       cây           20079  13            20.000
+
+  3 BA57230 Bánh           gói           30061  32            170.000
+
+1. Xây dng file XML vi c s d liu tng ng; Xây dng file xsd nh ngha
+XMl Schema vi các yêu cu:
+
+  Xây dng 1 kiu d liu Mã gm 8 kí t (2 kí t u là ch, 6 kí t còn li là s),
+
+   làm kiu khai báo cho Mã phiu, mã hóa n, mã sn phm
+
+  Xây dng 1 kiu Ngày  làm kiu khai báo cho Ngày nhp và ngày mua
+
+  n v tính là mt trong nhng giá tr cu tp hp: thùng, cây, gói
+
+  Tông tin v các sn phm xut hin theo th t mã sn phm, tên sn phm, n
+
+  v tính, s lng, n giá
+
+  1 phiu nhp kho c lp ch cho phép nhp nhiu nht 10 mã hàng
+Dùng ngôn ng LinQ  thc hin các yêu cu sau:
+_ To file XML vi cu trc và d liu nh trên
+_ Thêm mt i tng Parent có thuc tính title="facebook" và có 1 i tng con là
+link=http://facebook.com vào trc Parent hin có
+_ Chèn thêm 1 i tng child có ni dung "s nhp" và thuc tính IDchild="2" vào sau child có
+title="kirupaForum" có
+_ Thay i ni dung ca link="http://blog.kirupa.com" thành link=http://blog.kirupa.net
+_ To cho child có title="kirupa.com" mt thuc tính IDchild="1"
+_ Xóa i tng Title="kirupaForum".
+_ Xóa i tng child có IDchild="2"
+

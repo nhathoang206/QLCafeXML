@@ -1,0 +1,738 @@
+LINQ TO XML
+           Ni dung
+
+   Tng quan v LINQ
+         Truy vn XML bng LINQ
+        To và Bin i mt tài liu XML
+
+2                                   SE-PRO
+         Gii thiu v LINQ
+
+LINQ (Language Integrated Query) ­ Ngôn ng
+  truy vn tích hp - Ngôn ng thng nht cách
+  thc truy xut d liu trong .NET.
+
+c phát trin t nm 2003, và c công b
+  ti Hi ngh Microsoft Professional Developers
+  vào 2005 do Anders Hejlsberg và nhóm ca ông
+  ã trình bày.
+
+c tích hp sn trong Visual Studio 2008
+  (.NET 3.5).
+
+3                                      SE-PRO
+         Gii thiu v LINQ
+
+· LINQ c phân thành 3 loi:
+   LINQ to Objects
+   LINQ to XML
+   LINQ to SQL
+
+· Li ích s dng LINQ
+ Nó cung cp mt cách chung  truy xut d
+
+  liu t bt k ngun nào vi cùng mt cú pháp.
+ Giúp thc hin truy vn mt cách d dàng hn.
+ c tích hp nh cú pháp ca ngôn ng lp
+
+  trình.
+
+4                           SE-PRO
+                  Ni dung                             SE-PRO
+
+                   Tng quan v XML và LINQ
+                          Truy vn XML bng LINQ
+                        To và Bin i mt tài liu XML
+
+                  Danh sách nhóm và tài liu tham kho
+
+5
+   LINQ TO XML(1)
+
+ LINQ to XML cung cp mt giao din lp trình XML.
+
+ LINQ to XML s dng nhng ngôn ng mi nht ca
+.NET Language Framework và c nâng cp, thit k li
+vi giao din lp trình XML Document object Model (DOM).
+Tuy nhiên nó cung cp mô hình i tng mi n gin
+hn và d thao tác hn  làm vic.
+
+ LINQ to XML có cu trúc truy vn tng t SQL.
+
+ Kh nng s dng kt qu truy vn là tham s cho
+i tng XElement và XAttribute cho phép mt
+phng pháp mnh m  to ra cây XML
+
+6                  SE-PRO
+   LINQ TO XML(2)
+
+ S dng LINQ to XML bn có th:
+    Load XML t nhiu file hoc lung.
+    Xut XML ra file hoc lung.
+    Truy vn cây XML bng nhng truy
+   vn LINQ.
+    Thao tác cây XML trong b nh.
+    Bin i cây XML t dng này sang
+   dng khác.
+
+7                                   SE-PRO
+        Truy vn XML bng LINQ(1)
+
+ IEnumerable<XElement> Descendants( string ElementName)
+    Tr ra mt Collections XElement giúp bn truy xut n
+        Element có tên ElementName.
+
+ IEnumerable<XElement> Ancestor();
+     Tr ra mt Collections các XElement cha nó (parent).
+
+ IEnumerable<XElement> ElementBeforeSelf();
+     Tr ra mt Collections các XElement ng trc Element
+       hin ti.
+
+ IEnumerable<XElement> ElementAfterSelf();
+     Tr ra mt Collections các XElement ng sau Element hin
+       ti.
+
+8  SE-PRO
+   Truy vn XML bng LINQ(2)
+
+XElement Parent();
+
+    Tr ra mt XElement giúp bn truy xut n Element
+     cha(cha nó).
+
+bool HasElement();
+
+    Kim tra xem Element hin ti có Element con nào
+     không.
+
+bool HasAttribute();
+
+    Kim tra xem Element hin ti có Attribute nào không.
+
+void Save( string URL);
+
+    Lu mt tài liu XML xung file URL
+
+bool IsEmpty();
+
+    Kim tra xem Element hin ti có rng không.
+
+9                                                  SE-PRO
+    Truy vn XML bng LINQ(4)
+
+ Ba phn c bn ca mt truy vn XML                Ly ni dung tag Rows ca
+  1. Có c các d liu ngun.                     Element có levelIndex == 2
+  2. To các truy vn.
+  3. Thc hin các truy vn.                     GameData.xml
+
+using System.Xml.Linq;                        <? xml version="1.0" encoding="utf-8"?>
+                                              <!--Thông tin Level -->
+...                                           <Levels>
+
+XDocument XDoc = new                           <Level levelIndex="1">
+XDocument.Load("GameData.xml");                  <ImagePath>Girl.jpg</ImagePath>
+                                                 <Rows>3</Rows>
+var query = from q in                            <Cols>3</Cols>
+XDoc.Descendants("Levels").Elements("Level")
+where (int)q.XAttribute("levelIndex") == 2     </Level>
+select q;                                     <Level levelIndex="2">
+
+foreach( var p in query)                         <ImagePath>Boy.jpg</ImagePath>
+{                                                <Rows>4</Rows>
+                                                 <Cols>4</Cols>
+   System.Console.WriteLine("Rows: {0}",       </Level>
+             p.Element("Rows").Value);        </Levels>
+
+}
+
+10                                            SE-PRO
+            Ni dung
+
+    Tng quan v XML và LINQ
+          Truy vn XML bng LINQ
+         To và Bin i mt tài liu XML
+
+11                                   SE-PRO
+To và Bin i mt tài liu XML
+
+To mt tài liu XML:
+
+Ta s dng hàm khi to XDocument();
+          XDocument(XDeclaration xd, param object[] content);
+          Trong ó:
+           XDeclaration(string version, string encoding, string standalone)
+                version là phiên bn ca tài liu "1.0".
+                encoding là bng mã lu tr "UTF-8".
+                standalone tn ti mt mình hay không "Yes" hoc "No".
+                Thng thì không có thuc tính này cng không sao c.
+           object[] là danh sách các i tng cn a vào tài liu:
+                 XComment(string comment )
+                     Cha chú thích cho tài liu comment = "Chú thích ây" s
+                cho kt qu <!-- Chú thích ây --!>
+                 XElement( XName name, param object[] content)
+                     · XName là tên ca Element <name> </name>
+                     ·object[] tng t object[] nói  trên.
+
+ Dùng hàm Save( string URL )  lu xung file URL  SE-PRO
+
+ 12
+To và Bin i mt tài liu XML
+
+To mt tài liu XML:                                 GameData.xml
+
+Code:                                              <? xml version="1.0" encoding="utf-8"?>
+                                                   <!--Thông tin Level -->
+using System.Xml.Linq;                             <Levels>
+
+...                                                 <Level levelIndex="1">
+                                                      <ImagePath>Girl.jpg</ImagePath>
+XDocument XDoc = new XDocument(                       <Rows>3</Rows>
+                                                      <Cols>3</Cols>
+    new XDeclaration("1.0", "utf-8"),
+    new XComment("Thông tin Level "),               </Level>
+     new XElement("Levels",                        </Levels>
+
+        new XElement("Level",
+           new XAttribute("levelIndex",1),
+           new XElement("ImagePath", "Girl.jpg"),
+           new XElement("Rows", 3),
+           new XElement("Cols", 3)))
+
+);
+
+XDoc. Save("GameData.xml");
+
+13                                                 SE-PRO
+To và Bin i mt tài liu XML
+
+Hoc táo bo hn mt chút vi phng thc Parse()
+
+Code:                                       GameData.xml
+                                            <? xml version="1.0" encoding="utf-8"?>
+using System.Xml.Linq;                      <!--Thông tin Level -->
+                                            <Levels>
+...
+                                             <Level levelIndex="1">
+XDocument XDoc = new XDocument(                <ImagePath>Girl.jpg</ImagePath>
+  new XDeclaration("1.0", "utf-8", "yes"),     <Rows>3</Rows>
+  new XComment("Thông tin Level "),            <Cols>3</Cols>
+  new XElement.Parse(
+     "<Levels>                               </Level>
+       <Level levelIndex="1">               </Levels>
+         <ImagePath>Girl.jpg</ImagePath>
+         <Rows>3</Rows>                                                                                              SE-PRO
+         <Cols>3</Cols>
+         </Level>
+     </Levels>"
+  )
+
+);
+XDoc. Save("GameData.xml");
+
+       14
+              Thêm mt Element(1)
+
+    Add  · void Add( XElement content);
+         · Thêm content nh là mt Node con vào cui Element hin ti.
+
+AddFist  · void AddFist( XElement content);
+         · Thêm content nh là mt Node con vào u Element hin ti.
+
+AddAfterSelf   · void AddAfterSelf( XElement content);
+               · Chèn mt element vào sau element hin ti
+
+AddBeforeSelf  · void AddBeforeSelf( XElement content);
+               · Chèn mt element vào trc element hin ti
+
+15                                                       SE-PRO
+    Thêm mt Element(2)
+
+            · void Add( XElement content);
+
+Add · Thêm content nh là mt Node con vào cui Element hin ti.
+
+Code: Add mt XElement vào trong <Levels>_</Levels>  GameData.xml
+
+using System.Xml.Linq;                              <? xml version="1.0" encoding="utf-8"?>
+                                                    <<<<<<<<LL?/!!<--<L<<<eeL/--eLxL/TT<<<vveLRICmveemhheeveCIRooevvmôôlllevasswlooleesnnvslega>>lwlls>e>sggl>legel>>s>3rePevstt>3<3viiPeinna<3oe</ltaCI<n/lmmh/nIRtCno=/>hdRodlo">Gseii1woelG>sxLLi.wxrs0>=eeli=.r>s""jvvlp".1>eej1egp"ll">n<g>ttrrc</ooIom/nnIdmggaingagggegaa=Pemm"Paueetathf--t--->h8>>>"?>
+...
+                                                      <Level levelIndex="2">
+XDocument XDoc =                                        <ImagePath>Lady.jpg</ImagePath>
+     new XDocument.Load("GameData.xml");                <Rows>3</Rows>
+                                                        <Cols>4</Cols>
+XDoc.Element ("Levels").Add(
+    new XElement(                                     </Level>
+       "Level",                                     </Levels>
+       new XAttribute("levelIndex", 2),
+       new XElement("ImagePath", "Laydy.jpg"),
+       new XElement("Rows", 3),
+       new XElement("Cols", 4)
+     )
+
+);
+XDoc. Save("GameData.xml");
+
+XDoc.Add(.......); Error !  V trí cn chèn vào không phi là mt XElement
+
+16                                                                      SE-PRO
+         Thêm mt Element(3)
+
+AddFist  · void AddFist( XElement content);
+         · Thêm content nh là mt Node con vào u Element hin ti.
+
+Code: Add mt XElement vào trong <Levels>_</Levels>  GameData.xml
+
+using System.Xml.Linq;                              <? xml version="1.0" encoding="utf-8"?>
+                                                    <!--Thông tin mi Level trong game-->
+...                                                 <Levels>
+                                                    <<LeLveevlelelveevleInlIdnedxe=x="2""1>">
+XDocument XDoc =
+     new XDocument.Load("GameData.xml");               <<ImImaaggeePPaathth>>GLiarld.jyp.gjp<g/<Im/ImagaegPeaPtaht>h>
+                                                       <<RRoowwss>>33<</R/Roowwss>>
+XDoc.Element ("Levels").AddFirst(                      <<CCoolsls>>34<<//CCoolsls>>
+    new XElement(                                    <</L/Leevveel>l>
+       "Level",                                     </<LeLveevlesl>levelIndex="1">
+       new XAttribute("levelIndex", 2),
+       new XElement("ImagePath", "Laydy.jpg"),           <ImagePath>Girl.jpg</ImagePath>
+       new XElement("Rows", 3),                          <Rows>3</Rows>
+       new XElement("Cols", 4)                           <Cols>3</Cols>
+     )                                                </Level>
+                                                    </Levels>
+);
+XDoc. Save("GameData.xml");
+
+ XDoc.Add(.......); Error !  V trí cn chèn vào không phi là mt XElement.
+
+17                                                                        SE-PRO
+              Thêm mt Element(4)
+
+AddAfterSelf  · void AddAfterSelf( XElement content);
+              · Chèn mt element vào sau element hin ti
+
+Code: Add mt XElement sau <Level levelIndex="1">  GameData.xml
+
+using System.Xml.Linq;                            <? xml version="1.0" encoding="utf-8"?>
+                                                  <!--Thông tin mi Level trong game-->
+...                                               <Levels>
+
+XDocument XDoc =                                   <<LLeevveelllelevveelIlnInddeexx==""11"">>
+     new XDocument.Load("GameData.xml");             <<ImImagaegPePataht>h>GGirli.rjlp.jgp<g</Im/ImagaegPePataht>h>
+                                                     <<RRowows>s>3<3</R/Rowows>s>
+XDoc.Descendants("Levels").Elements                  <<CColosl>s>3<3</C/Colosl>s>
+("Level").Last().AddAfterSelf(
+                                                   <</L/Leevveel>l>
+    new XElement(                                 </<LeLveevlesl>levelIndex="2">
+       "Level",
+       new XAttribute("levelIndex", 2),               <ImagePath>Lady.jpg</ImagePath>
+       new XElement("ImagePath", "Laydy.jpg"),        <Rows>3</Rows>
+       new XElement("Rows", 3),                       <Cols>4</Cols>
+       new XElement("Cols", 4)                      </Level>
+                                                  </Levels>
+     )
+);                                                                                                                         SE-PRO
+XDoc. Save("GameData.xml");
+
+       18
+               Thêm mt Element(5)
+
+AddBeforeSelf  · void AddBeforeSelf( XElement content);
+               · Chèn mt element vào trc element hin ti
+
+Code: Add mt XElement trc <Level levelIndex="1">  GameData.xml
+
+using System.Xml.Linq;                            <? xml version="1.0" encoding="utf-8"?>
+                                                  <!--Thông tin mi Level trong game-->
+...                                               <Levels>
+                                                  <<LeLveevlelelveevleInlIdnedxe=x="2""1>">
+XDocument XDoc =
+     new XDocument.Load("GameData.xml");             <<ImImaaggeePPaathth>>GLiarld.jyp.gjp<g/<Im/ImagaegPeaPtaht>h>
+                                                     <<RRoowwss>>33<</R/Roowwss>>
+XDoc.Descendants("Levels").Elements                  <<CCoolsls>>34<</C/Coolsls>>
+("Level").Last().AddBeforeSelf(                    <</L/Leevveel>l>
+                                                  </<LeLveevlesl>levelIndex="1">
+    new XElement(
+       "Level",                                        <ImagePath>Girl.jpg</ImagePath>
+       new XAttribute("levelIndex", 2),                <Rows>3</Rows>
+       new XElement("ImagePath", "Laydy.jpg"),         <Cols>3</Cols>
+       new XElement("Rows", 3),                     </Level>
+       new XElement("Cols", 4)                    </Levels>
+
+     )                                                                                                                     SE-PRO
+);
+XDoc. Save("GameData.xml");
+
+       19
+               Thêm mt Element(6)
+
+Kt lun:
+
+ Trong hai 4 ví d trên thì hai hàm Add() và AddAfterSelf() cho cùng mt kt
+qu ch khác nhau  v trí Add vào:
+
+o XDoc.Element ("Levels").Add()
+o XDoc.Descendants("Levels").Elements ("Level").Last().AddAfterSelf()
+
+ Tng t vi hai hàm AddFirst() và AddBeforeSelf().
+
+20  SE-PRO
+          Cp nht mt Element(1)
+
+Value     · VD: XElement XE; XE.Value = "123";
+
+          · Mt dng Properties giúp t giá tr cho mt element mt cách
+            trc tip.
+
+SetValue  · SetValue(object value);
+
+          · t giá tr cho element hin ti giá tr là value vì là kiu object
+            nên nó cng có th là c mt XElement.
+
+                       · SetAttributeValue(XName name, object value);
+SetAttributeValue · t giá tr value cho "attribute" ca element tên name.
+
+SetElementValue  · SetElementValue(XName name, object value);
+
+                 · t giá tr cho "element" tên name giá tr là value vì là
+                   kiu object nên nó cng có th là mt XElement.
+
+21                              SE-PRO
+    Cp nht mt Element(2)
+
+Value · VD: XElement XE; XE.Value = "123";
+                · Mt dng Properties giúp t giá tr cho mt element mt cách trc tip.
+
+Mun cp nht phi tìm c XElement trong tài liu trc.
+
+Code: Thay i ImagePath ca <Level levelIndex="1">          GameData.xml
+
+using System.Xml.Linq;                                    <<?? xxmmll vveerrssiioonn==""11..00"" eennccooddiinngg==""uuttff--88""??>>
+XDocument XDoc =                                          <<!!----TThhôônngg ttiinn mmii LLeevveell ttrroonngg ggaammee---->>
+                                                          <<LLeevveellss>>
+               new XDocument.Load("GameData.xml");
+                                                           <<LLeevveell lleevveellIInnddeexx==""11"">>
+foreach (XElement x in XDoc.Descendants("Level"))            <<IImmaaggeePPaatthh>>BGoiryl..jjppgg<<//IImmaaggeePPaatthh>>
+          {                                                  <<RRoowwss>>33<<//RRoowwss>>
+             if                                              <<CCoollss>>33<<//CCoollss>>
+
+(x.Attribute("levelIndex").Value.ToString().Equals("1"))   <<//LLeevveell>>
+                x.Element("ImagePath").Value =            <<//LLeevveellss>>
+
+"BoyNew.jpg";
+          }
+
+XDoc. Save("GameData.xml");
+
+Tng t vi các thành phn khác ca <Level levelIndex="1"> _</Levels>
+
+Nh: <Rows> hay <Cols>...
+
+22                                                                      SE-PRO
+          Cp nht mt Element(3)
+
+SetValue  · SetValue(object value);
+
+          · t giá tr cho element hin ti giá tr là value vì là kiu object
+            nên nó cng có th là c mt XElement.
+
+Tng t nh Properties Value:
+ Ch cn thay x.Element("ImagePath") = "Boy.jpg";
+Bng x.SetValue("Boy.jpg"); s cho kt qu ý ht.
+
+23                              SE-PRO
+             Cp nht mt Element(3)
+
+                          · SetAttributeValue(XName name, object value);
+   SetAttributeValue · t giá tr value cho "attribute" ca element tên name.
+
+   Mun cp nht phi tìm c XElement trong tài liu trc.
+
+   Code: Thay i Attribute ca <Level levelIndex="1">                GameData.xml
+
+using System.Xml.Linq;                                             <<?? xxmmll vveerrssiioonn==""11..00"" eennccooddiinngg==""uuttff--88""??>>
+
+...                                                                <<!!----TThhôônngg ttiinn mmii LLeevveell ttrroonngg ggaammee---->>
+                                                                   <<LLeevveellss>>
+XDocument XDoc =
+
+       new XDocument.Load("GameData.xml");                         <<LLeevveell IlenvdeelxIn=d"3e"x>="1">
+
+foreach (XElement x in XDoc.Descendants("Level"))                  <<IImmaaggeePPaatthh>>GGiirrll..jjppgg<<//IImmaaggeePPaatthh>>
+          {                                                         <<RRoowwss>>33<<//RRoowwss>>
+                                                                    <<CCoollss>>33<<//CCoollss>>
+      if (x.Attribute("levelIndex").Value.ToString().Equals("1"))  <<//LLeevveell>>
+               x.SetAttributeValue( "Index", 3);                   <<//LLeevveellss>>
+
+}
+
+XDoc. Save("GameData.xml");
+
+   24                                                                                                      SE-PRO
+Cp nht mt Element(4)
+
+SetElementValue  · SetElementValue(XName name, object value);
+
+                 · t giá tr cho "element" tên name giá tr là value vì là kiu
+                   object nên nó cng có th là mt XElement.
+
+    Code: Thay i Element <Level levelIndex="1">              GameData.xml
+                                                             <<?? xxmmll vveerrssiioonn==""11..00"" eennccooddiinngg==""uuttff--88""??>>
+using System.Xml.Linq;                                       <<!!----TThhôônngg ttiinn mmii LLeevveell ttrroonngg ggaammee---->>
+                                                             <<LLeevveellss>>
+...
+                                                              <<LLeevveell IlenvdeelxIn=d"3e"x>="1">
+XDocument XDoc =                                                <<IImmaaggeePPaatthh>>GLairyl.djpy.gjp<g/I<m/IamgaegPeaPtha>th>
+                  new Document.Load("GameData.xml");            <<RRoowwss>>35<<//RRoowwss>>
+                                                                <<CCoollss>>35<<//CCoollss>>
+foreach (XElement x in XDoc.Descendants("Level"))
+          {                                                   <<//LLeevveell>>
+                                                             <<//LLeevveellss>>
+if (x.Attribute("levelIndex").Value.ToString().Equals("1"))
+     x.SetElementValue( "Level",                               Bn cng có th thay i tt c các
+          new XElement("Level",                               thành phn ca Element hin ti bng
+                new XAttribute("levelIndex", 3),              cách to mt value là mt Element mi !
+                new XElement("ImagePath", "Laydy.jpg"),
+                new XElement("Rows", 5),                                                                                              SE-PRO
+                new XElement("Cols", 5)
+          )
+     );
+
+}
+XDoc. Save("GameData.xml");
+
+              25
+    Xóa Element(1)
+
+     Remove           · Remove();
+    RemoveAll         · Xóa node hin ti t element parent
+
+                        ca nó.
+
+                      · RemoveAll();
+                      · Xóa tt c các Attribute và Node con
+
+                        ca tài liu XML hoc element hin ti.
+
+    RemoveAttributes  · RemoveAttributes();
+                      · Xóa "attribute" ca element hin ti .
+
+    RemoveNodes       · RmoveNode();
+
+                      · Xóa node con ca element hoc ca
+                        c tài liu XML.
+
+26                                                           SE-PRO
+Remove      Xóa Element(2)
+
+        · Remove();
+        · Xóa node hin ti t element parent ca nó.
+
+Code: Xóa Tag ca Level có Attribute == "1"                   GameData.xml
+
+using System.Xml.Linq;                                       <<?? xxmmll vveerrssiioonn==""11..00"" eennccooddiinngg==""uuttff--88""??>>
+                                                             <<!!----TThhôônngg ttiinn mmii LLeevveell ttrroonngg ggaammee---->>
+...                                                          <<LLeevveellss>>
+                                                             <<LLeevveelllelevveelIlInnddeexx==""11"">>
+XDocument XDoc =
+               new XDocument.Load("GameData.xml");              <<IImmaaggeePPaatthh>>GGiirrll..jjppgg<<//IImmaaggeePPaatthh>>
+                                                                <<RRoowwss>>33<<//RRoowwss>>
+foreach (XElement x in XDoc.Descendants("Level"))            </L<eCvoellss>>3</Cols>
+          {                                                   </Level>
+                                                             </Levels>
+if (x.Attribute("levelIndex").Value.ToString().Equals("1"))
+               x.Element("Cols").Remove();
+
+}
+XDoc. Save("GameData.xml");
+
+ Sau khi xác nh c Level có Attirbute levelIndex == "1" ri tìm n Tag
+<Cols> ta xóa nó.
+
+27                                                           SE-PRO
+                   Xóa Element(3)
+
+                    · RemoveAll();
+
+RemoveAll · Xóa tt c các Attribute và Node con ca tài liu XML hoc element
+                    hin ti.
+
+  Code: Xóa Element Level có Attribute == "1"                GameData.xml
+                                                             <? xml version="1.0" encoding="utf-8"?>
+using System.Xml.Linq;                                       <!--Thông tin mi Level trong game-->
+                                                             <Levels>
+...
+                                                              <Level levelIndex="1">
+XDocument XDoc =                                                <ImagePath>Girl.jpg</ImagePath>
+               new XDocument.Load("GameData.xml");              <Rows>3</Rows>
+                                                                <Cols>3</Cols>
+foreach (XElement x in XDoc.Descendants("Level"))
+          {                                                   </Level>
+                                                             </Levels>
+if (x.Attribute("levelIndex").Value.ToString().Equals("1"))
+               x.RemoveAll();                                <? xml version="1.0" encoding="utf-8"?>
+                                                             <!--Thông tin mi Level trong game-->
+}                                                            <Levels>
+XDoc. Save("GameData.xml");
+                                                             </Levels>
+ Sau khi xác       Sau khi xóa, file
+nh c Level         GameData.xml                                                                                                         SE-PRO
+có Attirbute
+levelIndex == "1"
+thì xóa nó.
+
+         28
+                  Xóa Element(4)
+
+   RemoveAttributes · RemoveAttributes();
+
+                                 · Xóa Attribute ca element hin ti .
+
+   Code: Xóa Attribute ca Level có Attribute == "1"       GameData.xml
+
+using System.Xml.Linq;                                    <<?? xxmmll vveerrssiioonn==""11..00"" eennccooddiinngg==""uuttff--88""??>>
+                                                          <<!!----TThhôônngg ttiinn mmii LLeevveell ttrroonngg ggaammee---->>
+...                                                       <<LLeevveellss>>
+
+XDocument XDoc =                                           <<LLeevveell >levelIndex="1">
+             new XDocument.Load("GameData.xml");             <<IImmaaggeePPaatthh>>GGiirrll..jjppgg<<//IImmaaggeePPaatthh>>
+                                                             <<RRoowwss>>33<<//RRoowwss>>
+foreach (XElement x in XDoc.Descendants("Level"))            <<CCoollss>>33<<//CCoollss>>
+          { if
+                                                           <<//LLeevveell>>
+(x.Attribute("levelIndex").Value.ToString().Equals("1"))  <<//LLeevveellss>>
+             x.RemoveAttribute();
+
+}
+
+XDoc. Save("GameData.xml");                                Sau khi xác nh c Level có
+
+                                                          Attirbute levelIndex == "1" thì xóa
+
+                                                          Attribute nó.
+
+   29                                                                    SE-PRO
+             Xóa Element(5)
+
+RemoveNodes  · RmoveNode();
+
+             · Xóa node con ca mt XElement hoc ca tài liu
+               XML(XDocument).
+
+   Code: Xóa Tag <Size> ca Level có Attribute == "1"         GameData.xml
+
+using System.Xml.Linq;                                       <<?? xxmmll vveerrssiioonn==""11..00"" eennccooddiinngg==""uuttff--88""??>>
+...                                                          <<!!----TThhôônngg ttiinn mmii LLeevveell ttrroonngg ggaammee---->>
+XDocument XDoc =                                             <<LLeevveellss>>
+
+               new XDocument.Load("GameData.xml");            <<LLeevveell >>
+                                                                <<IImmaaggeePPaatthh>>GGiirrll..jjppgg<<//IImmaaggeePPaatthh>>
+foreach (XElement x in XDoc.Descendants("Level"))
+          {                                                  </L<eSviezle>>
+                                                             </Le<veRlso>ws>3</Rows>
+if (x.Attribute("levelIndex").Value.ToString().Equals("1"))
+               x.Element("Size").RemoveNodes();                   <Cols>3</Cols>
+                                                               </Size>
+}                                                             </Level>
+XDoc. Save("GameData.xml");                                  </Levels>
+
+                                                              Sau khi xác nh c Level có
+                                                             Attirbute levelIndex == "1" thì xóa
+                                                             Node "Size" nó.
+
+30                                                           SE-PRO
+                  Ni dung                            SE-PRO
+
+                    Tng quan v XML và LINQ
+                          Truy vn XML bng LINQ
+                         To và Bin i mt tài liu XML
+
+                    Truy vn c bn trong XML
+
+31
+    Truy vn c bn trong XML
+
+· Tìm mt phn t   Tìm phn t Address có thuc tính Type có giá tr là "Billing".
+  trong cây XML
+
+Code:                                            File .xml
+
+XElement root =                                  <PurchaseOrder PurchaseOrderNumber="99503"
+XElement.Load("PurchaseOrder.xml");              OrderDate="1999-10-20">
+IEnumerable<XElement> address =
+from el in root.Elements("Address")               <Address Type="Shipping">
+where (string)el.Attribute("Type") == "Billing"     <Name>Ellen Adams</Name>
+select el;                                          <Street>123 Maple Street</Street>
+foreach (XElement el in address)                    <City>Mill Valley</City>
+Console.WriteLine(el);                              <State>CA</State>
+                                                    <Zip>10999</Zip>
+                                                    <Country>USA</Country>
+
+                                                  </Address>
+                                                  <Address Type="Billing">
+
+                                                    <Name>Tai Yee</Name>
+                                                    <Street>8 Oak Avenue</Street>
+                                                    <City>Old Town</City>
+                                                    <State>PA</State>
+                                                    <Zip>95819</Zip>
+                                                    <Country>USA</Country>
+
+                                                 </ASdadruesks>hi xác nh c Level có
+
+32                                               SE-PRO
+Truy vn c bn trong XML
+
+· Lc phn t trong  Ví d sau lc nhng phn t có phn t con <Type > có
+  cây XML         Value="Yes".
+
+Code:                                                  results
+
+XElement root = XElement.Parse(@"<Root>                Child One Text
+<Child1>                                               Child Two Text
+<Text>Child One Text</Text>                            Child Four Text
+<Type Value=""Yes""/>
+</Child1>                                                               SE-PRO
+<Child2>
+<Text>Child Two Text</Text>
+<Type Value=""Yes""/>
+</Child2>
+<Child3>
+<Text>Child Three Text</Text>
+<Type Value=""No""/>
+</Child3>
+<Child4>
+<Text>Child Four Text</Text>
+<Type Value=""Yes""/>
+</Child4>
+<Child5>
+<Text>Child Five Text</Text>
+</Child5>
+</Root>");
+var cList =
+from typeElement in root.Elements().Elements("Type")
+where (string)typeElement.Attribute("Value") == "Yes"
+select (string)typeElement.Parent.Element("Text");
+foreach(string str in cList)
+
+Console.WriteLine(str);
+
+         33
+    Truy vn c bn trong XML
+
+· Sp xp các phn    Sp theo giá
+  t trong cây XML
+
+Code:                                       results
+
+XElement root = XElement.Load("Data.xml");  0.99
+IEnumerable<decimal> prices =               4.95
+from el in root.Elements("Data")            6.99
+let price = (decimal)el.Element("Price")    24.50
+orderby price                               29.00
+select price;                               66.00
+foreach (decimal el in prices)              89.99
+Console.WriteLine(el);
+
+34                                                   SE-PRO
+WINP1.C24
+

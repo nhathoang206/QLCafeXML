@@ -1,0 +1,15 @@
+**/bin/
+**/obj/
+.dotnet/
+.vs/
+**/App_Data/Keys/
+**/XMLData/Backups/
+**/*.csproj.user
+**/*.tmp
+docs/pdf-*.pdf
+artifacts/
+
+**/appsettings.Local.json
+.dotnet-home/
+
+upgrade-backups/

@@ -1,0 +1,164 @@
+Bài 4b. Chuyên i XML qua RDB
+
+    A- TÓM TT LÝ THUYT
+
+LP TRÌNH NG DNG WINDOWS FORMS VI XML
+
+    I- LP XMLDOCUMENT
+    - Lp XmlDocument c khai báo trong name space System.Xml;
+    - Khai báo: XmlDocument XmlDoc = new XmlDocument() ;
+    - XmlElement node ; khai báo mt node ca cây, mt phn t XmlElement
+    - XmlNodeList list ; khai báo mt tp hp node ca cây xml
+
+        Các bin trên có th tr v i tng phù hp, hoc null
+
+1) Các thuc tính, gi s node là mt node:
+
+- xmlDoc.DocumentElement  tr v node gc ca XML Tree
+
+- node. Name              tên ca phn t XmlElement, tc tên th
+
+- node.ChildNodes         tp các node con ca node
+
+- node.InnerText          giá tr ca node lá
+
+2) Các phng thc
+- xmlDoc.Load(path) ; m tp XML và np d liu vào cây xml
+- xmlDoc.Save(path) ; lu tp XML t cây XML
+- xmlDoc.GetElementsByTagName(tag_name) ; tr v tp các node con có th
+
+    tag_name ca cây xml
+- xmlDoc.CreateElement(tag_name) ; to mt node, nhng cha gn vào cây
+
+- parentNode.AppendChild(node) ; gn node vào cây xml
+- parentNode.RemoveChild(node) ; xóa node ra khi cây xml
+
+- node.GetElementsByTagName(tag_name) ; tr v tp các node con có thê th
+    tag_name ca node
+
+- node.GetAttribute(att_name) ; tr v giá tr ca thuc tính att_name ca node
+- node.SetAttribute(att_name, value) ; gán giá tr ca thuc tính att_name ca node
+
+    Trong các ng dng ta quan tâm: to node, truy cp phn t ca cây  ly d
+    liu, cp nht d liu cho các node (chèn, sa, xóa) và tìm kim node
+II- NG DNG WINDOWS FORMS
+c xây dng t lp Form (c khai báo trong System.Windows.Forms), form
+cha các i tng iu khin:
+
+Tên i tng     Tin t ca ... name  Thuc tính             Phng thc
+Label         Lbl                Text                  Focus()
+LinkLabel     Lkl                Text
+Button        Btn                Text
+TextBox       Txt                Text
+ComboBox      Cbo                Text
+DataGridView  Dgv                (xem mã ngun)
+
+- Mi i tng chu s tác ng bi các s kin (event) phù hp, trong ch 
+    Design, khi DblClick lên i tng, VS s t phát sinh hàm x lý s kin thông dung
+
+dng nht, nu mun xây dng hàm x lý s kin khác n nút      trên pane
+Properties.
+
+- Hàm x lý s kin có tên:
+
+            private void objectName_eventName(... ) {
+                     // code here
+
+            }
+
+- i tng ComboBox: khi NSD chn mt Item: s kin SelectedIndexChanged
+
+- i tng DataGridView: khi NSD chn mt cell: s kin CellContentClick
+    Khi Design chú ý 2 thuc tính:
+         ColumnHeaderDefaultCellStyle và
+         DefaultCellStyle
+
+    - Form có hai vn  quan trng:
+             Hàm dng: cha sn phng thc InitializeComponent(); c khi chy u tiên,
+
+                   có th b sung các hàm do NSD vit, và t sau hàm InitializeComponent().
+
+             Form_Load(): khi chy sau hàm dng, khi load form.
+        ...............................................
+
+Bc 1. M bài 4a. Thc hin thêm nhãn lklxml2sqlserver trên giao din
+Bc 2. B sung code sau:
+
+1. Ly d liu ra datatable
+
+public DataTable HienThi(string file)
+             {
+                    DataTable dt = new DataTable();
+                    string FilePath = Application.StartupPath + "\\" + file;
+                    if (File.Exists(FilePath))
+                    {
+
+                          DataSet ds = new DataSet();
+                          System.IO.FileStream fsReadXML = new System.IO.FileStream(FilePath,
+System.IO.FileMode.Open);
+
+                                 ds.ReadXml(fsReadXML);
+                                 DataView dv = new DataView(ds.Tables[0]);
+                                 dt = dv.Table;
+                                 fsReadXML.Close();
+                          }
+                    else
+                    {
+                          MessageBox.Show("File XML '" + file + "' không tn ti");
+                    }
+
+                    return dt;
+             }
+
+2. Cp nht d liu tng bng
+
+public void InsertOrUpDateSQL(string sql)
+             {
+                       Connect();
+                    con.Open();
+                    SqlCommand cmd = new SqlCommand(sql, con);
+                    cmd.ExecuteNonQuery();
+                    con.Close();
+             }
+
+3. Cp nht tng bng
+
+void CapNhapTungBang(string tenBang)
+             {
+                    string duongDan = @"" + tenBang + ".xml";
+                    DataTable table = HienThi(duongDan);
+                    for (int i = 0; i < table.Rows.Count; i++)
+                    {
+                          string sql = "insert into " + tenBang + " values(";
+                          for (int j = 0; j < table.Columns.Count - 1; j++)
+                          {
+                                 sql += "N'" + table.Rows[i][j].ToString().Trim() + "',";
+                          }
+                          sql += "N'" + table.Rows[i][table.Columns.Count - 1].ToString().Trim() +
+
+"'";
+                          sql += ")";
+                          //MessageBox.Show(sql);
+                          InsertOrUpDateSQL(sql);
+
+                    }
+             }
+
+private void capnhatxml_Click(object sender, EventArgs e)
+             {
+                    try
+                    {
+                       // Xóa tng bng d liu
+                                  InsertOrUpDateSQL("delete from student");
+                                  InsertOrUpDateSQL("delete from user");
+                                  //Cp nhp toàn b d liu các bng
+                    CapNhapTungBang("student");
+                    CapNhapTungBang("user");
+                          MessageBox.Show("Cp nhp SQL server thành công");
+                    }
+                    catch (Exception ex)
+                    {
+                          MessageBox.Show("" + ex);
+                    }
+             }
+

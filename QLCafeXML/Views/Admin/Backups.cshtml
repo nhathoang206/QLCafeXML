@@ -1,0 +1,7 @@
+@model DataTable
+@{ViewData["Title"]="Sao lưu dữ liệu";}
+<div class="page-heading"><div><h1>Sao lưu trước đồng bộ</h1><p>Tải bản dữ liệu trước mỗi lần nhập XML. Để phục hồi, tải tệp vào Trung tâm XML và xem trước thay đổi.</p></div><a class="btn btn-outline-primary" asp-controller="Xml" asp-action="Index">Trung tâm XML</a></div>
+<section class="panel table-responsive"><table class="table"><thead><tr><th>Thời gian Việt Nam</th><th>Người thực hiện</th><th>Lý do</th><th></th></tr></thead><tbody>
+@foreach(DataRow row in Model.Rows){<tr><td>@(((DateTime)row["CreatedAt"]).AddHours(7).ToString("dd/MM/yyyy HH:mm:ss"))</td><td>@row["Actor"]</td><td>@row["Reason"]</td><td><a asp-action="DownloadBackup" asp-route-id="@row["Id"]">Tải XML</a></td></tr>}
+@if(Model.Rows.Count==0){<tr><td colspan="4">Chưa có lần đồng bộ nào.</td></tr>}
+</tbody></table></section>
